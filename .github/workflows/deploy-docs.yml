@@ -103,7 +103,7 @@ jobs:
       run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add platform/**/*.md
+          git add platform/**/*.md 2>/dev/null || true
 
           # 强制带上 [skip ci] 标识，防止 GitHub Actions 看到这次 Push 又触发一次流水线！
           if ! git diff --cached --quiet; then
