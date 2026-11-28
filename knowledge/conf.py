@@ -12,3 +12,14 @@ from site_config import *
 
 extensions = [*extensions, 'knowledge_assets']
 html_copy_source = False
+html_static_path = [*html_static_path, '_static']
+html_theme_options = {**html_theme_options, 'show_nav_level': 0}
+
+
+def add_processor_navigation(app, pagename, templatename, context, doctree):
+    if pagename.startswith('processors/'):
+        app.add_js_file('processor-navigation.js', defer='defer')
+
+
+def setup(app):
+    app.connect('html-page-context', add_processor_navigation)

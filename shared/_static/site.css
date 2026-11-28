@@ -1,3 +1,35 @@
+a,
+abbr[title],
+.prev-next-area .prev-next-title,
+.pst-collapse-sidebar-label,
+.bd-header .dropdown button,
+#pst-back-to-top {
+  text-decoration-line: none !important;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.bd-article :is(p, td) > a.reference {
+  font-weight: 600;
+}
+
+nav.bd-links li > a:hover,
+.toc-entry a.nav-link:hover {
+  color: var(--pst-color-link-hover);
+}
+
+.bd-header ul.navbar-nav > li.nav-item > .nav-link::before {
+  border-bottom: 0 !important;
+}
+
+.bd-header ul.navbar-nav > li.nav-item.current > .nav-link {
+  color: var(--pst-color-primary);
+  font-weight: 650;
+}
+
 .bd-header .navbar-brand img {
   width: clamp(9rem, 15vw, 11.25rem);
   height: auto;
@@ -20,4 +52,19 @@ img.soc-architecture {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
+}
+
+.bd-docs-nav .soc-sidebar-toggle {
+  align-self: flex-start;
+  margin: 0 0 0.6rem 0.75rem;
+  border: 1px solid var(--pst-color-border);
+  border-radius: 0.45rem;
+  color: var(--pst-color-primary);
+  font-weight: 600;
+}
+
+.bd-docs-nav .soc-sidebar-toggle:hover,
+.bd-docs-nav .soc-sidebar-toggle:focus-visible {
+  border-color: var(--pst-color-primary);
+  color: var(--pst-color-primary);
 }

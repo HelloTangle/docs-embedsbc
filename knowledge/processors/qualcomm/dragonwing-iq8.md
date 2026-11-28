@@ -1,0 +1,50 @@
+---
+soc_updated: "2026-11-28"
+soc_summary: IQ-8275 industrial edge platform with 20 or 40 dense TOPS, Adreno 623, and Qualcomm Linux or Ubuntu evaluation options.
+---
+
+# Qualcomm Dragonwing IQ8 Series
+
+```{eval-rst}
+.. meta::
+   :description: Qualcomm Dragonwing IQ8 and IQ-8275 specifications, 20 and 40 dense TOPS variants, EVK interfaces, camera and video, and Linux support.
+```
+
+Qualcomm Dragonwing IQ8 covers industrial edge processors such as IQ-8275, also documented as QCS8275. The IQ-8275 combines a Kryo CPU, Adreno graphics, a Hexagon tensor processor, and dedicated media blocks. Vendor documentation offers 20 and 40 dense TOPS configurations. The hardware configuration and operating image determine which capabilities are available.
+
+**Scope.** This profile covers IQ-8275. The EVK information applies to the named evaluation board. Source review: 28 November 2026.
+
+```{figure} images/dragonwing-iq8-soc-architecture.webp
+:alt: IQ-8275 functional overview with Kryo CPU, Adreno 623, Hexagon AI, LPDDR5, camera and real-time I/O
+:class: soc-architecture
+
+EmbedSBC summary of the IQ-8275 platform. Qualcomm rates the two variants separately.
+```
+
+## IQ-8275 specifications
+
+| Subsystem | Published specification and scope |
+| --- | --- |
+| CPU | Eight-core Qualcomm Kryo Gen 6 |
+| GPU | Qualcomm Adreno 623 |
+| AI compute | The QCS8275 data sheet lists 20 TOPS for the AC variant and 40 TOPS for the AA variant. Qualcomm's series page describes the peak as dense |
+| Power design | Qualcomm's product page lists two PMICs for the 20 TOPS configuration and four for 40 TOPS |
+| Memory | The QCS8275 data sheet describes four independent LPDDR5 channels up to 3200 MHz. The EVK specifies 12 GB LPDDR5 with link ECC |
+| Media | Qualcomm's platform brief lists dedicated camera, video decode and encode blocks. Check the specific codec, format, and stream combination |
+| Expansion | The platform brief includes CSI, USB, PCIe Gen 4, and Ethernet with TSN support. Check the carrier's port count and switching |
+
+[QCS8275 data sheet](https://docs.qualcomm.com/bundle/publicresource/topics/80-73475-1/) · [Qualcomm IQ8 series](https://www.qualcomm.com/internet-of-things/products/iq8-series) · [IQ-8275 product details and PMIC configurations](https://www.qualcomm.com/internet-of-things/products/iq8-series/iq-8275)
+
+## Evaluation and integration
+
+The IQ-8275 Starter EVK is based on QCS8275-0-AA. Qualcomm documents 128 GB of UFS storage, three CSI flex connectors, and switched PCIe expansion paths for that board. If a design requires storage, a network module, and another PCIe device simultaneously, draw the lane map from the selected carrier before buying. Verify the camera sensor drivers and both capture and encoding modes together. [Qualcomm IQ-8275 EVK specifications](https://www.qualcomm.com/developer/hardware/qualcomm-iq-8275-evaluation-kit-evk)
+
+## Linux and validation
+
+Qualcomm provides Linux and Ubuntu evaluation paths. Qualcomm Linux 1.7 listed IQ-8275 as beta for that release. Support level is release-specific. Use the current release notes and check the exact camera, graphics, multimedia, and inference components required by your application. On a custom carrier, confirm the board support files and test image recovery before moving to application benchmarks. [Qualcomm Linux 1.7 release notes](https://docs.qualcomm.com/doc/80-70023-300/) · [Ubuntu on Qualcomm IoT platforms](https://www.qualcomm.com/developer/software/ubuntu-on-qualcomm-iot-platforms)
+
+### How should you choose the 20 or 40 TOPS variant?
+
+Measure the same exported model against the latency target on both candidate configurations, including pre-processing and post-processing. Record package temperature, cooling, and system input power. Confirm an evaluation result transfers to the production SKU before locking the power design.
+
+See {doc}`Dragonwing IQ9 </processors/qualcomm/dragonwing-iq9>` for the related IQ-9075 platform. For comparing silicon peaks, see {doc}`Understanding TOPS </guides/edge-ai/understanding-tops>`.

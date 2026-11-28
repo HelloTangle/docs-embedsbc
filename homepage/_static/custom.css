@@ -26,10 +26,6 @@
   --docs-home-border: #e1e5eb;
 }
 
-#embedsbc-docs:has(.docs-home-hero) a {
-  text-decoration: none;
-}
-
 #embedsbc-docs:has(.docs-home-hero) a:focus-visible {
   outline: 2px solid var(--docs-home-accent);
   outline-offset: 4px;
