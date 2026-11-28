@@ -21,14 +21,6 @@ EmbedSBC Docs
 Explore the knowledge base
 --------------------------
 
-.. toctree::
-   :maxdepth: 2
-   :hidden:
-
-   processors/index
-   guides/index
-   compare/index
-
 .. raw:: html
 
    <div class="docs-home-categories">

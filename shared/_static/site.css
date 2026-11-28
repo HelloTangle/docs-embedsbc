@@ -1,0 +1,23 @@
+.bd-header .navbar-brand img {
+  width: clamp(9rem, 15vw, 11.25rem);
+  height: auto;
+  max-height: 3.25rem;
+  object-fit: contain;
+}
+
+.bd-article figure:has(> img.soc-architecture) {
+  margin: 1.5rem 0;
+}
+
+img.soc-architecture {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.625rem;
+}
+
+.embedsbc-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}

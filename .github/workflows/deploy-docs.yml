@@ -6,12 +6,14 @@ on:
       - main
     paths:
       - 'platform/**/**/*.md' 
-      - 'homepage/**/*.rst'   
-      - 'homepage/processors/**/*.md'
+      - 'homepage/**'
+      - 'knowledge/**'
+      - 'shared/**'
       - 'platform/**/*.rst'
-      - 'homepage/conf.py'    
       - 'platform/**/conf.py'
-      - 'homepage/**/*.css'
+      - 'scripts/**'
+      - 'requirements.txt'
+      - '.github/workflows/deploy-docs.yml'
   workflow_dispatch:
     
 jobs:
@@ -71,14 +73,16 @@ jobs:
           echo "Processing changed Markdown files..."
           while IFS= read -r f; do
             [[ -z "$f" ]] && continue
-            if [ -f "$f" ]; then
+            if [[ "$f" == platform/*.md && -f "$f" ]]; then
               echo "📄 Processing $f"
               python ./scripts/process_md_images.py "$f"
-            else
-              echo "⚠️ File not found: $f"
             fi
           done <<< "$CHANGED_MD_FILES"
 
+    - name: Build knowledge project and stage docs images
+      env:
+        EMBEDSBC_R2_STAGE: ${{ github.workspace }}/_temp_upload
+      run: sphinx-build -b html -d _knowledge_doctrees ./knowledge ./_knowledge_build
 
     # 🌟 6️⃣ 核心修改：将图片极速同步到 Cloudflare R2
     - name: 🚀 Sync Images to Cloudflare R2
@@ -117,9 +121,11 @@ jobs:
           
     # 8️⃣ 构建 homepage（必须保留，否则主页会变 404）
     - name: Build homepage
+      env:
+        EMBEDSBC_SOC_CARDS: ${{ github.workspace }}/_knowledge_build/_soc_cards.json
       run: |
-        mkdir -p docs_build
-        sphinx-build -b html ./homepage ./docs_build
+        sphinx-build -b html -d _homepage_doctrees ./homepage ./docs_build
+        python ./scripts/merge_docs_build.py docs_build _knowledge_build
 
     # 9️⃣ 构建 platform 子项目
     - name: Build platform docs
@@ -152,7 +158,7 @@ jobs:
         echo '<?xml version="1.0" encoding="UTF-8"?>' > docs_build/sitemap_index.xml
         echo '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' >> docs_build/sitemap_index.xml
 
-        for sm in docs_build/*/*/sitemap.xml; do
+        for sm in docs_build/sitemap.xml docs_build/*/*/sitemap.xml; do
           if [ -f "$sm" ]; then
             relpath=${sm#docs_build/}
             echo "  <sitemap>" >> docs_build/sitemap_index.xml

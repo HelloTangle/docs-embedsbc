@@ -1,8 +1,8 @@
-"""Build the home page cards from SoC profile metadata."""
+"""Render the cards exported by the independently built knowledge project."""
 
-import posixpath
-from datetime import date
-from urllib.parse import quote
+import json
+import os
+from pathlib import Path
 
 from docutils import nodes
 from sphinx.errors import SphinxError
@@ -15,58 +15,26 @@ class RecentSoCs(nodes.General, nodes.Element):
 
 class RecentSoCsDirective(SphinxDirective):
     def run(self):
-        return [RecentSoCs(docname=self.env.docname)]
-
-
-def rebuild_home_for_processor_changes(app, env, added, changed, removed):
-    if any(name.startswith("processors/") for name in added | changed | removed):
-        return [env.config.root_doc]
-    return []
-
-
-def profile_art(builder, docname):
-    for image in builder.env.get_doctree(docname).findall(nodes.image):
-        uri = image["uri"]
-        if "soc-architecture" in image["classes"] and uri in builder.env.images:
-            filename = builder.env.images[uri][1]
-            builder.images[uri] = filename
-            return posixpath.join(builder.imgpath, quote(filename)), image.get("alt", "")
-    return None, ""
+        filename = self.config.embedsbc_soc_cards
+        if not filename:
+            return [RecentSoCs(cards=[])]
+        manifest = Path(filename).resolve()
+        self.env.note_dependency(str(manifest))
+        try:
+            cards = json.loads(manifest.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise SphinxError(f"Unable to read the SoC cards manifest: {manifest}") from exc
+        return [RecentSoCs(cards=cards)]
 
 
 def visit_recent_socs(translator, node):
-    builder = translator.builder
-    env = builder.env
-    profiles = []
-    for docname, metadata in env.metadata.items():
-        if not docname.startswith("processors/") or "soc_updated" not in metadata:
-            continue
-        try:
-            updated = date.fromisoformat(metadata["soc_updated"])
-        except ValueError as exc:
-            raise SphinxError(f"{docname}: soc_updated must use YYYY-MM-DD") from exc
-        summary = metadata.get("soc_summary", "")
-        profiles.append((updated, docname, summary))
-
-    profiles.sort(key=lambda profile: (-profile[0].toordinal(), profile[1]))
-    cards = []
-    for updated, docname, summary in profiles[:2]:
-        image, alt = profile_art(builder, docname)
-        cards.append({
-            "title": env.titles[docname].astext(),
-            "url": builder.get_relative_uri(node["docname"], docname),
-            "summary": summary,
-            "date": updated.isoformat(),
-            "image": image,
-            "alt": alt,
-        })
-
-    translator.body.append(builder.templates.render("recent-socs.html", {"cards": cards}))
+    context = {"cards": node["cards"]}
+    translator.body.append(translator.builder.templates.render("recent-socs.html", context))
     raise nodes.SkipNode
 
 
 def setup(app):
+    app.add_config_value("embedsbc_soc_cards", os.environ.get("EMBEDSBC_SOC_CARDS", ""), "env")
     app.add_node(RecentSoCs, html=(visit_recent_socs, None))
     app.add_directive("recent-socs", RecentSoCsDirective)
-    app.connect("env-get-outdated", rebuild_home_for_processor_changes)
-    return {"parallel_read_safe": True, "parallel_write_safe": False}
+    return {"parallel_read_safe": True, "parallel_write_safe": True}
