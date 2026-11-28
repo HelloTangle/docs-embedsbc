@@ -8,27 +8,6 @@
 OK3576-C Manual
 ====================
 
-HARDWARE
----------
-
-.. toctree::
-   :caption: HARDWARE
-   :maxdepth: 2
-
-   OK3576-C_User_Hardware_Manual
-
-   
-
-
-SOFTWARE 
----------
-.. toctree::
-   :caption: SOFTWARE
-   :maxdepth: 2
-
-   OK3576-C_Linux6_1_84_User_Manual
-   OK3576-C_Linux6_1_84_User_Compilation_Manual
-
 APPLICATION NOTE
 -----------------
 
