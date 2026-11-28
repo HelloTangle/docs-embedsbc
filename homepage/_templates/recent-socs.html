@@ -1,0 +1,15 @@
+{% if cards %}
+<div class="docs-home-featured">
+  {% for card in cards %}
+  <a class="docs-home-soc" href="{{ card.url | e }}">
+    <div class="docs-home-soc-copy">
+      <h3>{{ card.title | e }}</h3>
+      <p class="docs-home-soc-updated">Updated <time datetime="{{ card.date | e }}">{{ card.date | e }}</time></p>
+      {% if card.summary %}<p>{{ card.summary | e }}</p>{% endif %}
+      <span class="docs-home-link">View SoC profile <span aria-hidden="true">→</span></span>
+    </div>
+    {% if card.image %}<img src="{{ card.image | e }}" loading="lazy" decoding="async" alt="{{ card.alt | e }}">{% endif %}
+  </a>
+  {% endfor %}
+</div>
+{% endif %}

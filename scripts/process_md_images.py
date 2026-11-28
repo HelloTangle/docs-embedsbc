@@ -14,7 +14,7 @@ import time
 ROOT_DIR = Path('.')
 # 统一打包的临时收件箱，给 GitHub Actions 稍后上传使用
 TEMP_UPLOAD_DIR = Path('./_temp_upload') 
-# 飞凌官网后台服务器对外公开访问的图片 URL 前缀
+# EmbedSBC CDN 的公开图片 URL 前缀
 SERVER_BASE_URL = "https://cdn.embedsbc.com/docs" 
 
 # 改进的正则匹配：支持带尖括号 <...>、title 以及含空格的路径
