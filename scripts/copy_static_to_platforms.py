@@ -11,7 +11,7 @@ def copy_static_files(target_dir):
     """复制静态资源到目标平台的 _static 文件夹"""
     static_dir = os.path.join(target_dir, '_static')
     os.makedirs(static_dir, exist_ok=True)
-    for filename in ['custom.css', 'forlinx-logo.png']:
+    for filename in ['custom.css', 'embedsbc-logo.png']:
         src = os.path.join(COMMON_STATIC_DIR, filename)
         dst = os.path.join(static_dir, filename)
         if os.path.exists(src):
