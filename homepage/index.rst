@@ -16,7 +16,6 @@ EmbedSBC Docs
        </form>
        <a class="docs-home-link" href="#explore-the-knowledge-base">Explore the knowledge base <span aria-hidden="true">↓</span></a>
      </div>
-     <div class="docs-home-hero-art" aria-hidden="true"></div>
    </section>
 
 Explore the knowledge base
