@@ -79,10 +79,14 @@ jobs:
             fi
           done <<< "$CHANGED_MD_FILES"
 
-    - name: Build knowledge project and stage docs images
-      env:
-        EMBEDSBC_R2_STAGE: ${{ github.workspace }}/_temp_upload
-      run: sphinx-build -b html -d _knowledge_doctrees ./knowledge ./_knowledge_build
+    - name: Check knowledge assets and build knowledge project
+      shell: bash
+      run: |
+        if git ls-files -- knowledge | grep -Ei '\.(avif|bmp|gif|heic|heif|ico|jfif|jpe?g|jxl|png|svgz?|tiff?|webp)$'; then
+          echo 'Upload knowledge images to R2 and commit their CDN URLs in the documents.'
+          exit 1
+        fi
+        sphinx-build -b html -d _knowledge_doctrees ./knowledge ./_knowledge_build
 
     # 🌟 6️⃣ 核心修改：将图片极速同步到 Cloudflare R2
     - name: 🚀 Sync Images to Cloudflare R2

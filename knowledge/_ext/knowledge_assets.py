@@ -1,61 +1,30 @@
-"""Publish knowledge images through the docs CDN and export homepage cards."""
+"""Validate knowledge image URLs and export homepage cards."""
 
 import json
-import os
-import shutil
 from datetime import date
-from pathlib import Path, PurePosixPath
-from urllib.parse import quote, unquote, urlsplit
+from pathlib import Path
 
 from docutils import nodes
 from sphinx.errors import SphinxError
 
-from process_md_images import SERVER_BASE_URL, get_clean_filename
+from process_md_images import SERVER_BASE_URL
 
 
-def stage_images(app, doctree):
-    stage = app.config.embedsbc_r2_stage
-    if not stage:
-        return
-
-    env = app.env
-    docname = env.current_document.docname
-    source_dir = Path(app.srcdir).resolve()
-    staged = {}
+def validate_images(app, doctree):
     for image in doctree.findall(nodes.image):
         uri = image["uri"]
-        if uri.startswith(SERVER_BASE_URL + "/"):
-            continue
-        if urlsplit(uri).scheme or uri.startswith("//"):
-            raise SphinxError(f"{docname}: use a local image or an existing docs CDN URL: {uri}")
-
-        dependency, source = env.relfn2path(unquote(uri), docname)
-        source = Path(source).resolve()
-        if not source.is_relative_to(source_dir) or not source.is_file():
-            raise SphinxError(f"{docname}: image is missing from the knowledge project: {uri}")
-        if source.suffix.lower() not in {".png", ".jpg", ".jpeg", ".gif", ".webp"}:
-            raise SphinxError(f"{docname}: unsupported docs CDN image type: {uri}")
-
-        env.note_dependency(dependency)
-        key = PurePosixPath("knowledge", docname, get_clean_filename(source.name))
-        if key in staged and staged[key] != source:
-            raise SphinxError(f"{docname}: two images map to {key}")
-        staged[key] = source
-        target = Path(stage).joinpath(*key.parts)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, target)
-        image["uri"] = f"{SERVER_BASE_URL}/{quote(key.as_posix())}"
+        if not uri.startswith(SERVER_BASE_URL + "/"):
+            docname = app.env.current_document.docname
+            raise SphinxError(
+                f"{docname}: upload the image to R2 and use its {SERVER_BASE_URL}/ URL: {uri}"
+            )
 
 
 def card_art(env, docname):
     for image in env.get_doctree(docname).findall(nodes.image):
         if "soc-architecture" not in image["classes"]:
             continue
-        uri = image["uri"]
-        if uri.startswith(SERVER_BASE_URL + "/"):
-            return uri, image.get("alt", "")
-        if uri in env.images:
-            return f"_images/{quote(env.images[uri][1])}", image.get("alt", "")
+        return image["uri"], image.get("alt", "")
     return None, ""
 
 
@@ -91,7 +60,6 @@ def export_soc_cards(app, exception):
 
 
 def setup(app):
-    app.add_config_value("embedsbc_r2_stage", os.environ.get("EMBEDSBC_R2_STAGE", ""), "env")
-    app.connect("doctree-read", stage_images, priority=400)
+    app.connect("doctree-read", validate_images, priority=400)
     app.connect("build-finished", export_soc_cards, priority=800)
-    return {"parallel_read_safe": False, "parallel_write_safe": True}
+    return {"parallel_read_safe": True, "parallel_write_safe": True}

@@ -14,7 +14,7 @@ Qualcomm Dragonwing IQ8 covers industrial edge processors such as IQ-8275, also 
 
 **Scope.** This profile covers IQ-8275. The EVK information applies to the named evaluation board. Source review: 28 November 2026.
 
-```{figure} images/dragonwing-iq8-soc-architecture.webp
+```{figure} https://cdn.embedsbc.com/docs/knowledge/processors/qualcomm/dragonwing-iq8/dragonwing_iq8_soc_architecture.webp
 :alt: IQ-8275 functional overview with Kryo CPU, Adreno 623, Hexagon AI, LPDDR5, camera and real-time I/O
 :class: soc-architecture
 

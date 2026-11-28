@@ -14,7 +14,7 @@ NVIDIA Jetson Orin is an embedded computing platform built around Orin system-on
 
 **Scope.** The table below covers representative modules, including configurations enabled by NVIDIA's documented higher-power modes. Figures are published peaks. Source review: 28 November 2026.
 
-```{figure} images/jetson-orin-soc-architecture.webp
+```{figure} https://cdn.embedsbc.com/docs/knowledge/processors/nvidia/jetson-orin/jetson_orin_soc_architecture.webp
 :alt: Jetson Orin module families showing representative Nano, NX, and AGX capacities and the JetPack software stack
 :class: soc-architecture
 

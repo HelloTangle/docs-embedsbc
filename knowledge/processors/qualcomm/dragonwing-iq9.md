@@ -14,7 +14,7 @@ Qualcomm Dragonwing IQ9 is a family of heterogeneous processors for industrial e
 
 **Scope.** Detailed specifications on this page refer to **IQ-9075**. Use separate IQ-9100 chipset and module documentation if that part is required. Source review: 28 November 2026.
 
-```{figure} images/dragonwing-iq9-soc-architecture.webp
+```{figure} https://cdn.embedsbc.com/docs/knowledge/processors/qualcomm/dragonwing-iq9/dragonwing_iq9_soc_architecture.webp
 :alt: IQ-9075 functional overview with Kryo CPU, Adreno 663 GPU, Hexagon AI, LPDDR5, camera and PCIe
 :class: soc-architecture
 

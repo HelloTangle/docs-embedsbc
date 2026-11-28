@@ -14,7 +14,7 @@ The TI AM62x Sitara family combines Cortex-A53 application processing with a Cor
 
 **Scope.** This profile covers the AM625, AM625-Q1, AM623 and AM620-Q1 devices named in TI's AM62x datasheet. AM62A and AM62L are outside this profile. Source review: 28 November 2026.
 
-```{figure} images/am62x-soc-architecture.webp
+```{figure} https://cdn.embedsbc.com/docs/knowledge/processors/ti/am62x/am62x_soc_architecture.webp
 :alt: AM62x family overview with Cortex-A53, Cortex-M4F, programmable real-time units, DDR4 and LPDDR4, and AM625 graphics
 :class: soc-architecture
 

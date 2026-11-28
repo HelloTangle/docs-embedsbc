@@ -14,7 +14,7 @@ The i.MX 95 applications processor family combines a Cortex-A55 cluster, separat
 
 **Scope.** The primary reference is NXP's industrial data sheet. Software and board examples are identified separately. Specifications are vendor-published. Source review: 28 November 2026.
 
-```{figure} images/imx95-soc-architecture.webp
+```{figure} https://cdn.embedsbc.com/docs/knowledge/processors/nxp/imx95/imx95_soc_architecture.webp
 :alt: i.MX 95 architecture summary with Cortex-A55, Cortex-M7 and M33, Neutron NPU, LPDDR and industrial I/O
 :class: soc-architecture
 
