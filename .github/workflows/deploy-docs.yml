@@ -108,7 +108,8 @@ jobs:
           # 强制带上 [skip ci] 标识，防止 GitHub Actions 看到这次 Push 又触发一次流水线！
           if ! git diff --cached --quiet; then
             git commit -m "chore: auto-update image paths to server URLs [skip ci]"
-            git push origin main
+            git pull --rebase origin main || true
+            git push origin main || echo "Push skipped; continue building"
           else
             echo "No changes to commit."
           fi
