@@ -8,14 +8,6 @@
 OK3576-C Manual
 ====================
 
-APPLICATION NOTE
------------------
-
-.. toctree::
-   :caption: APPLICATION NOTE
-   :maxdepth: 2
-
-
 ===========
 Contact Us
 ===========
