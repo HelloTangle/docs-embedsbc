@@ -37,7 +37,7 @@ nav.bd-links li > a:hover,
   object-fit: contain;
 }
 
-.bd-article figure:has(img.soc-architecture) {
+.bd-article figure:has(img:is(.soc-architecture, .engineering-diagram)) {
   margin: 1.5rem 0;
 }
 
@@ -103,7 +103,7 @@ nav.bd-links li > a:hover,
   font-size: 1.15rem;
 }
 
-img.soc-architecture {
+img:is(.soc-architecture, .engineering-diagram) {
   display: block;
   max-width: 100%;
   height: auto;

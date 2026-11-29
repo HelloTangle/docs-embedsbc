@@ -6,4 +6,6 @@ Learn the engineering concepts that affect embedded platform selection and deplo
 :maxdepth: 1
 
 edge-ai/understanding-tops
+linux/rk3588-mainline-linux-support
+storage/rock-5b-nvme-boot
 ```
