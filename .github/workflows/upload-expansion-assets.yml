@@ -1,0 +1,28 @@
+name: Upload expanded SoC figures to R2
+on:
+  push:
+    branches: [codex/soc-expansion-r2]
+permissions:
+  contents: read
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install image tools
+        run: python -m pip install Pillow==13.0.0 PyMuPDF==1.26.7
+      - name: Download verified originals and encode WebP
+        run: python render-expansion-assets.py
+      - name: Upload individual WebP objects to R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          aws s3 cp stage/ s3://embedsbc-images/docs/ --recursive --exclude '*' --include '*.webp' \
+            --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
+            --content-type image/webp --cache-control 'public, max-age=86400' --no-progress
