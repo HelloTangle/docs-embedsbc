@@ -21,7 +21,7 @@ for slug, url, digest, xref in json.loads(Path("expansion-assets.json").read_tex
         image = Image.new("RGB", rgba.size, "white")
         image.paste(rgba, mask=rgba.getchannel("A"))
     image.thumbnail((1600, 1500), Image.Resampling.LANCZOS)
-    output = Path("stage/knowledge/processors", slug, "official-block-diagram.webp")
+    output = Path("stage/knowledge/processors", slug, "official-product-image.webp")
     output.parent.mkdir(parents=True, exist_ok=True)
     image.save(output, "WEBP", lossless=True, method=6)
     print(slug, image.size, output.stat().st_size, flush=True)
