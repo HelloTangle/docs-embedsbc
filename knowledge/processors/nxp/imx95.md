@@ -14,13 +14,6 @@ The i.MX 95 applications processor family combines a Cortex-A55 cluster, separat
 
 **Scope.** The primary reference is NXP's industrial data sheet. Software and board examples are identified separately. Specifications are vendor-published. Source review: 28 November 2026.
 
-```{figure} https://cdn.embedsbc.com/docs/knowledge/processors/nxp/imx95/imx95_soc_architecture.webp
-:alt: i.MX 95 architecture summary with Cortex-A55, Cortex-M7 and M33, Neutron NPU, LPDDR and industrial I/O
-:class: soc-architecture
-
-EmbedSBC summary of the i.MX 95 functional blocks. Check the ordering table for an individual part.
-```
-
 ## Specifications
 
 | Subsystem | Published specification and scope |
@@ -34,6 +27,37 @@ EmbedSBC summary of the i.MX 95 functional blocks. Check the ordering table for 
 | Security | EdgeLock Secure Enclave. Check device grade and the safety documentation for regulated designs |
 
 [NXP industrial data sheet](https://docs.nxp.com/bundle/IMX95IEC/page/topics/introduction.html) · [Maximum clock and memory rates by drive mode](https://docs.nxp.com/bundle/IMX95IEC/page/topics/maximum_frequency_of_modules-ds.html) · [Part-number and feature matrix](https://docs.nxp.com/bundle/IMX95IEC/page/topics/ordering_information.html)
+
+## Architecture and official block diagram
+
+```{figure} https://cdn.embedsbc.com/docs/knowledge/processors/nxp/imx95/official-block-diagram.webp
+:alt: NXP i.MX 95 applications processor block diagram
+:class: soc-architecture
+:target: https://cdn.embedsbc.com/docs/knowledge/processors/nxp/imx95/official-block-diagram.webp
+
+i.MX 95 applications processor block diagram. Source: [NXP i.MX 95 product documentation](https://www.nxp.com/products/i.MX95). [Standalone copy supplied by Avnet](https://my.avnet.com/wcm/connect/775fcc54-4a9e-41e0-9b7c-ade36dc70b10/nxp-imx-95-block-diagram.jpg?MOD=AJPERES).
+```
+
+| Functional block | What the manufacturer documents |
+| --- | --- |
+| Processing and trust | Cortex-A55 application cluster, Cortex-M7 and Cortex-M33 cores, plus EdgeLock Secure Enclave. |
+| Imaging, graphics and inference | Camera input and ISP, display and graphics engines, video processing and eIQ Neutron NPU. |
+| Memory and storage | On-chip SRAM, LPDDR controller, SD/eMMC and Octal SPI. |
+| Networking and expansion | 10 Gigabit and Gigabit Ethernet blocks, PCIe, USB, CAN FD and serial peripherals. |
+
+[NXP i.MX 95 Applications Processor Block Diagram, page 2](https://www.nxp.com/assets/block-diagram/en/i.MX95.pdf#page=2)
+
+## Manufacturer-stated target applications
+
+NXP identifies these application markets at the processor-family level. Use the appropriate commercial, industrial or automotive documentation for a specific part.
+
+| Segment | Manufacturer examples |
+| --- | --- |
+| Industrial and networking | Industrial systems, network platforms and commercial IoT |
+| Transportation | Aerospace and automotive edge systems |
+| Healthcare | Medical platforms |
+
+[Official application source](https://www.nxp.com/products/i.MX95)
 
 ## Package choice changes real design limits
 

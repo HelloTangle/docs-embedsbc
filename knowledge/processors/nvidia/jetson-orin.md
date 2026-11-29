@@ -14,13 +14,6 @@ NVIDIA Jetson Orin is an embedded computing platform built around Orin system-on
 
 **Scope.** The table below covers representative modules, including configurations enabled by NVIDIA's documented higher-power modes. Figures are published peaks. Source review: 28 November 2026.
 
-```{figure} https://cdn.embedsbc.com/docs/knowledge/processors/nvidia/jetson-orin/jetson_orin_soc_architecture.webp
-:alt: Jetson Orin module families showing representative Nano, NX, and AGX capacities and the JetPack software stack
-:class: soc-architecture
-
-EmbedSBC overview of the Orin platform. Published accelerator figures vary by module and mode.
-```
-
 ## Representative Orin modules
 
 | Production module | LPDDR5 | NVIDIA-published AI peak | Selection consideration |
@@ -32,6 +25,31 @@ EmbedSBC overview of the Orin platform. Published accelerator figures vary by mo
 | AGX Orin 64 GB | 64 GB | Up to 275 TOPS | More memory and expansion for demanding pipelines |
 
 NVIDIA publishes a separate table for AGX Orin Industrial and other capacities. Record the exact module, supported power mode and thermal limits when quoting an AI peak. Use {doc}`Understanding TOPS </guides/edge-ai/understanding-tops>` before comparing these numbers with dense or sparsity-qualified ratings from other platforms. [NVIDIA Orin module specifications](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/)
+
+## Official architecture diagram
+
+```{figure} https://cdn.embedsbc.com/docs/knowledge/processors/nvidia/jetson-orin/official-block-diagram.webp
+:alt: NVIDIA Jetson Orin Nano 8 GB system-on-module block diagram
+:class: soc-architecture
+:target: https://cdn.embedsbc.com/docs/knowledge/processors/nvidia/jetson-orin/official-block-diagram.webp
+
+Jetson Orin Nano 8 GB module architecture. Source: [NVIDIA Technical Blog, Figure 1](https://developer.nvidia.com/blog/solving-entry-level-edge-ai-challenges-with-nvidia-jetson-orin-nano/). For Orin NX and AGX Orin, use the corresponding module data sheets.
+```
+
+The NVIDIA design guide's Figure 2-1 shows the Orin NX/Nano module boundary. The separate Jetson Orin Series SoC Technical Reference Manual covers the silicon. Select the relevant document in the download center.
+
+[NVIDIA Jetson Download Center, Orin NX and Orin Nano Product Design Guide, Figure 2-1](https://developer.nvidia.com/embedded/downloads)
+
+## Manufacturer-stated target applications
+
+NVIDIA describes Jetson Orin as a platform for robotics and edge AI, including vision from the Metropolis ecosystem.
+
+| Segment | Manufacturer examples |
+| --- | --- |
+| Robotics | Autonomous machines and robotics development with Isaac |
+| Edge AI and vision | On-device inference and vision applications using NVIDIA's Jetson software ecosystem |
+
+[Official application source](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/)
 
 ## Compute, cameras, and codecs
 

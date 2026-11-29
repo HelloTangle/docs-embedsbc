@@ -14,13 +14,6 @@ Qualcomm Dragonwing IQ8 covers industrial edge processors such as IQ-8275, also 
 
 **Scope.** This profile covers IQ-8275. The EVK information applies to the named evaluation board. Source review: 28 November 2026.
 
-```{figure} https://cdn.embedsbc.com/docs/knowledge/processors/qualcomm/dragonwing-iq8/dragonwing_iq8_soc_architecture.webp
-:alt: IQ-8275 functional overview with Kryo CPU, Adreno 623, Hexagon AI, LPDDR5, camera and real-time I/O
-:class: soc-architecture
-
-EmbedSBC summary of the IQ-8275 platform. Qualcomm rates the two variants separately.
-```
-
 ## IQ-8275 specifications
 
 | Subsystem | Published specification and scope |
@@ -34,6 +27,32 @@ EmbedSBC summary of the IQ-8275 platform. Qualcomm rates the two variants separa
 | Expansion | The platform brief includes CSI, USB, PCIe Gen 4, and Ethernet with TSN support. Check the carrier's port count and switching |
 
 [QCS8275 data sheet](https://docs.qualcomm.com/bundle/publicresource/topics/80-73475-1/) · [Qualcomm IQ8 series](https://www.qualcomm.com/internet-of-things/products/iq8-series) · [IQ-8275 product details and PMIC configurations](https://www.qualcomm.com/internet-of-things/products/iq8-series/iq-8275)
+
+## Official architecture diagram
+
+```{figure} https://cdn.embedsbc.com/docs/knowledge/processors/qualcomm/dragonwing-iq8/official-block-diagram.webp
+:alt: Qualcomm Dragonwing IQ-8275 official product block diagram
+:class: soc-architecture
+:target: https://cdn.embedsbc.com/docs/knowledge/processors/qualcomm/dragonwing-iq8/official-block-diagram.webp
+
+IQ-8275 and its companion parts. Source: [Qualcomm IQ-8275 product documentation, Block Diagram](https://www.qualcomm.com/internet-of-things/products/iq8-series/iq-8275).
+```
+
+Qualcomm publishes this diagram for the IQ-8275. The QCS8275 data sheet supplies the silicon-level details.
+
+[Qualcomm IQ-8275 product block diagram](https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/images/pdp/block_diagram/image/IQ8275-Diagram-V4.svg)
+
+## Manufacturer-stated target applications
+
+These examples are for IQ-8275 within the IQ8 family.
+
+| Segment | Manufacturer examples |
+| --- | --- |
+| Factory and robotics | Industrial vision, HMI, autonomous mobile robots and drones |
+| Commercial | In-store retail and fleet management |
+| Healthcare | Medical devices |
+
+[Official application source](https://www.qualcomm.com/internet-of-things/products/iq8-series/iq-8275)
 
 ## Evaluation and integration
 

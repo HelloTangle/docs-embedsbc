@@ -37,13 +37,75 @@ nav.bd-links li > a:hover,
   object-fit: contain;
 }
 
-.bd-article figure:has(> img.soc-architecture) {
+.bd-article figure:has(img.soc-architecture) {
   margin: 1.5rem 0;
+}
+
+.bd-article .soc-block-diagram {
+  margin: 1.25rem 0 1.75rem;
+  max-width: 100%;
+}
+
+.soc-block-title {
+  display: grid;
+  gap: 0.2rem;
+  justify-items: center;
+  margin-bottom: 0.85rem;
+  text-align: center;
+}
+
+.soc-block-title strong {
+  color: var(--pst-color-primary);
+  font-size: 1.15rem;
+}
+
+.soc-block-diagram figcaption {
+  color: var(--pst-color-text-muted);
+  font-size: 0.88rem;
+}
+
+.soc-block-diagram figcaption {
+  margin-top: 0.65rem;
+}
+
+.bd-article .soc-block-paths {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.soc-block-paths li > :is(strong, span:last-child) {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--pst-color-border);
+  border-radius: 0.5rem;
+  background: var(--pst-color-background);
+  overflow-wrap: anywhere;
+}
+
+.soc-block-paths li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.35rem;
+  align-items: stretch;
+  font-size: 0.9rem;
+}
+
+.soc-block-paths li > :is(strong, span:last-child) {
+  display: grid;
+  align-content: center;
+}
+
+.soc-block-arrow {
+  align-self: center;
+  color: var(--pst-color-primary);
+  font-size: 1.15rem;
 }
 
 img.soc-architecture {
   display: block;
-  width: 100%;
+  max-width: 100%;
   height: auto;
   border-radius: 0.625rem;
 }

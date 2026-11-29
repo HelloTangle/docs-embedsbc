@@ -14,13 +14,6 @@ Qualcomm Dragonwing IQ9 is a family of heterogeneous processors for industrial e
 
 **Scope.** Detailed specifications on this page refer to **IQ-9075**. Use separate IQ-9100 chipset and module documentation if that part is required. Source review: 28 November 2026.
 
-```{figure} https://cdn.embedsbc.com/docs/knowledge/processors/qualcomm/dragonwing-iq9/dragonwing_iq9_soc_architecture.webp
-:alt: IQ-9075 functional overview with Kryo CPU, Adreno 663 GPU, Hexagon AI, LPDDR5, camera and PCIe
-:class: soc-architecture
-
-EmbedSBC architecture summary of IQ-9075. Hardware limits vary by configuration and carrier.
-```
-
 ## IQ-9075 specifications
 
 | Subsystem | Published specification and scope |
@@ -34,6 +27,32 @@ EmbedSBC architecture summary of IQ-9075. Hardware limits vary by configuration 
 | Networking and control | Ethernet and TSN support with additional real-time I/O, including CAN FD in the platform brief |
 
 [Qualcomm IQ9 series](https://www.qualcomm.com/internet-of-things/products/iq9-series) · [IQ-9075 product details](https://www.qualcomm.com/internet-of-things/products/iq9-series/iq-9075) · [IQ9 platform and SKU brief](https://docs.qualcomm.com/doc/87-83840-1/87-83840-1_REV_E_Qualcomm_Dragonwing_IQ9_Series_Platform_Product_Brief.pdf)
+
+## Official architecture diagram
+
+```{figure} https://cdn.embedsbc.com/docs/knowledge/processors/qualcomm/dragonwing-iq9/official-block-diagram.webp
+:alt: Qualcomm Dragonwing IQ-9075 official product block diagram
+:class: soc-architecture
+:target: https://cdn.embedsbc.com/docs/knowledge/processors/qualcomm/dragonwing-iq9/official-block-diagram.webp
+
+IQ-9075 and its companion parts. Source: [Qualcomm IQ-9075 product documentation, Block Diagram](https://www.qualcomm.com/internet-of-things/products/iq9-series/iq-9075).
+```
+
+Qualcomm publishes this diagram for the IQ-9075. The QCS9075 data sheet supplies the silicon-level details.
+
+[Qualcomm IQ-9075 product block diagram](https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/images/products/internet-of-things/industrial/iq9/IQ9075-Diagram-V3.svg)
+
+## Manufacturer-stated target applications
+
+These examples are for IQ-9075 within the IQ9 family.
+
+| Segment | Manufacturer examples |
+| --- | --- |
+| Factory and edge | Industrial vision, HMI, gateways and on-device AI |
+| Robotics | Robots, autonomous mobile robots and drones |
+| Commercial and healthcare | In-store retail and medical devices |
+
+[Official application source](https://www.qualcomm.com/internet-of-things/products/iq9-series/iq-9075)
 
 ## From SoC to system design
 
