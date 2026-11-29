@@ -1,13 +1,19 @@
 # Processors
 
-Compare embedded SoCs by architecture, accelerators, memory, and I/O. Each profile links to the underlying vendor documentation and separates silicon capabilities from board wiring and software support.
+Explore embedded SoCs by architecture, accelerators, memory, I/O, software support, and manufacturer-stated applications. Each profile identifies its device scope and links to the underlying documentation.
+
+## Recently added
+
+- {doc}`Allwinner A733 <allwinner/a733>` for heterogeneous Arm and RISC-V processing, display, and multimedia acceleration.
+- {doc}`SpacemiT K3 <spacemit/k3>` for RVA23 Linux applications and vector AI acceleration.
+- {doc}`NVIDIA Jetson Thor <nvidia/jetson-thor>` for Blackwell-based robotics, sensor processing, and edge inference.
 
 ## Core profiles
 
 - {doc}`Rockchip RK3588 <rockchip/rk3588>` for high-resolution multimedia and PCIe 3.0 expansion.
 - {doc}`Rockchip RK3576 <rockchip/rk3576>` for embedded vision, UFS 2.0 and CAN FD.
 - {doc}`NXP i.MX 95 <nxp/imx95>` for Linux and real-time workloads, industrial interfaces and on-chip inference.
-- {doc}`Broadcom BCM2712 <broadcom/bcm2712>` for Raspberry Pi 5 and Compute Module 5 system design.
+- {doc}`Broadcom BCM2712 <broadcom/bcm2712>` for Cortex-A76 computing, VideoCore graphics and PCIe-connected I/O.
 - {doc}`NVIDIA Jetson Orin <nvidia/jetson-orin>` for choosing among Orin Nano, NX and AGX modules.
 
 ## Additional profiles
@@ -52,6 +58,7 @@ BCM2712 <broadcom/bcm2712>
 :hidden:
 
 Jetson Orin <nvidia/jetson-orin>
+Jetson Thor <nvidia/jetson-thor>
 ```
 
 ```{toctree}
@@ -77,4 +84,20 @@ Processor N100 <intel/n100>
 :hidden:
 
 AM62x Sitara <ti/am62x>
+```
+
+```{toctree}
+:caption: Allwinner
+:maxdepth: 1
+:hidden:
+
+A733 <allwinner/a733>
+```
+
+```{toctree}
+:caption: SpacemiT
+:maxdepth: 1
+:hidden:
+
+Key Stone K3 <spacemit/k3>
 ```

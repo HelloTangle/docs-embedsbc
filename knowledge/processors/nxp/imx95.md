@@ -63,18 +63,14 @@ NXP identifies these application markets at the processor-family level. Use the 
 
 The 19 × 19 mm package is documented up to 6400 MT/s for LPDDR5 and 4266 MT/s for LPDDR4X. The 15 × 15 mm package is documented up to 4266 and 4000 MT/s respectively. These are maximum controller operating points under the specified conditions. On a shipping board, use the memory fitted to the selected SKU and the BSP's actual operating point when estimating bandwidth.
 
-The FRDM-IMX95 is a useful development example. Its block diagram identifies a 15 × 15 mm processor and shows PCIe 3.0 ×1 on the M.2 M-key connector, two Gigabit Ethernet interfaces and board-level CAN transceivers. Use its schematic for pin routing and evaluate the larger EVK separately if the production design needs other interfaces. [FRDM-IMX95 hardware block diagram](https://www.nxp.com/assets/block-diagram/en/FRDM-IMX95.pdf)
-
 ## Linux, real-time partitioning, and AI
 
-NXP's FRDM quick-start documents the i.MX Yocto BSP and gives Linux 6.12.49-based BSP `LF6.12.49_2.2.0` as one reproducible example. Track the board machine configuration, BSP revision, and firmware alongside the application. Decide which MCU owns timing-sensitive work, how Linux exchanges data with it, and how the system recovers after either side restarts.
+NXP documents the i.MX Yocto BSP and its release-specific support. Track BSP, device tree and firmware revisions alongside the application. Decide which MCU owns timing-sensitive work, how Linux exchanges data with it, and how each domain recovers after a restart. [NXP i.MX Linux Reference Manual](https://docs.nxp.com/bundle/RM00293/page/topics/references.html)
 
-NXP's documented NPU path quantizes supported operators to signed or unsigned 8-bit and uses the Neutron converter for deployment. Check operator coverage and image availability before committing to an existing model. Record accuracy and end-to-end latency with the camera and post-processing active. [NXP FRDM software and Neutron quick-start](https://www.nxp.com/document/guide/getting-started-with-frdm-imx95%3AGS-FRDM-IMX95)
+NXP's documented NPU path quantizes supported operators to signed or unsigned 8-bit and uses the Neutron converter for deployment. Check operator coverage and image availability before committing to an existing model. Record accuracy and end-to-end latency with the camera and post-processing active. [NXP i.MX 95 development documentation](https://www.nxp.com/products/i.MX95)
 
 ## Selection checks
 
 - Confirm the exact ordering code, feature enables, safety scope, and required memory operating point before selecting a carrier or module.
 - Validate camera capture, inference, display output, and Ethernet simultaneously. Use the connector capabilities of the chosen board when designing the test.
-- Treat an EVK's software image as a reproducible starting point and document what changes when moving to the production carrier.
-
 For a different trade-off emphasizing expansion and multimedia, see {doc}`Rockchip RK3588 </processors/rockchip/rk3588>`. For interpretation of accelerator ratings, see {doc}`Understanding TOPS </guides/edge-ai/understanding-tops>`.

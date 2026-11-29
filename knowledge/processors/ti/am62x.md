@@ -89,7 +89,7 @@ TI describes different target uses for each AM62x part family in Sections 2 and 
 
 [TI AM62x datasheet SPRSP58C, Sections 1, 5 and 6 and Table 4-1](https://www.ti.com/lit/ds/sprsp58c/sprsp58c.pdf)
 
-## Choosing an AM62x device and board
+## Choosing an AM62x device
 
 For a graphical HMI, begin with the exact AM625 ordering code and confirm display outputs, GPU userspace support, panel timing, and connector conversion. For a headless gateway, map the required functions against the AM623 part's feature table and pin multiplexing. A diagram of the family cannot show which signals can be enabled together on the chosen package.
 
@@ -103,32 +103,11 @@ For a graphical HMI, begin with the exact AM625 ordering code and confirm displa
 
 [TI AM62x datasheet, SPRSP58C](https://www.ti.com/lit/ds/sprsp58c/sprsp58c.pdf) · [TI schematic design and review checklist, SPRAD21J](https://www.ti.com/lit/ug/sprad21j/sprad21j.pdf) · [TI SysConfig](https://www.ti.com/tool/SYSCONFIG)
 
-## Reference design and schematics
-
-TI's **SK-AM62B-P1** pairs an AM6254 with 2 GB of DDR4. The paths below summarize the board implementation in Figure 2-8. Use the board revision printed on your PCB to find the matching schematic and connector details.
-
-```{raw} html
-<figure class="soc-block-diagram">
-  <div class="soc-block-title"><strong>SK-AM62B-P1 board interconnects</strong></div>
-  <ul class="soc-block-paths">
-    <li><strong>TPS65219 PMIC</strong><span class="soc-block-arrow" aria-hidden="true">→</span><span>AM6254 supply rails</span></li>
-    <li><strong>AM6254 DDRSS</strong><span class="soc-block-arrow" aria-hidden="true">↔</span><span>2 GB DDR4</span></li>
-    <li><strong>AM6254 DPI</strong><span class="soc-block-arrow" aria-hidden="true">→</span><span>HDMI bridge and HDMI connector</span></li>
-    <li><strong>AM6254 OLDI</strong><span class="soc-block-arrow" aria-hidden="true">→</span><span>LVDS connector</span></li>
-    <li><strong>AM6254 RGMII</strong><span class="soc-block-arrow" aria-hidden="true">↔</span><span>Ethernet PHYs and RJ45 ports</span></li>
-    <li><strong>AM6254 MMC1</strong><span class="soc-block-arrow" aria-hidden="true">↔</span><span>microSD slot</span></li>
-  </ul>
-  <figcaption>Selected paths from TI SK-AM62B-P1 Figure 2-8. See the schematic package for components and net names.</figcaption>
-</figure>
-```
-
-Start with the PMIC and reset sheets for a custom board, then trace DDR, boot straps and the debug UART. For an HMI, follow the DPI-to-HDMI bridge or OLDI route through to the actual connector and verify the panel timing. For an Ethernet gateway, review PHY reset, straps and RGMII timing against the selected PHY and the device tree. [SK-AM62B-P1 block diagram, Figure 2-8](https://www.ti.com/lit/ug/spruj40f/spruj40f.pdf#page=13) · [SK-AM62B-P1 design package, SPRM860A, ZIP](https://www.ti.com/lit/zip/SPRM860)
-
 ## Software support
 
 | Workload | Starting point | Acceptance check |
 | --- | --- | --- |
-| Linux HMI | TI Processor SDK Linux for the exact starter kit | Confirm the display connector and mode, GPU renderer, and responsiveness with the target UI and network traffic running together. |
+| Linux HMI | TI Processor SDK Linux release notes for AM62x | Confirm the display connector and mode, GPU renderer, and responsiveness with the target UI and network traffic running together. |
 | M4F or PRU control | TI MCU+ SDK or the Processor SDK's documented remote-processor workflow, as applicable | Assign ownership of pins, peripherals and interrupts. Record firmware and device tree revisions. Check output timing and recovery when Linux restarts. |
 | Camera capture | Start with a supported sensor and the board's CSI-2 connection | Confirm the media pipeline, frame format and dropped-frame rate under the target workload. Budget processing separately from CSI-2 reception. |
 
@@ -136,7 +115,7 @@ Start with the PMIC and reset sheets for a custom board, then trace DDR, boot st
 
 ## Bring-up and validation
 
-1. **Establish a boot baseline on the reference board.** Use an SDK image for the exact kit. Set the microSD boot switches and identify the Linux console using its hardware guide. Capture the serial log from power-on through U-Boot and the Linux login prompt. Record the kit revision, SDK release and boot medium.
+1. **Verify the boot configuration.** Record the ordering code, silicon revision, SDK release and boot medium. Capture the serial log from reset to the Linux prompt and check it against the documented boot flow.
 2. **Check the custom board one subsystem at a time.** Compare supply and reset captures with the datasheet, then confirm that the target boot path loads firmware. In Linux, record `uname -r`, `cat /proc/device-tree/model`, `lsblk` and `ip -br link`. Match the reported model, boot storage and enabled Ethernet ports to the intended configuration.
 3. **Test the shipping configuration.** For CAN FD, use a second node and verify error-free traffic at the selected nominal and data bit rates. For a timing-sensitive M4F or PRU load, measure timing on an external instrument while Linux runs the production workload. Record the test setup, limits and observed results.
 

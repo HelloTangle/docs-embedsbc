@@ -1,0 +1,64 @@
+---
+soc_updated: "2026-11-29"
+soc_summary: Blackwell GPU and Arm Neoverse processing, with precision-specific AI figures and separate vision accelerators.
+---
+
+# NVIDIA Jetson Thor SoC and Module Specifications
+
+```{eval-rst}
+.. meta::
+   :description: NVIDIA Jetson Thor SoC architecture and T5000 versus T4000 specifications, covering Blackwell, FP4 compute, LPDDR5X, video and JetPack.
+```
+
+Jetson Thor combines an Arm Neoverse CPU, a Blackwell GPU and dedicated sensor-processing accelerators. NVIDIA publishes many of the operating limits by Jetson module SKU. The table identifies **T5000** and **T4000** separately so memory capacity, power envelopes and peak AI figures stay tied to their documented configuration.
+
+## Published Thor configurations
+
+| Parameter | Jetson T5000 | Jetson T4000 |
+| --- | --- | --- |
+| Application CPU | 14 Arm Neoverse-V3AE cores | 12 Arm Neoverse-V3AE cores |
+| GPU | 2560 Blackwell CUDA cores and 96 fifth-generation Tensor cores | 1536 Blackwell CUDA cores and 64 fifth-generation Tensor cores |
+| Peak sparse FP4 | 2070 TFLOPS | 1200 TFLOPS |
+| Peak dense FP4 | 1035 TFLOPS | 600 TFLOPS |
+| Memory | 128 GB LPDDR5X, 256-bit, 273 GB/s | 64 GB LPDDR5X, 256-bit, 273 GB/s |
+| Published module power range | 40–130 W | 40–70 W |
+| Vision processing | Third-generation PVA | Third-generation PVA |
+
+[NVIDIA Thor specifications](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/) · [NVIDIA module comparison and JetPack 7.1](https://developer.nvidia.com/blog/accelerate-ai-inference-for-edge-and-robotics-with-nvidia-jetson-t4000-and-nvidia-jetpack-7-1/)
+
+NVIDIA also identifies T3000 and T2000 in its newer Thor lineup. The two-SKU table above covers the documented T5000 and T4000 configurations. [NVIDIA Jetson platform lineup](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/)
+
+## Architecture and official block diagram
+
+```{figure} https://cdn.embedsbc.com/docs/knowledge/processors/nvidia/jetson-thor/official-block-diagram.webp
+:alt: NVIDIA Thor architecture diagram showing Neoverse CPU, Blackwell GPU, memory fabric, sensor processing, and multimedia accelerators in the 128 GB configuration.
+:class: soc-architecture
+:target: https://cdn.embedsbc.com/docs/knowledge/processors/nvidia/jetson-thor/official-block-diagram.webp
+
+NVIDIA's Thor diagram shows the 128 GB T5000 configuration and its associated module components. Refer to the SKU table for configuration differences.
+```
+
+[NVIDIA Technical Blog, Figure 2, Components of NVIDIA Jetson Thor modules](https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai/)
+
+## Using the specifications
+
+| Workload | What to verify |
+| --- | --- |
+| Generative AI | Record precision, sparsity, runtime, model weights, context length and concurrent streams. Compare sustained latency and total memory use at the chosen power mode |
+| Concurrent GPU workloads | Check Multi-Instance GPU availability and supported profiles. Verify throughput and latency under the complete concurrent load |
+| Sensor fusion and video | Qualify each sensor and transport, the processing pipeline, codec profiles and the number of concurrent streams |
+| Production software | Match the Jetson Linux, CUDA and TensorRT versions to the model and application. NVIDIA documents clock and power profiles by module SKU |
+
+[NVIDIA Thor architecture overview](https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai/) · [NVIDIA Thor power and performance guide](https://docs.nvidia.com/jetson/archives/r38.4/DeveloperGuide/SD/PlatformPowerAndPerformance/JetsonThor.html)
+
+## Manufacturer-stated target applications
+
+| Segment | Applications identified by NVIDIA |
+| --- | --- |
+| Robotics | Sensor fusion, humanoid robotics and low-latency physical AI |
+| Edge inference | On-device language and vision-language models |
+| Video and perception | Visual analytics and high-speed sensor processing |
+
+[NVIDIA Jetson Thor application overview](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/)
+
+See the {doc}`Jetson Orin profile <jetson-orin>` and {doc}`edge AI TOPS guide </guides/edge-ai/understanding-tops>` for context on comparing accelerator ratings across generations.

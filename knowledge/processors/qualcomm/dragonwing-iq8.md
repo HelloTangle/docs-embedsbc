@@ -7,12 +7,12 @@ soc_summary: IQ-8275 industrial edge platform with 20 or 40 dense TOPS, Adreno 6
 
 ```{eval-rst}
 .. meta::
-   :description: Qualcomm Dragonwing IQ8 and IQ-8275 specifications, 20 and 40 dense TOPS variants, EVK interfaces, camera and video, and Linux support.
+   :description: Qualcomm Dragonwing IQ8 and IQ-8275 specifications, 20 and 40 dense TOPS variants, high-speed interfaces, camera and video, and Linux support.
 ```
 
 Qualcomm Dragonwing IQ8 covers industrial edge processors such as IQ-8275, also documented as QCS8275. The IQ-8275 combines a Kryo CPU, Adreno graphics, a Hexagon tensor processor, and dedicated media blocks. Vendor documentation offers 20 and 40 dense TOPS configurations. The hardware configuration and operating image determine which capabilities are available.
 
-**Scope.** This profile covers IQ-8275. The EVK information applies to the named evaluation board. Source review: 28 November 2026.
+**Scope.** This profile covers IQ-8275. Source review: 28 November 2026.
 
 ## IQ-8275 specifications
 
@@ -22,7 +22,7 @@ Qualcomm Dragonwing IQ8 covers industrial edge processors such as IQ-8275, also 
 | GPU | Qualcomm Adreno 623 |
 | AI compute | The QCS8275 data sheet lists 20 TOPS for the AC variant and 40 TOPS for the AA variant. Qualcomm's series page describes the peak as dense |
 | Power design | Qualcomm's product page lists two PMICs for the 20 TOPS configuration and four for 40 TOPS |
-| Memory | The QCS8275 data sheet describes four independent LPDDR5 channels up to 3200 MHz. The EVK specifies 12 GB LPDDR5 with link ECC |
+| Memory | The QCS8275 data sheet describes four independent LPDDR5 channels up to 3200 MHz |
 | Media | Qualcomm's platform brief lists dedicated camera, video decode and encode blocks. Check the specific codec, format, and stream combination |
 | Expansion | The platform brief includes CSI, USB, PCIe Gen 4, and Ethernet with TSN support. Check the carrier's port count and switching |
 
@@ -54,9 +54,9 @@ These examples are for IQ-8275 within the IQ8 family.
 
 [Official application source](https://www.qualcomm.com/internet-of-things/products/iq8-series/iq-8275)
 
-## Evaluation and integration
+## Integration checks
 
-The IQ-8275 Starter EVK is based on QCS8275-0-AA. Qualcomm documents 128 GB of UFS storage, three CSI flex connectors, and switched PCIe expansion paths for that board. If a design requires storage, a network module, and another PCIe device simultaneously, draw the lane map from the selected carrier before buying. Verify the camera sensor drivers and both capture and encoding modes together. [Qualcomm IQ-8275 EVK specifications](https://www.qualcomm.com/developer/hardware/qualcomm-iq-8275-evaluation-kit-evk)
+Assign each required camera, storage and expansion function to the corresponding controller. Review the chosen PMIC configuration and validate the concurrent capture and encode modes against the intended software.
 
 ## Linux and validation
 

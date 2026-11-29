@@ -58,7 +58,7 @@ These examples are for IQ-9075 within the IQ9 family.
 
 Treat the two performance variants as separate hardware choices. Before committing to a model, identify the exact SoC or module SKU, PMIC topology, fitted RAM, and cooling design. Confirm camera connector counts, physical CSI lanes, supported pixel formats, and concurrency on the carrier. A published camera stream count gives no information about the number of physical connectors on an evaluation kit.
 
-For processing several streams, test aggregate input bandwidth, ISP routing, encode format, and latency with the actual sensors enabled. Keep AI throughput, codec throughput, and total system input power as separate measures. [IQ-9075 EVK brief](https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Qualcomm-Dragonwing-IQ-9075-EVK-Brief.pdf)
+For processing several streams, test aggregate input bandwidth, ISP routing, encode format, and latency with the actual sensors enabled. Keep AI throughput, codec throughput, and total system input power as separate measures.
 
 ## Linux and model delivery
 
