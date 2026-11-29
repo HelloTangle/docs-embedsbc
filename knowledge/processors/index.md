@@ -4,6 +4,9 @@ Explore embedded SoCs by architecture, accelerators, memory, I/O, software suppo
 
 ## Recently added
 
+- {doc}`NXP i.MX 952 <nxp/imx952>` for RGB-IR vision, sensor fusion and heterogeneous real-time processing.
+- {doc}`MediaTek Genio 720 <mediatek/genio-720>` and {doc}`Genio 520 <mediatek/genio-520>` for edge inference and multimedia, with different ISP configurations.
+- {doc}`Qualcomm Dragonwing IQ10 <qualcomm/dragonwing-iq10>` for multi-camera robotics perception and real-time control.
 - {doc}`Allwinner A733 <allwinner/a733>` for heterogeneous Arm and RISC-V processing, display, and multimedia acceleration.
 - {doc}`SpacemiT K3 <spacemit/k3>` for RVA23 Linux applications and vector AI acceleration.
 - {doc}`NVIDIA Jetson Thor <nvidia/jetson-thor>` for Blackwell-based robotics, sensor processing, and edge inference.
@@ -42,6 +45,7 @@ RV1126B <rockchip/rv1126b>
 :hidden:
 
 i.MX 95 <nxp/imx95>
+i.MX 952 <nxp/imx952>
 ```
 
 ```{toctree}
@@ -68,6 +72,16 @@ Jetson Thor <nvidia/jetson-thor>
 
 Dragonwing IQ9 <qualcomm/dragonwing-iq9>
 Dragonwing IQ8 <qualcomm/dragonwing-iq8>
+Dragonwing IQ10 <qualcomm/dragonwing-iq10>
+```
+
+```{toctree}
+:caption: MediaTek
+:maxdepth: 1
+:hidden:
+
+Genio 720 <mediatek/genio-720>
+Genio 520 <mediatek/genio-520>
 ```
 
 ```{toctree}

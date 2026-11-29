@@ -1,5 +1,5 @@
 ---
-soc_updated: "2026-11-28"
+soc_updated: "2026-11-29"
 soc_summary: Cortex-A55 Linux compute, real-time Cortex-M cores, and an eIQ Neutron NPU for industrial vision and control.
 ---
 
@@ -7,12 +7,12 @@ soc_summary: Cortex-A55 Linux compute, real-time Cortex-M cores, and an eIQ Neut
 
 ```{eval-rst}
 .. meta::
-   :description: NXP i.MX 95 specifications, package and memory differences, eIQ Neutron inference, industrial networking, and FRDM-IMX95 Linux BSP notes.
+   :description: NXP i.MX 95 specifications, package-dependent PCIe and Ethernet, eIQ Neutron inference, and Linux BSP notes.
 ```
 
 The i.MX 95 applications processor family combines a Cortex-A55 cluster, separate Cortex-M7 and Cortex-M33 processors, an eIQ Neutron NPU, and an EdgeLock Secure Enclave. It fits designs that put Linux user-space applications, a camera or inference pipeline, and real-time functions on the same platform. The orderable part number and package determine which blocks and operating limits apply.
 
-**Scope.** The primary reference is NXP's industrial data sheet. Software and board examples are identified separately. Specifications are vendor-published. Source review: 28 November 2026.
+**Scope.** The primary reference is NXP's industrial data sheet. The orderable derivative, package and drive mode determine the applicable limits. Source review: 29 November 2026.
 
 ## Specifications
 
@@ -22,20 +22,21 @@ The i.MX 95 applications processor family combines a Cortex-A55 cluster, separat
 | Real-time processors | Cortex-M7 up to 800 MHz and Cortex-M33 up to 333 MHz under the documented conditions |
 | Inference | Integrated eIQ Neutron NPU on applicable SKUs |
 | Memory | 32-bit LPDDR5 or LPDDR4X with inline ECC. Package and drive mode set the speed limits |
-| Imaging and display | MIPI CSI-2, integrated imaging resources and display interfaces. Check SKU enablement and board routing |
-| Storage and expansion | SD/eMMC controllers, FlexSPI, and PCIe on the SoC |
-| Security | EdgeLock Secure Enclave. Check device grade and the safety documentation for regulated designs |
+| Imaging and display | Two four-lane MIPI CSI-2 interfaces, one shared with DSI, plus an ISP and LVDS display output. Check SKU enablement and pin routing |
+| Storage and expansion | Three SD/SDIO/eMMC controllers and serial flash. PCIe Gen 3 provides two x1 links on 19 × 19 mm or one x1 link on 15 × 15 mm |
+| Networking and USB | Two Gigabit Ethernet controllers with TSN, with 10 GbE available only on the 19 × 19 mm package where enabled. One USB 3.0 and one USB 2.0 interface |
+| Security | EdgeLock Secure Enclave (Advanced Profile). NXP documents hybrid ML-DSA/ECDSA verification for NXP-signed enclave firmware |
 
 [NXP industrial data sheet](https://docs.nxp.com/bundle/IMX95IEC/page/topics/introduction.html) · [Maximum clock and memory rates by drive mode](https://docs.nxp.com/bundle/IMX95IEC/page/topics/maximum_frequency_of_modules-ds.html) · [Part-number and feature matrix](https://docs.nxp.com/bundle/IMX95IEC/page/topics/ordering_information.html)
 
 ## Architecture and official block diagram
 
-```{figure} https://cdn.embedsbc.com/docs/knowledge/processors/nxp/imx95/official-block-diagram.webp
+```{figure} https://cdn.embedsbc.com/docs/knowledge/processors/nxp/imx95/official-block-diagram-2026-11.webp
 :alt: NXP i.MX 95 applications processor block diagram
 :class: soc-architecture
-:target: https://cdn.embedsbc.com/docs/knowledge/processors/nxp/imx95/official-block-diagram.webp
+:target: https://cdn.embedsbc.com/docs/knowledge/processors/nxp/imx95/official-block-diagram-2026-11.webp
 
-i.MX 95 applications processor block diagram. Source: [NXP i.MX 95 product documentation](https://www.nxp.com/products/i.MX95). [Standalone copy supplied by Avnet](https://my.avnet.com/wcm/connect/775fcc54-4a9e-41e0-9b7c-ade36dc70b10/nxp-imx-95-block-diagram.jpg?MOD=AJPERES).
+i.MX 95 applications processor block diagram. Source: [NXP i.MX 95 product documentation](https://www.nxp.com/products/i.MX95#block-diagram).
 ```
 
 | Functional block | What the manufacturer documents |
@@ -71,6 +72,7 @@ NXP's documented NPU path quantizes supported operators to signed or unsigned 8-
 
 ## Selection checks
 
-- Confirm the exact ordering code, feature enables, safety scope, and required memory operating point before selecting a carrier or module.
-- Validate camera capture, inference, display output, and Ethernet simultaneously. Use the connector capabilities of the chosen board when designing the test.
-For a different trade-off emphasizing expansion and multimedia, see {doc}`Rockchip RK3588 </processors/rockchip/rk3588>`. For interpretation of accelerator ratings, see {doc}`Understanding TOPS </guides/edge-ai/understanding-tops>`.
+- Confirm the exact ordering code, feature enables, safety scope, and required memory operating point.
+- Validate camera capture, inference, display output, and Ethernet simultaneously using the actual peripheral and memory configuration.
+
+For a related NXP device with different camera and high-speed interfaces, see {doc}`NXP i.MX 952 <imx952>`. For interpretation of accelerator ratings, see {doc}`Understanding TOPS </guides/edge-ai/understanding-tops>`.
