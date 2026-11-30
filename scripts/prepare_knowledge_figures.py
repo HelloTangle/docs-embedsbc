@@ -1,17 +1,15 @@
 """Prepare missing knowledge figures for the release workflow."""
 
+import json
 import sys
 from io import BytesIO
 from pathlib import Path
-from urllib.error import HTTPError
+from subprocess import check_output
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 import yaml
 from PIL import Image, ImageDraw, ImageFont
-
-from process_md_images import SERVER_BASE_URL
-
 
 NPU_FIGURE = "knowledge/guides/edge-ai/npu-inference-flow.webp"
 GENIO_FIGURE = "knowledge/processors/mediatek/genio-pro-5100/official-block-diagram.webp"
@@ -78,29 +76,33 @@ def prepare_genio_figure(destination):
         save(background, destination)
 
 
-def cdn_has_webp(key):
-    url = f"{SERVER_BASE_URL}/{key}"
-    try:
-        with urlopen(url, timeout=30) as response:
-            header = response.read(12)
-            return (
-                response.headers.get_content_type() == "image/webp"
-                and header[:4] == b"RIFF"
-                and header[8:] == b"WEBP"
-            )
-    except HTTPError as error:
-        if error.code != 404:
-            raise
+def r2_has_webp(endpoint, key):
+    object_key = f"docs/{key}"
+    command = [
+        "aws", "s3api", "--endpoint-url", endpoint, "--no-cli-pager", "--output", "json",
+    ]
+    bucket = ["--bucket", "embedsbc-images"]
+    listing = json.loads(check_output(
+        [*command, "list-objects-v2", *bucket, "--prefix", object_key],
+        text=True,
+    ))
+    if not any(item["Key"] == object_key for item in listing.get("Contents", [])):
         return False
 
+    metadata = json.loads(check_output(
+        [*command, "head-object", *bucket, "--key", object_key],
+        text=True,
+    ))
+    return metadata["ContentType"] == "image/webp" and metadata["ContentLength"] > 12
 
-def main(staging_directory):
+
+def main(staging_directory, endpoint):
     for key, prepare in ((NPU_FIGURE, render_npu_figure), (GENIO_FIGURE, prepare_genio_figure)):
-        if cdn_has_webp(key):
+        if r2_has_webp(endpoint, key):
             print(f"Already available on R2: {key}", flush=True)
         else:
             prepare(staging_directory / key)
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), sys.argv[2])
