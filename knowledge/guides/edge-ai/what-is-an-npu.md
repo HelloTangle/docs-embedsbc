@@ -1,0 +1,48 @@
+# What Is an NPU? A Guide to Neural Processing Units in Embedded Systems
+
+~~~{eval-rst}
+.. meta::
+   :description: Learn how NPUs run inference, how CPU fallback and quantization affect latency, and what to measure when selecting an embedded SoC.
+~~~
+
+An **NPU (neural processing unit)** is a specialized accelerator for the tensor operations used by neural networks. In an embedded SoC, a compatible runtime can assign part or all of a model to the NPU while the CPU coordinates the application. The useful question is whether the target model runs at the required accuracy, latency and power on the available software stack. [Intel processor guide](https://download.intel.com/newsroom/2025/tech-101/tech101-Processor-Guidebook.pdf) · [ONNX Runtime architecture](https://onnxruntime.ai/docs/reference/high-level-design.html)
+
+## How an NPU runs a model
+
+~~~{figure} https://cdn.embedsbc.com/docs/knowledge/guides/edge-ai/npu-inference-flow.webp
+:alt: A model and fixed input conditions enter the compiler, which assigns supported subgraphs to the NPU and routes other operations to a configured fallback provider. Both contribute to the output.
+:class: engineering-diagram
+
+A simplified build and run sequence for an accelerator with graph partitioning. Runtime and compiler details vary by backend.
+~~~
+
+1. **Export and prepare the model.** Choose the input shape, operator set and precision. For static quantization, use calibration data that represents what the application will see.
+2. **Compile and assign work.** The backend checks operators, tensor types, layouts and shape constraints. In ONNX Runtime, execution providers advertise what they can run, and the runtime partitions the graph.
+3. **Run and inspect the whole pipeline.** Supported subgraphs run on the accelerator. If fallback is enabled, unsupported operations can run on the configured fallback provider, often the CPU. Tensor copies, synchronization and layout conversions at boundaries can contribute to latency.
+
+[ONNX Runtime architecture](https://onnxruntime.ai/docs/reference/high-level-design.html) · [ONNX Runtime quantization](https://onnxruntime.ai/docs/performance/quantization.html) · [ONNX Runtime performance troubleshooting](https://onnxruntime.ai/docs/performance/tune-performance/troubleshooting.html)
+
+## CPU, GPU and NPU roles
+
+| Compute engine | Typical role in an embedded workload | Test before choosing |
+| --- | --- | --- |
+| CPU | Application control, preprocessing, postprocessing and operators without accelerator coverage | End-to-end latency with production thread settings and concurrent work |
+| GPU | Graphics and parallel compute, including inference through a supported backend | Kernel support, memory use and contention when graphics and inference run together |
+| NPU | Supported tensor subgraphs using a dedicated inference backend | Compiled graph coverage, boundary overhead, accuracy and power at the required throughput |
+
+The same model can use more than one engine. A single unsupported operator can split two larger accelerator partitions. Use a runtime profile to check the time and copies attributable to that split. An operator count alone says little about which partition dominates latency. [ONNX Runtime troubleshooting](https://onnxruntime.ai/docs/performance/tune-performance/troubleshooting.html)
+
+## What to measure on a real workload
+
+| Question | Measurement to record |
+| --- | --- |
+| Did quantization preserve accuracy? | Compare the original and compiled model with the same held-out inputs and the required task metric |
+| Is acceleration actually active? | Record the runtime, provider and compiled model versions, graph assignments and fallback time |
+| Will it meet the application deadline? | Report median and p95 inference latency and capture-to-output latency separately, with the same batch, input shape and concurrency |
+| Will it hold up in production? | Record sustained throughput, temperature, memory use and power at the intended operating point |
+
+**Worked example.** A 30 fps camera produces a new frame about every 33.3 ms. Assume a sequential path takes 9 ms for capture and preprocessing, 18 ms for the model, and 10 ms for fallback and postprocessing. The complete path takes 37 ms, so that sequential pipeline cannot sustain one result per frame. If stages overlap, measure steady-state throughput and end-to-end latency separately. These numbers illustrate the calculation and are not device measurements.
+
+## How to read the NPU number in a data sheet
+
+TOPS is an arithmetic rate under a vendor's counting, precision and sparsity conditions. For a language model, measure prompt processing and generated tokens per second separately. For a camera model, measure the capture-to-result path with the actual input format and postprocessing. See {doc}`understanding-tops` for rate comparisons and {doc}`the Genio Pro 5100 profile </processors/mediatek/genio-pro-5100>` for an example that separates the specification from model-specific vendor data.

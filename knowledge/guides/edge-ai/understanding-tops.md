@@ -2,6 +2,8 @@
 
 TOPS means trillion operations per second. In an NPU specification it usually describes a peak arithmetic rate under a stated precision and set of operating conditions. One TOPS is 10¹² operations per second.
 
+For operator placement, CPU fallback and workload validation, see {doc}`what-is-an-npu`.
+
 ## Compare ratings on the same basis
 
 Check the precision, sparsity condition, and operation-counting convention. INT8 and INT4 ratings describe different arithmetic formats. If the source counts a multiply-accumulate as two operations, a figure reported in MAC/s needs a factor of two before comparing it with that source's OPS figure.

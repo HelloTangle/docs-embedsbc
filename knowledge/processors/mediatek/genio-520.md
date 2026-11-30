@@ -46,6 +46,8 @@ Genio 520 functional blocks and interfaces. Source: [MediaTek Genio 520 product 
 
 ## Genio 720 vs. Genio 520
 
+For the three-way comparison including camera bandwidth, memory and runtime status, see {doc}`Genio Pro 5100 <genio-pro-5100>`.
+
 | Selection criterion | Genio 720 (MT8391) | Genio 520 (MT8371) |
 | --- | --- | --- |
 | Cortex-A78 maximum clock | 2.6 GHz consumer, 2.4 GHz industrial | 2.2 GHz consumer, 2.0 GHz industrial |

@@ -4,6 +4,8 @@ Explore embedded SoCs by architecture, accelerators, memory, I/O, software suppo
 
 ## Recently added
 
+- {doc}`MediaTek Genio Pro 5100 <mediatek/genio-pro-5100>` for multi-camera vision, higher-speed I/O and on-device models.
+
 - {doc}`TI AM67A <ti/am67a>` for industrial vision, multi-camera input and dedicated inference.
 - {doc}`Samsung Exynos Auto V920 <samsung/exynos-auto-v920>` for automotive cockpit graphics, camera processing and infotainment.
 - {doc}`NXP i.MX 952 <nxp/imx952>` for RGB-IR vision, sensor fusion and heterogeneous real-time processing.
@@ -84,6 +86,7 @@ Dragonwing IQ10 <qualcomm/dragonwing-iq10>
 
 Genio 720 <mediatek/genio-720>
 Genio 520 <mediatek/genio-520>
+Genio Pro 5100 <mediatek/genio-pro-5100>
 ```
 
 ```{toctree}
