@@ -29,6 +29,14 @@ Samsung positions the Exynos Auto V920 as an in-vehicle infotainment (IVI) proce
 
 ## Architecture and documentation scope
 
+~~~{figure} https://cdn.embedsbc.com/docs/knowledge/processors/samsung/exynos-auto-v920/official-product-image.webp
+:alt: Official Samsung Exynos Auto V920 processor illustration
+:class: soc-architecture
+:target: https://cdn.embedsbc.com/docs/knowledge/processors/samsung/exynos-auto-v920/official-product-image.webp
+
+Exynos Auto V920 product illustration. Source: [Samsung Global Newsroom](https://news.samsung.com/global/samsungs-exynos-auto-v920-to-power-hyundai-motors-next-generation-in-vehicle-infotainment-systems).
+~~~
+
 Samsung's public product material groups the design into application compute, graphics and display, neural inference, camera processing, audio and the safety island. The public sources reviewed for this profile provide product illustrations and feature descriptions. Request the functional block diagram, interface matrix, electrical limits, BSP support matrix and safety documentation from Samsung for hardware integration.
 
 ## Cockpit integration checks

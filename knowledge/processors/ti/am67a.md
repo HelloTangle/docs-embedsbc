@@ -31,6 +31,14 @@ TI's AM67A combines a quad-core Cortex-A53 application domain, Cortex-R5F real-t
 
 ## Architecture and official block diagram
 
+~~~{figure} https://cdn.embedsbc.com/docs/knowledge/processors/ti/am67a/official-block-diagram.webp
+:alt: Texas Instruments AM67x functional block diagram
+:class: soc-architecture
+:target: https://cdn.embedsbc.com/docs/knowledge/processors/ti/am67a/official-block-diagram.webp
+
+AM67x family functional block diagram. Source: [Texas Instruments SPRSPA3B, Figure 3-1, page 6](https://www.ti.com/lit/ds/symlink/am67a.pdf#page=6).
+~~~
+
 [TI AM67x functional block diagram, Figure 3-1, page 6](https://www.ti.com/lit/ds/symlink/am67a.pdf#page=6)
 
 TI's diagram covers the AM67x family. Use the device comparison table to determine which blocks are present on a particular ordering code. In particular, the J722S superset and individual production devices can expose different features.
