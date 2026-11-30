@@ -1,15 +1,18 @@
 {% if cards %}
-<div class="docs-home-featured">
+<div class="docs-home-featured-controls" hidden>
+  <button type="button" aria-label="Previous SoCs" aria-controls="featured-soc-list" data-soc-scroll="-1"><span aria-hidden="true">←</span></button>
+  <button type="button" aria-label="Next SoCs" aria-controls="featured-soc-list" data-soc-scroll="1"><span aria-hidden="true">→</span></button>
+</div>
+<ul class="docs-home-featured" id="featured-soc-list" aria-label="Featured SoC profiles">
   {% for card in cards %}
-  <a class="docs-home-soc" href="{{ card.url | e }}">
-    <div class="docs-home-soc-copy">
+  <li>
+    <a class="docs-home-soc" href="{{ card.url | e }}">
       <h3>{{ card.title | e }}</h3>
       <p class="docs-home-soc-updated">Updated <time datetime="{{ card.date | e }}">{{ card.date | e }}</time></p>
       {% if card.summary %}<p>{{ card.summary | e }}</p>{% endif %}
       <span class="docs-home-link">View SoC profile <span aria-hidden="true">→</span></span>
-    </div>
-    {% if card.image %}<img src="{{ card.image | e }}" loading="lazy" decoding="async" alt="{{ card.alt | e }}">{% endif %}
-  </a>
+    </a>
+  </li>
   {% endfor %}
-</div>
+</ul>
 {% endif %}

@@ -20,14 +20,6 @@ def validate_images(app, doctree):
             )
 
 
-def card_art(env, docname):
-    for image in env.get_doctree(docname).findall(nodes.image):
-        if "soc-architecture" not in image["classes"]:
-            continue
-        return image["uri"], image.get("alt", "")
-    return None, ""
-
-
 def export_soc_cards(app, exception):
     if exception is not None or app.builder.format != "html":
         return
@@ -45,15 +37,12 @@ def export_soc_cards(app, exception):
 
     profiles.sort(key=lambda profile: (-profile[0].toordinal(), profile[1]))
     cards = []
-    for updated, docname, summary in profiles[:2]:
-        image, alt = card_art(env, docname)
+    for updated, docname, summary in profiles:
         cards.append({
             "title": env.titles[docname].astext(),
             "url": app.builder.get_target_uri(docname),
             "summary": summary,
             "date": updated.isoformat(),
-            "image": image,
-            "alt": alt,
         })
     manifest = Path(app.outdir) / "_soc_cards.json"
     manifest.write_text(json.dumps(cards, ensure_ascii=False), encoding="utf-8")

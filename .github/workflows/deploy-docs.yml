@@ -88,6 +88,39 @@ jobs:
         fi
         sphinx-build -b html -d _knowledge_doctrees ./knowledge ./_knowledge_build
 
+    - name: Prepare missing knowledge figures
+      shell: bash
+      run: |
+        python -m pip install Pillow==13.0.0
+        if [[ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf ]]; then
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-dejavu-core
+        fi
+        python scripts/prepare_knowledge_figures.py _knowledge_upload
+
+    - name: Upload and verify knowledge figures on R2
+      if: hashFiles('_knowledge_upload/**/*.webp') != ''
+      shell: bash
+      env:
+        AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+        AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        AWS_DEFAULT_REGION: auto
+        R2_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      run: |
+        aws s3 cp _knowledge_upload/ s3://embedsbc-images/docs/ --recursive \
+          --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
+          --content-type image/webp --cache-control 'public, max-age=86400' --no-progress
+        downloaded=$(mktemp)
+        while IFS= read -r -d '' file; do
+          key=${file#_knowledge_upload/}
+          content_type=$(curl --fail --silent --show-error --retry 4 --retry-all-errors \
+            --max-time 25 --output "$downloaded" --write-out '%{content_type}' \
+            "https://cdn.embedsbc.com/docs/$key?verify=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}")
+          test "$content_type" = image/webp
+          cmp "$file" "$downloaded"
+          echo "Verified $key on the CDN"
+        done < <(find _knowledge_upload -type f -name '*.webp' -print0)
+
     # 🌟 6️⃣ 核心修改：将图片极速同步到 Cloudflare R2
     - name: 🚀 Sync Images to Cloudflare R2
       # 安全锁：只有 Python 真的提取了图片（生成了临时文件夹），才执行上传

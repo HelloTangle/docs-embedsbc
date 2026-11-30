@@ -1,6 +1,7 @@
 ---
 soc_updated: "2026-11-30"
 soc_summary: MT8894 with three imaging pipelines, 53 TOPS published NPU performance, and up to 30 GB of LPDDR5X.
+soc_diagram_source: https://genio.mediatek.com/getContentAsset/4753125a-ac8f-453f-a1f1-acb6fe327b38/bb3b3afb-22bd-4001-bd3c-74091b9fe131/Genio-Pro-5100%28MT8894%29-Block-Diagram_261110-%28for-web%29.png?language=en
 ---
 
 # MediaTek Genio Pro 5100 (MT8894)
