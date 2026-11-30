@@ -1,5 +1,5 @@
 ---
-soc_updated: "2026-11-29"
+soc_updated: "2026-11-30"
 soc_summary: Cortex-A55 Linux compute, real-time Cortex-M cores, and an eIQ Neutron NPU for industrial vision and control.
 ---
 
@@ -12,7 +12,7 @@ soc_summary: Cortex-A55 Linux compute, real-time Cortex-M cores, and an eIQ Neut
 
 The i.MX 95 applications processor family combines a Cortex-A55 cluster, separate Cortex-M7 and Cortex-M33 processors, an eIQ Neutron NPU, and an EdgeLock Secure Enclave. It fits designs that put Linux user-space applications, a camera or inference pipeline, and real-time functions on the same platform. The orderable part number and package determine which blocks and operating limits apply.
 
-**Scope.** The primary reference is NXP's industrial data sheet. The orderable derivative, package and drive mode determine the applicable limits. Source review: 29 November 2026.
+**Scope.** The primary reference is NXP's industrial data sheet. The orderable derivative, package and drive mode determine the applicable limits. Source review: 30 November 2026.
 
 ## Specifications
 
@@ -65,6 +65,8 @@ NXP identifies these application markets at the processor-family level. Use the 
 The 19 × 19 mm package is documented up to 6400 MT/s for LPDDR5 and 4266 MT/s for LPDDR4X. The 15 × 15 mm package is documented up to 4266 and 4000 MT/s respectively. These are maximum controller operating points under the specified conditions. On a shipping board, use the memory fitted to the selected SKU and the BSP's actual operating point when estimating bandwidth.
 
 ## Linux, real-time partitioning, and AI
+
+NXP's September 2026 Linux BSP LF6.18.37_2.1.0 covers i.MX 95. For a silicon revision change, match the BSP and firmware to the mask revision. NXP identifies this BSP for Rev D (B1) and provides separate configuration examples for Rev C (B0) and Rev D (B1). [NXP i.MX Linux release list](https://www.nxp.com/design/design-center/software/embedded-software/i-mx-software/embedded-linux-for-i-mx-applications-processors:IMXLINUX) · [NXP Rev C to Rev D migration guidance](https://community.nxp.com/t5/Multi-Source-Translation-Content/2377244-en-US/ta-p/2386026)
 
 NXP documents the i.MX Yocto BSP and its release-specific support. Track BSP, device tree and firmware revisions alongside the application. Decide which MCU owns timing-sensitive work, how Linux exchanges data with it, and how each domain recovers after a restart. [NXP i.MX Linux Reference Manual](https://docs.nxp.com/bundle/RM00293/page/topics/references.html)
 

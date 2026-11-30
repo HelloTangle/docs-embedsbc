@@ -1,5 +1,5 @@
 ---
-soc_updated: "2026-11-28"
+soc_updated: "2026-11-30"
 soc_summary: Orin Nano, NX, and AGX module choices for CUDA and TensorRT, with distinct memory, power modes, and media capabilities.
 ---
 
@@ -12,7 +12,7 @@ soc_summary: Orin Nano, NX, and AGX module choices for CUDA and TensorRT, with d
 
 NVIDIA Jetson Orin is an embedded computing platform built around Orin system-on-chip technology. This profile compares selected **production modules** in the original Orin Nano, Orin NX and AGX Orin families. Modules integrate memory and expose interfaces through carriers. Developer kits bundle a module and carrier, with kit specifications documented separately.
 
-**Scope.** The table below covers representative modules, including configurations enabled by NVIDIA's documented higher-power modes. Figures are published peaks. Source review: 28 November 2026.
+**Scope.** The table below covers representative modules, including configurations enabled by NVIDIA's documented higher-power modes. Figures are published peaks. Source review: 30 November 2026.
 
 ## Representative Orin modules
 
@@ -58,6 +58,8 @@ Orin combines an Arm Cortex-A78AE CPU with an NVIDIA Ampere GPU. The core counts
 Original Orin Nano modules use software for video encoding. NVIDIA documents an H.264 software-encode path for camera applications. For designs that must capture, infer, and encode several streams together, include encode CPU cost in Nano tests or evaluate the hardware encoder limits of NX or AGX. [NVIDIA Orin Nano software encoding guide](https://docs.nvidia.com/jetson/archives/r36.5/DeveloperGuide/SD/Multimedia/SoftwareEncodeInOrinNano.html)
 
 ## JetPack and carrier support
+
+For AGX Orin, Orin NX and Orin Nano, NVIDIA lists JetPack 7.2.2 (November 2026) with Jetson Linux 39.2.2, kernel 6.8 and an Ubuntu 24.04 LTS base. NVIDIA separately lists AGX Orin Industrial with JetPack 6.2.3 / Jetson Linux 36.5.2. Check the exact module, accelerator support and media stack before migrating an existing 6.x deployment. [JetPack archive](https://developer.nvidia.com/embedded/jetpack-archive) · [Jetson Linux module support matrix](https://developer.nvidia.com/embedded/jetson-linux-archive)
 
 JetPack packages the Jetson Linux BSP, NVIDIA drivers, and accelerated libraries. For example, JetPack 6.2 documents Jetson Linux 36.4.3, a Linux 5.15 kernel, an Ubuntu 22.04-based root file system, CUDA 12.6 and TensorRT 10.3. It introduces higher-power modes for supported Orin NX and Nano configurations. Use the NVIDIA release documentation and your carrier vendor's BSP for the version you qualify. [NVIDIA JetPack 6.2 release documentation](https://developer.nvidia.com/embedded/jetpack-sdk-62)
 

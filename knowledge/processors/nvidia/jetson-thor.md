@@ -1,5 +1,5 @@
 ---
-soc_updated: "2026-11-29"
+soc_updated: "2026-11-30"
 soc_summary: Blackwell GPU and Arm Neoverse processing, with precision-specific AI figures and separate vision accelerators.
 ---
 
@@ -50,6 +50,10 @@ NVIDIA's Thor diagram shows the 128 GB T5000 configuration and its associated mo
 | Production software | Match the Jetson Linux, CUDA and TensorRT versions to the model and application. NVIDIA documents clock and power profiles by module SKU |
 
 [NVIDIA Thor architecture overview](https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai/) · [NVIDIA Thor power and performance guide](https://docs.nvidia.com/jetson/archives/r38.4/DeveloperGuide/SD/PlatformPowerAndPerformance/JetsonThor.html)
+
+## JetPack software baseline
+
+NVIDIA's November 2026 JetPack 7.2.2 production release supports T5000 and T4000 with Jetson Linux 39.2.2, kernel 6.8 and an Ubuntu 24.04 LTS base. The release adds zero-copy AF_XDP and additional GMSL sensor support. NVIDIA continues to list T5000 MIG as a technology preview in this release. [Jetson Linux module support matrix](https://developer.nvidia.com/embedded/jetson-linux-archive) · [NVIDIA JetPack 7.2.2 release announcement](https://forums.developer.nvidia.com/t/jetpack-7-2-2-zero-copy-express-data-path-available-with-jetson-linux-39-2-2/389638)
 
 ## Manufacturer-stated target applications
 

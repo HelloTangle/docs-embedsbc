@@ -1,5 +1,5 @@
 ---
-soc_updated: "2026-11-29"
+soc_updated: "2026-11-30"
 soc_summary: Cortex-A78 and Cortex-A55, dual ISPs, and a 9-TOPS NPU for embedded IoT.
 ---
 
@@ -63,4 +63,4 @@ MediaTek lists industrial automation and inspection, smart retail, home devices,
 
 ## Software support
 
-MediaTek's product FAQ confirms Android and Yocto support and describes Ubuntu in the release roadmap. Check the release notes for the exact image and peripheral support. The Android hardware page lists supported features independently from silicon limits. [MediaTek Genio 720 FAQ](https://genio.mediatek.com/genio-720#faq) · [MediaTek Android hardware documentation](https://genio.mediatek.com/doc/android/hw/mt8391-soc.html) · [MediaTek IoT AI Hub](https://genio.mediatek.com/doc/iot-aihub/ai_hub/overview.html)
+MediaTek lists Genio 720 in its Android 16 release notes and documents Yocto support. Canonical opened early access to Ubuntu 24.04 LTS for Genio 520 and 720 in April 2026. Check the image's release status, accelerator support and peripheral coverage for the intended software stack. [MediaTek Android 16 release notes](https://genio.mediatek.com/doc/android/sw/android/release-notes/iot-android-v16-release-note.html) · [Canonical early-access announcement](https://canonical.com/blog/canonical-expands-ubuntu-support-to-next-generation-mediatek-genio-520-and-720-platforms) · [Canonical image downloads](https://ubuntu.com/download/mediatek-genio) · [MediaTek IoT AI Hub](https://genio.mediatek.com/doc/iot-aihub/ai_hub/overview.html)

@@ -4,6 +4,8 @@ Explore embedded SoCs by architecture, accelerators, memory, I/O, software suppo
 
 ## Recently added
 
+- {doc}`TI AM67A <ti/am67a>` for industrial vision, multi-camera input and dedicated inference.
+- {doc}`Samsung Exynos Auto V920 <samsung/exynos-auto-v920>` for automotive cockpit graphics, camera processing and infotainment.
 - {doc}`NXP i.MX 952 <nxp/imx952>` for RGB-IR vision, sensor fusion and heterogeneous real-time processing.
 - {doc}`MediaTek Genio 720 <mediatek/genio-720>` and {doc}`Genio 520 <mediatek/genio-520>` for edge inference and multimedia, with different ISP configurations.
 - {doc}`Qualcomm Dragonwing IQ10 <qualcomm/dragonwing-iq10>` for multi-camera robotics perception and real-time control.
@@ -98,6 +100,15 @@ Processor N100 <intel/n100>
 :hidden:
 
 AM62x Sitara <ti/am62x>
+AM67A <ti/am67a>
+```
+
+```{toctree}
+:caption: Samsung
+:maxdepth: 1
+:hidden:
+
+Exynos Auto V920 <samsung/exynos-auto-v920>
 ```
 
 ```{toctree}
