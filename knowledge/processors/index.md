@@ -4,6 +4,7 @@ Explore embedded SoCs by architecture, accelerators, memory, I/O, software suppo
 
 ## Recently added
 
+- {doc}`NXP i.MX 94 <nxp/imx94>` for TSN networking and real-time control.
 - {doc}`MediaTek Genio Pro 5100 <mediatek/genio-pro-5100>` for multi-camera vision, higher-speed I/O and on-device models.
 
 - {doc}`TI AM67A <ti/am67a>` for industrial vision, multi-camera input and dedicated inference.
@@ -48,6 +49,7 @@ RV1126B <rockchip/rv1126b>
 :maxdepth: 1
 :hidden:
 
+i.MX 94 <nxp/imx94>
 i.MX 95 <nxp/imx95>
 i.MX 952 <nxp/imx952>
 ```

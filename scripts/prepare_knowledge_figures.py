@@ -16,6 +16,8 @@ GENIO_FIGURE = "knowledge/processors/mediatek/genio-pro-5100/official-block-diag
 BSP_FIGURE = "knowledge/guides/linux/what-is-a-board-support-package/bsp-boot-path.webp"
 DEVICE_TREE_FIGURE = "knowledge/guides/linux/device-tree-basics/dts-to-live-tree.webp"
 IMX_COMPARISON_FIGURE = "knowledge/compare/imx95-vs-imx952/vision-platform-checks.webp"
+CSI_FIGURE = "knowledge/guides/linux/mipi-csi-2-basics/camera-to-capture.webp"
+IMX94_FIGURE = "knowledge/processors/nxp/imx94/official-block-diagram.webp"
 GENIO_PROFILE = Path("knowledge/processors/mediatek/genio-pro-5100.md")
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 
@@ -106,6 +108,21 @@ def render_imx_comparison_figure(destination):
     )
 
 
+def render_csi_figure(destination):
+    render_four_stage_figure(
+        destination,
+        "MIPI CSI-2 camera path",
+        "From the sensor to captured frames",
+        (
+            ("Sensor mode", "Set resolution, frame rate, and format"),
+            ("CSI-2 link", "Check lane mapping and link frequency"),
+            ("Receiver and optional ISP", "Verify stream routing and formats"),
+            ("Linux capture", "Measure the sustained frame rate"),
+        ),
+        "Test the full path with all cameras active",
+    )
+
+
 def render_four_stage_figure(destination, title_text, subtitle, stages, footer):
     canvas = Image.new("RGB", (880, 910), "#eef3f8")
     draw = ImageDraw.Draw(canvas)
@@ -148,6 +165,21 @@ def prepare_genio_figure(destination):
         save(background, destination)
 
 
+def prepare_imx94_figure(destination):
+    import pymupdf
+
+    url = "https://www.nxp.com/assets/images/en/block-diagrams/i.MX-94-BD.svg"
+    with urlopen(url, timeout=40) as response:
+        if response.headers.get_content_type() != "image/svg+xml":
+            raise ValueError("NXP did not return the expected SVG block diagram")
+        source = response.read()
+    with pymupdf.open(stream=source, filetype="svg") as document:
+        page = document[0]
+        scale = 1600 / page.rect.width
+        raster = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), colorspace=pymupdf.csRGB)
+        save(Image.frombytes("RGB", (raster.width, raster.height), raster.samples), destination)
+
+
 def r2_has_webp(endpoint, key):
     object_key = f"docs/{key}"
     command = [
@@ -175,6 +207,8 @@ def main(staging_directory, endpoint):
         (BSP_FIGURE, render_bsp_figure),
         (DEVICE_TREE_FIGURE, render_device_tree_figure),
         (IMX_COMPARISON_FIGURE, render_imx_comparison_figure),
+        (CSI_FIGURE, render_csi_figure),
+        (IMX94_FIGURE, prepare_imx94_figure),
     )
     for key, prepare in figures:
         if r2_has_webp(endpoint, key):
