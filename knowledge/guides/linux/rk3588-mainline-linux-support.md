@@ -9,6 +9,8 @@ An RK3588 board can boot mainline Linux while an application still falls back to
 
 **Evidence.** EmbedSBC Docs reviewed the linked maintainer and vendor documentation on November 29, 2026. The commands below are acceptance checks for your own image. This guide contains no EmbedSBC board measurements.
 
+For a board-level release checklist, see {doc}`what-is-a-board-support-package`.
+
 ```{figure} https://cdn.embedsbc.com/docs/knowledge/guides/linux/rk3588-mainline-linux-support/driver-to-application.webp
 :alt: RK3588 Linux paths for GPU, video decode, camera and NPU, from kernel driver through userspace to application verification.
 :class: engineering-diagram

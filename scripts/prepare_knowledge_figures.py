@@ -13,7 +13,11 @@ from PIL import Image, ImageDraw, ImageFont
 
 NPU_FIGURE = "knowledge/guides/edge-ai/npu-inference-flow.webp"
 GENIO_FIGURE = "knowledge/processors/mediatek/genio-pro-5100/official-block-diagram.webp"
+BSP_FIGURE = "knowledge/guides/linux/what-is-a-board-support-package/bsp-boot-path.webp"
+DEVICE_TREE_FIGURE = "knowledge/guides/linux/device-tree-basics/dts-to-live-tree.webp"
+IMX_COMPARISON_FIGURE = "knowledge/compare/imx95-vs-imx952/vision-platform-checks.webp"
 GENIO_PROFILE = Path("knowledge/processors/mediatek/genio-pro-5100.md")
+FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 
 
 def save(image, path):
@@ -26,10 +30,8 @@ def save(image, path):
 def render_npu_figure(destination):
     canvas = Image.new("RGB", (1050, 1030), "#f2f6fb")
     draw = ImageDraw.Draw(canvas)
-    font_dir = Path("/usr/share/fonts/truetype/dejavu")
-
     def center(x, y, text, size, bold=False, color="#10283d"):
-        font = font_dir / ("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf")
+        font = FONT_DIR / ("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf")
         draw.text((x, y), text, font=ImageFont.truetype(str(font), size), fill=color, anchor="mm")
 
     def box(coords, title, subtitle, fill="#ffffff"):
@@ -56,6 +58,76 @@ def render_npu_figure(destination):
     line([(790, 680), (790, 748), (525, 748)], arrow=False)
     box((163, 812, 887, 945), "Produce the result", "Include copies and postprocessing in timing")
     center(525, 987, "Execution order depends on the model graph and runtime.", 24, color="#355069")
+    save(canvas, destination)
+
+
+def render_bsp_figure(destination):
+    render_four_stage_figure(
+        destination,
+        "Embedded Linux boot path",
+        "A typical devicetree-based board",
+        (
+            ("SoC boot ROM", "Loads the first boot stage"),
+            ("Firmware and bootloader", "Initialize hardware and load Linux"),
+            ("Linux kernel + board DTB", "Discover hardware and start drivers"),
+            ("Root filesystem", "Provides init, services, and apps"),
+        ),
+        "BSP build metadata selects the components",
+    )
+
+
+def render_device_tree_figure(destination):
+    render_four_stage_figure(
+        destination,
+        "From DTS to the live tree",
+        "How Linux receives the board description",
+        (
+            ("Board DTS and SoC includes", "Describe the hardware and its wiring"),
+            ("Compiled DTB", "Build the binary for the target board"),
+            ("Bootloader handoff", "Select the DTB and apply any fixups"),
+            ("Live Linux tree", "Inspect nodes and check driver binding"),
+        ),
+        "Verify the live tree on the actual board",
+    )
+
+
+def render_imx_comparison_figure(destination):
+    render_four_stage_figure(
+        destination,
+        "i.MX 95 vs. i.MX 952",
+        "Four checks for a vision design",
+        (
+            ("Camera and ISP", "Check lanes, sensor modes, and RGB-IR"),
+            ("Ethernet and PCIe", "Check package limits and shared PHYs"),
+            ("Part number and BSP", "Confirm features and release support"),
+            ("Concurrent workload", "Test capture, inference, and output"),
+        ),
+        "Qualify the complete pipeline on the carrier",
+    )
+
+
+def render_four_stage_figure(destination, title_text, subtitle, stages, footer):
+    canvas = Image.new("RGB", (880, 910), "#eef3f8")
+    draw = ImageDraw.Draw(canvas)
+    title = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 47)
+    heading = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 39)
+    body = ImageFont.truetype(str(FONT_DIR / "DejaVuSans.ttf"), 30)
+
+    draw.text((60, 42), title_text, font=title, fill="#10283d")
+    draw.text((60, 106), subtitle, font=body, fill="#355069")
+
+    for index, (label, detail) in enumerate(stages):
+        fill = "#dceaf8" if index in (1, 2) else "#ffffff"
+        y = 172 + index * 159
+        if index:
+            draw.line((440, y - 37, 440, y - 9), fill="#386189", width=5)
+            draw.polygon(((429, y - 15), (451, y - 15), (440, y - 2)), fill="#386189")
+        draw.rounded_rectangle((60, y, 820, y + 122), radius=20, fill=fill, outline="#a2b6cb", width=2)
+        draw.text((88, y + 14), label, font=heading, fill="#10283d")
+        draw.text((88, y + 67), detail, font=body, fill="#355069")
+
+    draw.rounded_rectangle((60, 801, 820, 867), radius=15, fill="#183953")
+    draw.text((440, 834), footer, font=body, fill="#ffffff", anchor="mm")
     save(canvas, destination)
 
 
@@ -97,7 +169,14 @@ def r2_has_webp(endpoint, key):
 
 
 def main(staging_directory, endpoint):
-    for key, prepare in ((NPU_FIGURE, render_npu_figure), (GENIO_FIGURE, prepare_genio_figure)):
+    figures = (
+        (NPU_FIGURE, render_npu_figure),
+        (GENIO_FIGURE, prepare_genio_figure),
+        (BSP_FIGURE, render_bsp_figure),
+        (DEVICE_TREE_FIGURE, render_device_tree_figure),
+        (IMX_COMPARISON_FIGURE, render_imx_comparison_figure),
+    )
+    for key, prepare in figures:
         if r2_has_webp(endpoint, key):
             print(f"Already available on R2: {key}", flush=True)
         else:

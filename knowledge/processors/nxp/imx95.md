@@ -77,4 +77,4 @@ NXP's documented NPU path quantizes supported operators to signed or unsigned 8-
 - Confirm the exact ordering code, feature enables, safety scope, and required memory operating point.
 - Validate camera capture, inference, display output, and Ethernet simultaneously using the actual peripheral and memory configuration.
 
-For a related NXP device with different camera and high-speed interfaces, see {doc}`NXP i.MX 952 <imx952>`. For interpretation of accelerator ratings, see {doc}`Understanding TOPS </guides/edge-ai/understanding-tops>`.
+For camera and high-speed I/O trade-offs, see {doc}`/compare/imx95-vs-imx952`. For interpretation of accelerator ratings, see {doc}`Understanding TOPS </guides/edge-ai/understanding-tops>`.

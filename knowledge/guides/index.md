@@ -7,6 +7,8 @@ Learn the engineering concepts that affect embedded platform selection and deplo
 
 edge-ai/what-is-an-npu
 edge-ai/understanding-tops
+linux/what-is-a-board-support-package
+linux/device-tree-basics
 linux/rk3588-mainline-linux-support
 storage/rock-5b-nvme-boot
 ```

@@ -6,4 +6,5 @@ Compare embedded platforms by the constraints that matter to your design, from I
 :maxdepth: 1
 
 rk3588-vs-rk3576
+imx95-vs-imx952
 ```
