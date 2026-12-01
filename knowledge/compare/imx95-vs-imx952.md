@@ -30,9 +30,19 @@ These are family or package limits. Verify feature enables and signal routing on
 
 ## Work through a two-camera design
 
-Consider two 3840 × 2160 sensors at 30 frames/s each with RAW12 output. One stream produces about **2.99 Gb/s of active image payload** before CSI-2 overhead. On two lanes that is about **1.49 Gb/s per lane** before overhead. The two streams together represent about **498 Mpixel/s** of active pixels, close to the i.MX 952's published ISP ceiling. NXP documents a two-4K30 configuration. Use the actual sensor link frequency, sensor format, ISP mode and concurrent processing requirements to confirm that the selected pipeline can sustain it.
+Consider two 3840 × 2160 sensors at 30 frames/s each with RAW12 output. Multiply width × height × frame rate × bits per pixel to get **2.99 Gb/s of active image payload per stream**. Divide by two lanes to get about **1.49 Gb/s per lane** before CSI-2 overhead. For the ISP budget, multiply width × height × frame rate × number of streams to get about **498 Mpixel/s**, close to the published 500 Mpixel/s ceiling. These are illustrative calculations. NXP documents a two-4K30 configuration. Use the actual sensor link frequency, packet overhead, ISP mode and concurrent processing requirements to confirm that the selected pipeline can sustain it.
 
 If the design also needs an NVMe drive and a second Ethernet connection using SGMII, check the i.MX 952's shared PHY before laying out the board. An alternative MAC interface may fit if the selected package and carrier expose it. On i.MX 95, check the package and whether a camera interface shares pins with your intended DSI display. A part-family block diagram is a starting point for the routing review. [NXP i.MX 95 block diagram](https://www.nxp.com/assets/block-diagram/en/i.MX95.pdf) · [NXP i.MX 952 block diagram](https://www.nxp.com/assets/block-diagram/en/i.MX952.pdf)
+
+## Check whether an existing design can migrate
+
+Review board-level signal assignments separately from software images. For a common carrier using two module SKUs, use the module vendors' pin maps. For a board with the SoC soldered directly, use the ordering-specific package and pinout tables. NXP lists hardware compatibility and software migration application notes for the i.MX 95 and i.MX 952. [NXP i.MX 952 documentation](https://www.nxp.com/products/i.MX952#documentation)
+
+| Reuse question | Evidence to gather before committing |
+| --- | --- |
+| Can the same camera connector and display be used? | Record the lane count and mapping for each sensor and panel. Check which combinations can run simultaneously on the proposed routing. |
+| Can NVMe and the second Ethernet port run together? | Record the PHY interface selected by the schematic. Where SGMII shares the PCIe PHY, check whether RGMII or RMII is exposed and meets the network requirements. |
+| Can the existing Linux image configuration be carried forward? | Identify the target boot configuration, DTB, camera driver and tuning files for each SKU. Keep an image manifest for each tested configuration. |
 
 ## Qualify the software on the target hardware
 

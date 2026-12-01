@@ -40,6 +40,28 @@ dtc -I fs -O dts /sys/firmware/devicetree/base > running.dts
 
 These are inspection commands for a devicetree-based Linux target. The last command requires `dtc` and an exported live tree. Its output describes the running configuration and does not restore source labels or the original include layout.
 
+### Separate a missing node from an unbound driver
+
+For a sensor at address `0x48` on logical I²C bus 2, inspect Linux's device entry and driver link. Replace the bus number and address with the values for your board. Linux assigns logical bus numbers, including buses behind an I²C multiplexer. The number can differ from the controller number on the schematic. [Linux I²C sysfs guide](https://docs.kernel.org/i2c/i2c-sysfs.html)
+
+```sh
+dev=/sys/bus/i2c/devices/2-0048
+if [ ! -e "$dev" ]; then
+    printf 'No I2C client at %s\n' "$dev"
+elif [ -L "$dev/driver" ]; then
+    readlink "$dev/driver"
+else
+    printf 'I2C client exists without a bound driver\n'
+fi
+```
+
+| What you observe | What to check next |
+| --- | --- |
+| Sensor node absent or disabled in `running.dts` | Check the selected DTB, overlay application and parent bus status. |
+| Live node present, sysfs client absent | Confirm the logical bus, adapter registration and the child's address. |
+| Sysfs client present, driver link absent | Check the compatible string and kernel configuration. Read the probe log for a failed or deferred dependency. |
+| Driver link present | Read a measurement using the driver's normal interface. Binding establishes that the driver attached. A plausible reading is the next check. |
+
 ## Validate source and hardware separately
 
 Run `make dtbs_check` from the configured kernel build environment for the target architecture. Run `make dt_binding_check` as well if you change a binding schema. Schema checks test the shape of the devicetree and its properties. A hardware test still needs to demonstrate that the target peripheral works through the application's normal interface. Keep the kernel revision, deployed DTB and test result together in the release record. [Linux binding schema tests](https://docs.kernel.org/devicetree/bindings/writing-schema.html#testing)
