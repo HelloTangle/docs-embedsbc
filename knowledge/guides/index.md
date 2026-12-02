@@ -17,6 +17,7 @@ linux/rk3588-mainline-linux-support
 
 linux/mipi-csi-2-basics
 linux/v4l2-media-graph
+linux/csi2-virtual-channels
 ```
 
 ```{toctree}
@@ -25,6 +26,7 @@ linux/v4l2-media-graph
 
 edge-ai/what-is-an-npu
 edge-ai/understanding-tops
+edge-ai/benchmark-an-npu
 ```
 
 ```{toctree}
@@ -32,7 +34,9 @@ edge-ai/understanding-tops
 :maxdepth: 1
 
 linux/tsn-embedded-linux
+linux/linux-ptp-hardware-timestamping
 linux/ab-ota-updates
 linux/sbc-thermal-throttling
 storage/rock-5b-nvme-boot
+storage/emmc-health-on-linux
 ```

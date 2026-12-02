@@ -49,3 +49,5 @@ v4l2-ctl -d /dev/video0 --list-formats-ext
 For device-tree diagnostics, see {doc}`device-tree-basics`. For a dual-camera sizing example, see {doc}`/compare/imx95-vs-imx952`.
 
 For a worked topology example, see {doc}`v4l2-media-graph`.
+
+For multiple cameras on one physical link, see {doc}`csi2-virtual-channels`.

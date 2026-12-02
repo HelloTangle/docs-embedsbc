@@ -34,3 +34,5 @@ A synchronized clock can provide the time base for a gate schedule. At each egre
 4. Calculate guard space for the actual link and preemption configuration. For intuition, serializing 1,500 bytes at 1 Gb/s takes 12 µs, before Ethernet overhead and interframe spacing. A real blocking estimate uses the complete on-wire occupancy of the interfering frame.
 
 These are a calculation and a test procedure. Validate the timing on the release and hardware that will ship. For an example of switch and endpoint integration on a processor, see {doc}`/processors/nxp/imx94`.
+
+To trace synchronization from the network into the application, see {doc}`linux-ptp-hardware-timestamping`.

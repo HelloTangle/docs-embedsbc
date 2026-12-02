@@ -25,6 +25,13 @@ AB_OTA_FIGURE = "knowledge/guides/linux/ab-ota-updates/ab-update-flow.webp"
 THERMAL_FIGURE = "knowledge/guides/linux/sbc-thermal-throttling/thermal-traces.webp"
 GATEWAY_FIGURE = "knowledge/compare/imx94-vs-imx95/gateway-port-topologies.webp"
 HMI_VISION_FIGURE = "knowledge/compare/am625-vs-am67a/hmi-vision-workflows.webp"
+PTP_FIGURE = "knowledge/guides/linux/linux-ptp-hardware-timestamping/ptp-clock-path.webp"
+VIRTUAL_CHANNEL_FIGURE = "knowledge/guides/linux/csi2-virtual-channels/virtual-channel-routing.webp"
+NPU_BENCHMARK_FIGURE = "knowledge/guides/edge-ai/benchmark-an-npu/npu-benchmark-boundaries.webp"
+EMMC_FIGURE = "knowledge/guides/storage/emmc-health-on-linux/emmc-health-check.webp"
+GENIO_COMPARISON_FIGURE = "knowledge/compare/genio-520-vs-720/genio-camera-paths.webp"
+IMX93_COMPARISON_FIGURE = "knowledge/compare/imx93-vs-imx95/imx-edge-device-paths.webp"
+IMX8MP_FIGURE = "knowledge/processors/nxp/imx8m-plus/official-block-diagram.webp"
 GENIO_PROFILE = Path("knowledge/processors/mediatek/genio-pro-5100.md")
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 
@@ -248,6 +255,93 @@ def render_hmi_vision(destination):
     ))
 
 
+def render_ptp_clock_path(destination):
+    render_four_stage_figure(
+        destination, "Linux PTP clock path", "Typical hardware-timestamped client",
+        (
+            ("Network grandmaster", "Sends timing messages"),
+            ("Ethernet interface", "Hardware timestamps packet events"),
+            ("PTP hardware clock", "ptp4l aligns the PHC to network time"),
+            ("System clock", "phc2sys can align it to the PHC"),
+        ),
+        "Check which clock the application reads",
+    )
+
+
+def render_virtual_channels(destination):
+    canvas = Image.new("RGB", (880, 660), "#eef3f8")
+    draw = ImageDraw.Draw(canvas)
+    title = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 43)
+    label = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 32)
+    body = ImageFont.truetype(str(FONT_DIR / "DejaVuSans.ttf"), 29)
+    draw.text((55, 39), "CSI-2 virtual channels", font=title, fill="#10283d")
+    draw.text((55, 104), "Two logical streams on one physical link", font=body, fill="#355069")
+
+    def box(x1, y1, x2, y2, text, fill):
+        draw.rounded_rectangle((x1, y1, x2, y2), radius=16, fill=fill, outline="#a2b6cb", width=2)
+        draw.text(((x1 + x2) // 2, (y1 + y2) // 2), text, font=label, fill="#10283d", anchor="mm")
+
+    blue, green = "#236e9b", "#287464"
+    box(75, 171, 395, 243, "Camera A", "#dceaf8")
+    box(485, 171, 805, 243, "Camera B", "#d9eee8")
+    draw.line((235, 243, 235, 286, 335, 286, 335, 320), width=5, fill=blue)
+    draw.line((645, 243, 645, 286, 545, 286, 545, 320), width=5, fill=green)
+    box(145, 320, 735, 391, "Aggregator assigns VC 0 and VC 1", "white")
+    draw.line((432, 392, 432, 469), width=5, fill=blue)
+    draw.line((449, 392, 449, 469), width=5, fill=green)
+    draw.text((474, 413), "Shared CSI-2 link", font=body, fill="#355069")
+    box(145, 470, 735, 540, "Receiver routes A and B", "white")
+    draw.line((335, 540, 335, 566, 235, 566, 235, 589), width=5, fill=blue)
+    draw.line((545, 540, 545, 566, 645, 566, 645, 589), width=5, fill=green)
+    draw.text((235, 614), "Capture A", font=label, fill=blue, anchor="mm")
+    draw.text((645, 614), "Capture B", font=label, fill=green, anchor="mm")
+    save(canvas, destination)
+
+
+def render_npu_benchmark(destination):
+    render_four_stage_figure(
+        destination, "NPU benchmark boundaries", "One request from input to result",
+        (
+            ("Prepare the input", "Record layout and conversion"),
+            ("Execute the model", "Account for offload and CPU fallback"),
+            ("Wait for the result", "Include transfers and postprocessing"),
+            ("Report the run", "Record accuracy, latency, and drops"),
+        ),
+        "Measure both the backend and whole request",
+    )
+
+
+def render_emmc_health(destination):
+    render_four_stage_figure(
+        destination, "Check eMMC health", "Read the device and track change",
+        (
+            ("Identify the eMMC", "Confirm the whole device and part"),
+            ("Read EXT_CSD", "Collect A/B wear and pre-EOL fields"),
+            ("Record the baseline", "Keep firmware and host write totals"),
+            ("Compare over time", "Look for changes and storage errors"),
+        ),
+        "Wear bands are coarse device estimates",
+    )
+
+
+def render_genio_camera_paths(destination):
+    render_comparison_paths(destination, "Genio 520 vs. Genio 720", (
+        ("Genio 520", ("One sensor", "Single ISP", "Processed feed"),
+         "Verify the required sensor and mode."),
+        ("Genio 720", ("Two sensors", "Dual ISPs", "Two feeds"),
+         "Test both pipelines under the shipping load."),
+    ))
+
+
+def render_imx93_comparison(destination):
+    render_comparison_paths(destination, "i.MX 93 vs. i.MX 95", (
+        ("i.MX 93 — control node", ("Local I/O", "M33 + Linux", "Control loop"),
+         "Check ownership and recovery."),
+        ("i.MX 95 — vision gateway", ("Camera inputs", "ISP + NPU", "Host uplink"),
+         "Check concurrent routing and model support."),
+    ))
+
+
 def render_four_stage_figure(destination, title_text, subtitle, stages, footer):
     canvas = Image.new("RGB", (880, 910), "#eef3f8")
     draw = ImageDraw.Draw(canvas)
@@ -296,6 +390,10 @@ def prepare_imx94_figure(destination):
 
 def prepare_imx93_figure(destination):
     prepare_nxp_svg(destination, "IMX93-BD.svg")
+
+
+def prepare_imx8mp_figure(destination):
+    prepare_nxp_svg(destination, "i.MX-8M-Plus-BD-NEW.svg")
 
 
 def prepare_nxp_svg(destination, filename):
@@ -349,6 +447,13 @@ def main(staging_directory, endpoint):
         (THERMAL_FIGURE, render_thermal_traces),
         (GATEWAY_FIGURE, render_gateway_topologies),
         (HMI_VISION_FIGURE, render_hmi_vision),
+        (PTP_FIGURE, render_ptp_clock_path),
+        (VIRTUAL_CHANNEL_FIGURE, render_virtual_channels),
+        (NPU_BENCHMARK_FIGURE, render_npu_benchmark),
+        (EMMC_FIGURE, render_emmc_health),
+        (GENIO_COMPARISON_FIGURE, render_genio_camera_paths),
+        (IMX93_COMPARISON_FIGURE, render_imx93_comparison),
+        (IMX8MP_FIGURE, prepare_imx8mp_figure),
     )
     for key, prepare in figures:
         if r2_has_webp(endpoint, key):

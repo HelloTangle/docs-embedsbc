@@ -4,6 +4,7 @@ Explore embedded SoCs by architecture, accelerators, memory, I/O, software suppo
 
 ## Recently added
 
+- {doc}`NXP i.MX 8M Plus <nxp/imx8m-plus>` for Linux vision, imaging and on-device inference.
 - {doc}`NXP i.MX 93 <nxp/imx93>` for Linux control applications and Ethos-U65 edge inference.
 - {doc}`NXP i.MX 94 <nxp/imx94>` for TSN networking and real-time control.
 - {doc}`MediaTek Genio Pro 5100 <mediatek/genio-pro-5100>` for multi-camera vision, higher-speed I/O and on-device models.
@@ -50,6 +51,7 @@ RV1126B <rockchip/rv1126b>
 :maxdepth: 1
 :hidden:
 
+i.MX 8M Plus <nxp/imx8m-plus>
 i.MX 93 <nxp/imx93>
 i.MX 94 <nxp/imx94>
 i.MX 95 <nxp/imx95>
