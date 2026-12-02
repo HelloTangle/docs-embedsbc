@@ -55,3 +55,5 @@ findmnt -no SOURCE /
 Keep the results with the exact source manifest and the tested image. That gives the next release a baseline for comparing boot behavior, peripheral support, and recovery.
 
 For DTB selection and peripheral bring-up, see {doc}`device-tree-basics`.
+
+For update and recovery testing, see {doc}`ab-ota-updates`.

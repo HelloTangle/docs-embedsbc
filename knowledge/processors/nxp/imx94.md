@@ -45,3 +45,5 @@ NXP describes industrial control and automotive edge connectivity as target appl
 NXP lists Linux, Zephyr and FreeRTOS among its OS options. Confirm the software release and supported features for the exact board and silicon. Record which core owns each timing-sensitive task, how it exchanges data with Linux, and what happens to the controlled outputs when either domain restarts. Confirm which safety materials apply to the selected part and intended use. [NXP software and documentation](https://www.nxp.com/products/i.MX94#documentation)
 
 For a related i.MX device aimed at vision and larger application workloads, see {doc}`imx95`. For a board-level software validation checklist, see {doc}`/guides/linux/what-is-a-board-support-package`.
+
+For a gateway port budget, see {doc}`/compare/imx94-vs-imx95`. For timing and queue validation, see {doc}`/guides/linux/tsn-embedded-linux`.
