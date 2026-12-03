@@ -11,6 +11,7 @@ extensions = ['myst_parser', 'sphinx_sitemap']
 templates_path = [str(shared / '_templates')]
 source_suffix = {'.rst': 'restructuredtext', '.md': 'markdown'}
 html_theme = 'pydata_sphinx_theme'
+html_title = 'EmbedSBC Docs'
 html_static_path = [str(static)]
 html_css_files = ['site.css']
 html_favicon = str(static / 'embedsbc.png')
@@ -31,7 +32,7 @@ sitemap_url_scheme = '{link}'
 
 __all__ = [
     'project', 'author', 'copyright', 'extensions', 'templates_path',
-    'source_suffix', 'html_theme', 'html_static_path', 'html_css_files',
+    'source_suffix', 'html_theme', 'html_title', 'html_static_path', 'html_css_files',
     'html_favicon', 'html_theme_options', 'html_show_sourcelink',
     'html_baseurl', 'sitemap_url_scheme',
 ]

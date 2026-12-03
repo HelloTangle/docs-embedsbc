@@ -1,5 +1,10 @@
 # Understanding TOPS in Edge AI
 
+```{eval-rst}
+.. meta::
+   :description: Learn what TOPS measures, how precision and sparsity change NPU ratings, and how to compare accelerator specs with measured workloads.
+```
+
 TOPS means trillion operations per second. In an NPU specification it usually describes a peak arithmetic rate under a stated precision and set of operating conditions. One TOPS is 10¹² operations per second.
 
 For operator placement, CPU fallback and workload validation, see {doc}`what-is-an-npu`.

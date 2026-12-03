@@ -1,7 +1,20 @@
 {% extends "!layout.html" %}
 
+{% block htmltitle %}
+  {% if pagename == "index" %}
+    <title>Embedded Systems Engineering — {{ docstitle | e }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
 {% block extrahead %}
   {{ super() }}
+  {% if pagename == "search" %}
+    <meta name="description" content="Search EmbedSBC Docs for processor specifications, embedded Linux guides, and platform comparisons.">
+  {% elif pagename == "genindex" %}
+    <meta name="description" content="Find indexed terms and entries in the EmbedSBC Docs knowledge base.">
+  {% endif %}
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TY3B6Y7DVF"></script>

@@ -1,5 +1,10 @@
 # Engineering Guides
 
+```{eval-rst}
+.. meta::
+   :description: Find practical guides to embedded Linux bring-up, camera pipelines, edge AI, networking, updates, and storage.
+```
+
 Learn the engineering concepts that affect embedded platform selection and deployment.
 
 ```{toctree}

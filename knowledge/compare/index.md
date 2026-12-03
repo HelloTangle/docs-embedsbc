@@ -1,5 +1,10 @@
 # Platform Comparisons
 
+```{eval-rst}
+.. meta::
+   :description: Compare embedded processors by camera and display routing, industrial networking, inference, and Linux software support.
+```
+
 Compare embedded platforms by the constraints that matter to your design, from I/O and media support to model performance.
 
 ```{toctree}

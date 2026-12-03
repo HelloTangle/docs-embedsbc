@@ -3,6 +3,9 @@
 EmbedSBC Docs
 =============
 
+.. meta::
+   :description: Explore embedded processor specifications, Linux and edge AI engineering guides, and platform comparisons for your next design.
+
 .. raw:: html
 
    <section class="docs-home-hero" aria-labelledby="home-intro">

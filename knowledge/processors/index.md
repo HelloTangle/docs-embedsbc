@@ -1,5 +1,10 @@
 # Processors
 
+```{eval-rst}
+.. meta::
+   :description: Browse embedded SoC profiles by vendor, with specifications, official architecture diagrams, Linux support, and design constraints.
+```
+
 Explore embedded SoCs by architecture, accelerators, memory, I/O, software support, and manufacturer-stated applications. Each profile identifies its device scope and links to the underlying documentation.
 
 ## Recently added
