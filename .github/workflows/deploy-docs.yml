@@ -21,8 +21,11 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write # 授予写入权限，以便将改写后的 MD 文件 push 回仓库
-      pages: write
-      id-token: write
+    env:
+      PAGES_ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+    outputs:
+      artifact_id: ${{ steps.pages-artifact.outputs.artifact_id }}
+      artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
 
     steps:
     # 1️⃣ Checkout 仓库
@@ -227,11 +230,48 @@ jobs:
 
     # 1️⃣4️⃣ 将编译好的静态文件打包为 Artifact
     - name: Upload artifact
+      id: pages-artifact
       uses: actions/upload-pages-artifact@v3
       with:
+        name: ${{ env.PAGES_ARTIFACT_NAME }}
         path: './docs_build'
 
-    # 1️⃣5️⃣ 原生部署到 GitHub Pages
-    - name: Deploy to GitHub Pages
-      id: deployment
-      uses: actions/deploy-pages@v4
+  deploy-pages:
+    needs: build-docs
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for the Pages artifact
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.build-docs.outputs.artifact_id }}
+          ARTIFACT_NAME: ${{ needs.build-docs.outputs.artifact_name }}
+        run: |
+          test -n "$ARTIFACT_ID"
+          test -n "$ARTIFACT_NAME"
+          # A finalized upload can take time to appear in the run's artifact list.
+          for attempt in {1..12}; do
+            if visible_ids=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+                -f name="$ARTIFACT_NAME" --jq '.artifacts[] | select(.expired == false) | .id') \
+                && grep -Fxq "$ARTIFACT_ID" <<< "$visible_ids"; then
+              echo "Pages artifact $ARTIFACT_NAME ($ARTIFACT_ID) is available."
+              exit 0
+            fi
+            echo "Pages artifact is not visible yet (attempt $attempt/12)."
+            if ((attempt < 12)); then sleep 5; fi
+          done
+          echo "::error::Pages artifact $ARTIFACT_NAME ($ARTIFACT_ID) did not become available."
+          exit 1
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.build-docs.outputs.artifact_name }}
