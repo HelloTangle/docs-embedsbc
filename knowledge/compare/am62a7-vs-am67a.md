@@ -1,0 +1,33 @@
+# TI AM62A7 vs. AM67A for Camera AI
+
+~~~{eval-rst}
+.. meta::
+   :description: Compare TI AM62A7 and AM67A camera receivers, ISP paths, dedicated inference and validation under simultaneous video workloads.
+~~~
+
+The AM62A7 is a candidate for a camera design that fits one CSI-2 receive interface and its published vision limits. The AM67A is a candidate when several direct camera links or more dedicated inference resources are required. Compare transport, image processing and model execution before treating the number of cameras as a product capability. [TI AM62A7](https://www.ti.com/product/AM62A7) · [TI AM67A](https://www.ti.com/product/AM67A)
+
+~~~{figure} https://cdn.embedsbc.com/docs/knowledge/compare/am62a7-vs-am67a/ti-camera-selection.webp
+:alt: AM62A7 uses one CSI receiver and a shared-link design where supported. AM67A offers several CSI receivers for direct multi-camera candidates.
+:class: engineering-diagram
+:target: https://cdn.embedsbc.com/docs/knowledge/compare/am62a7-vs-am67a/ti-camera-selection.webp
+
+The route through the receiver is the first selection gate. Each design still needs ISP, memory, codec and SDK validation.
+~~~
+
+## Compare the three resource budgets
+
+| Resource | AM62A7 | AM67A |
+| --- | --- | --- |
+| CSI-2 transport | One four-lane receiver. Multiple streams require a supported shared-link design | Four four-lane receivers in TI's device specification. Check board routing and simultaneous limits |
+| ISP path | RGB-IR-capable VPAC with up to 315 Mpixel/s published | VPAC vision subsystem with ISP and RGB-IR support. Verify output combinations in the SDK |
+| Dedicated inference | Up to 2 TOPS at 8-bit and 1 GHz as specified by TI | Up to 4 TOPS total from the two published accelerators |
+| Recording and concurrency | Verify the full processing and encoding workload on the selected release | Verify codec channels, memory traffic and deployment across accelerators on the selected release |
+
+These are silicon figures and interface descriptions. Review exact derivative and SDK support for the business case. [AM62Ax data sheet](https://www.ti.com/lit/ds/symlink/am62a7.pdf) · [AM67x data sheet](https://www.ti.com/lit/ds/symlink/am67a.pdf)
+
+## Work through two inspection designs
+
+**Two 5 MP cameras at 30 fps.** If the application needs 5 million active pixels per frame from each sensor, the two streams total **300 Mpixel/s** before any additional processing overhead. This is close to the AM62A7's published 315 Mpixel/s ISP figure. A shared CSI-2 design still needs a supported aggregator and stream routing. Calculate the transport budget separately from the ISP budget, then verify both outputs and the production model together.
+
+**Four direct camera links with recording.** AM67A's four CSI receivers are a starting point for the board routing. Check exposed lanes, raw or processed output for every sensor, and required encode channels on the SDK. Then measure per-camera drops and the elapsed time from exposure or capture to the application result while recording is active. The cases above describe acceptance tests. See {doc}`/processors/ti/am62a7`, {doc}`/processors/ti/am67a` and {doc}`/guides/linux/csi2-virtual-channels`.

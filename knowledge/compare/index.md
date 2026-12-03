@@ -11,4 +11,6 @@ imx94-vs-imx95
 am625-vs-am67a
 genio-520-vs-720
 imx93-vs-imx95
+am62a7-vs-am67a
+imx8m-plus-vs-imx93
 ```

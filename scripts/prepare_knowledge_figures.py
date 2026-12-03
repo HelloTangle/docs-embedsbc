@@ -32,6 +32,13 @@ EMMC_FIGURE = "knowledge/guides/storage/emmc-health-on-linux/emmc-health-check.w
 GENIO_COMPARISON_FIGURE = "knowledge/compare/genio-520-vs-720/genio-camera-paths.webp"
 IMX93_COMPARISON_FIGURE = "knowledge/compare/imx93-vs-imx95/imx-edge-device-paths.webp"
 IMX8MP_FIGURE = "knowledge/processors/nxp/imx8m-plus/official-block-diagram.webp"
+DMABUF_FIGURE = "knowledge/guides/linux/v4l2-dmabuf-zero-copy/camera-buffer-handoff.webp"
+CAMERA_TIMESTAMP_FIGURE = "knowledge/guides/linux/camera-timestamp-skew/camera-timing-boundaries.webp"
+QUANTIZATION_FIGURE = "knowledge/guides/edge-ai/int8-quantization-for-npus/int8-validation-flow.webp"
+POWER_LOSS_FIGURE = "knowledge/guides/storage/emmc-power-loss-recovery/emmc-durability-path.webp"
+AM62A7_FIGURE = "knowledge/processors/ti/am62a7/official-block-diagram.webp"
+TI_VISION_COMPARISON_FIGURE = "knowledge/compare/am62a7-vs-am67a/ti-camera-selection.webp"
+IMX8MP_COMPARISON_FIGURE = "knowledge/compare/imx8m-plus-vs-imx93/imx-vision-control-paths.webp"
 GENIO_PROFILE = Path("knowledge/processors/mediatek/genio-pro-5100.md")
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 
@@ -342,6 +349,87 @@ def render_imx93_comparison(destination):
     ))
 
 
+def render_dmabuf_handoff(destination):
+    render_four_stage_figure(
+        destination, "Share a camera buffer", "One V4L2 DMA-BUF handoff",
+        (
+            ("Capture writes a frame", "The producer owns the backing buffer"),
+            ("Export a DMA-BUF", "Pass a descriptor and describe layout"),
+            ("Import and consume", "Wait for the captured frame to be ready"),
+            ("Reuse after completion", "Return the buffer to the capture queue"),
+        ),
+        "Check each handoff for a hidden copy",
+    )
+
+
+def render_camera_timestamp_boundaries(destination):
+    canvas = Image.new("RGB", (880, 660), "#eef3f8")
+    draw = ImageDraw.Draw(canvas)
+    title = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 43)
+    label = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 30)
+    body = ImageFont.truetype(str(FONT_DIR / "DejaVuSans.ttf"), 28)
+    draw.text((55, 42), "Camera timestamp boundaries", font=title, fill="#10283d")
+    draw.text((55, 109), "Pair the same event across both cameras", font=body, fill="#355069")
+    events = ("Start of exposure", "End of frame", "Buffer dequeued")
+    for y, name, positions, color in (
+        (265, "Camera A", (180, 445, 675), "#236e9b"),
+        (452, "Camera B", (212, 487, 735), "#287464"),
+    ):
+        draw.text((55, y - 100), name, font=label, fill="#10283d")
+        draw.line((55, y, 826, y), fill="#a2b6cb", width=4)
+        for x, event in zip(positions, events):
+            draw.ellipse((x - 9, y - 9, x + 9, y + 9), fill=color)
+            draw.text((x, y + 34), event, font=body, fill="#10283d", anchor="mm")
+    draw.line((55, 559, 816, 559), fill="#386189", width=4)
+    draw.polygon(((815, 550), (833, 559), (815, 568)), fill="#386189")
+    draw.text((55, 579), "Time — illustrative, not to scale", font=body, fill="#355069")
+    save(canvas, destination)
+
+
+def render_quantization_validation(destination):
+    render_four_stage_figure(
+        destination, "Validate an INT8 model", "Keep evidence at each stage",
+        (
+            ("Start with a reference", "Record floating-point task accuracy"),
+            ("Calibrate INT8", "Use representative deployment inputs"),
+            ("Compile for the NPU", "Check operator placement and fallback"),
+            ("Validate on the device", "Measure accuracy and request latency"),
+        ),
+        "Use a separate evaluation set",
+    )
+
+
+def render_emmc_durability(destination):
+    render_four_stage_figure(
+        destination, "eMMC durability path", "What a power-loss test must verify",
+        (
+            ("Application record", "Write an ID and validate each sync"),
+            ("Filesystem", "Apply the intended durability policy"),
+            ("Block layer and eMMC", "Require cache flushes to reach storage"),
+            ("Recover after reboot", "Compare with an external record log"),
+        ),
+        "Verify each acknowledged record",
+    )
+
+
+def render_ti_vision_comparison(destination):
+    render_comparison_paths(destination, "TI camera path choices", (
+        ("AM62A7 — shared-link candidate", ("Camera feeds", "One CSI input", "ISP + model"),
+         "Qualify aggregate transport and ISP load."),
+        ("AM67A — direct multi-camera candidate", ("Direct links", "CSI receivers", "ISP + model"),
+         "Qualify concurrent streams and encoding."),
+    ))
+
+
+def render_imx8mp_comparison(destination):
+    render_comparison_paths(destination, "Vision and control paths", (
+        ("i.MX 8M Plus — camera pipeline", ("Camera inputs", "ISP + NPU", "Vision output"),
+         "Check sensor tuning, capture, and inference."),
+        ("i.MX 93 — control node", ("Local I/O", "M33 + Linux", "Control task"),
+         "Check ownership, real-time load, and recovery."),
+    ))
+
+
 def render_four_stage_figure(destination, title_text, subtitle, stages, footer):
     canvas = Image.new("RGB", (880, 910), "#eef3f8")
     draw = ImageDraw.Draw(canvas)
@@ -411,6 +499,32 @@ def prepare_nxp_svg(destination, filename):
         save(Image.frombytes("RGB", (raster.width, raster.height), raster.samples), destination)
 
 
+def prepare_am62a7_figure(destination):
+    import pymupdf
+
+    url = "https://www.ti.com/lit/ds/symlink/am62a7.pdf"
+    with urlopen(url, timeout=40) as response:
+        source = response.read()
+    with pymupdf.open(stream=source, filetype="pdf") as document:
+        page = document[4]
+        captions = page.search_for("Figure 3-1. Functional Block Diagram")
+        if not captions:
+            raise ValueError("The AM62Ax block diagram is not on the expected data sheet page")
+        drawings = [item["rect"] for item in page.get_drawings()]
+        candidates = [
+            rect for rect in drawings
+            if rect.width > page.rect.width * 0.6
+            and rect.height > page.rect.height * 0.5
+            and rect.y1 < captions[-1].y0
+        ]
+        if not candidates:
+            raise ValueError("Unable to identify the official AM62Ax diagram boundary")
+        bounds = max(candidates, key=lambda rect: rect.get_area()) + (-5, -5, 5, 5)
+        scale = min(1600 / bounds.width, 1450 / bounds.height)
+        raster = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), clip=bounds, colorspace=pymupdf.csRGB)
+        save(Image.frombytes("RGB", (raster.width, raster.height), raster.samples), destination)
+
+
 def r2_has_webp(endpoint, key):
     object_key = f"docs/{key}"
     command = [
@@ -454,6 +568,13 @@ def main(staging_directory, endpoint):
         (GENIO_COMPARISON_FIGURE, render_genio_camera_paths),
         (IMX93_COMPARISON_FIGURE, render_imx93_comparison),
         (IMX8MP_FIGURE, prepare_imx8mp_figure),
+        (DMABUF_FIGURE, render_dmabuf_handoff),
+        (CAMERA_TIMESTAMP_FIGURE, render_camera_timestamp_boundaries),
+        (QUANTIZATION_FIGURE, render_quantization_validation),
+        (POWER_LOSS_FIGURE, render_emmc_durability),
+        (AM62A7_FIGURE, prepare_am62a7_figure),
+        (TI_VISION_COMPARISON_FIGURE, render_ti_vision_comparison),
+        (IMX8MP_COMPARISON_FIGURE, render_imx8mp_comparison),
     )
     for key, prepare in figures:
         if r2_has_webp(endpoint, key):

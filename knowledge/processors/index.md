@@ -4,6 +4,7 @@ Explore embedded SoCs by architecture, accelerators, memory, I/O, software suppo
 
 ## Recently added
 
+- {doc}`TI AM62A7 <ti/am62a7>` for embedded vision with an RGB-IR ISP and dedicated inference.
 - {doc}`NXP i.MX 8M Plus <nxp/imx8m-plus>` for Linux vision, imaging and on-device inference.
 - {doc}`NXP i.MX 93 <nxp/imx93>` for Linux control applications and Ethos-U65 edge inference.
 - {doc}`NXP i.MX 94 <nxp/imx94>` for TSN networking and real-time control.
@@ -109,6 +110,7 @@ Processor N100 <intel/n100>
 :hidden:
 
 AM62x Sitara <ti/am62x>
+AM62A7 <ti/am62a7>
 AM67A <ti/am67a>
 ```
 
