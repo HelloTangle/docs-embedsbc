@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # TI AM625 vs. AM67A — Choosing Between HMI and Edge Vision
 
 ~~~{eval-rst}
@@ -34,3 +38,12 @@ Use exact variant and board limits when designing the interfaces. [TI multi-disp
 **Multi-camera inspection.** Record the camera formats, frame rates, exposure modes and channel mapping. Run the required ISP outputs and the production model together. Record per-camera drops and the elapsed time from frame capture to result. Repeat with encoding or display active if required. Use the same unit of output at the application boundary when comparing configurations.
 
 For more detail, see {doc}`/processors/ti/am62x`, {doc}`/processors/ti/am67a` and {doc}`/guides/linux/mipi-csi-2-basics`.
+
+## Write the acceptance result for each workload
+
+| Gate | Pass evidence | Investigate if it fails |
+| --- | --- | --- |
+| HMI | The required panel mode and refresh rate stay active with the production UI and background traffic. Repeat blanking and wake and retain the mode and error logs. | Separate panel or bridge bring-up from compositor load. Confirm the selected interface and mode before changing application settings. |
+| Vision | All required sensors deliver their specified frame counts, and the complete capture-to-result path meets the deadline with encoding or display active. | Isolate CSI routing, ISP processing, input conversion and inference, in that order. Record where rates or frame IDs diverge. |
+
+Set thresholds from the shipping workload. For the HMI branch, use the {doc}`panel, fieldbus and inference checks <industrial-hmi-platform-selection>` to exercise the combined load.

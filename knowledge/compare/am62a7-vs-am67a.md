@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # TI AM62A7 vs. AM67A for Camera AI
 
 ~~~{eval-rst}
@@ -31,3 +35,13 @@ These are silicon figures and interface descriptions. Review exact derivative an
 **Two 5 MP cameras at 30 fps.** If the application needs 5 million active pixels per frame from each sensor, the two streams total **300 Mpixel/s** before any additional processing overhead. This is close to the AM62A7's published 315 Mpixel/s ISP figure. A shared CSI-2 design still needs a supported aggregator and stream routing. Calculate the transport budget separately from the ISP budget, then verify both outputs and the production model together.
 
 **Four direct camera links with recording.** AM67A's four CSI receivers are a starting point for the board routing. Check exposed lanes, raw or processed output for every sensor, and required encode channels on the SDK. Then measure per-camera drops and the elapsed time from exposure or capture to the application result while recording is active. The cases above describe acceptance tests. See {doc}`/processors/ti/am62a7`, {doc}`/processors/ti/am67a` and {doc}`/guides/linux/csi2-virtual-channels`.
+
+## Track three independent rates
+
+| Stage | What to budget before hardware selection | Evidence under concurrent load |
+| --- | --- | --- |
+| Capture | Transmitted sensor format, lane rate and frame rate for each stream. Add transport overhead. | Actual sensor mode, frames received and receiver errors per stream. |
+| ISP output | Pixels per second and processed memory format, with actual stride and plane count. | Negotiated format, produced frame rate and drops while all cameras run. |
+| Inference input | Model input size, sampling rate and any necessary copy or format conversion. | Placement, latency and count of completed results against the task deadline. |
+
+Published maxima apply to the stated modes. Use the project's concurrent operating point as the design target. For a common sizing method, see the {doc}`camera lane-budget guide </guides/linux/mipi-csi-2-basics>`.

@@ -1,4 +1,5 @@
 ---
+content_updated: "2026-12-05"
 soc_updated: "2026-11-30"
 soc_summary: Blackwell GPU and Arm Neoverse processing, with precision-specific AI figures and separate vision accelerators.
 ---
@@ -66,3 +67,12 @@ NVIDIA's November 2026 JetPack 7.2.2 production release supports T5000 and T4000
 [NVIDIA Jetson Thor application overview](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/)
 
 See the {doc}`Jetson Orin profile <jetson-orin>` and {doc}`edge AI TOPS guide </guides/edge-ai/understanding-tops>` for context on comparing accelerator ratings across generations.
+
+## Keep module and power-mode evidence in the same record
+
+| Published module | Documented software baseline | Power-mode evidence to capture |
+| --- | --- | --- |
+| T5000 | Jetson Linux 39.2.2 GA | Record the module ID, configured power profile, enclosure airflow and sustained system power. |
+| T4000 | Jetson Linux 39.2.2 GA | Use the T4000 power-profile tables and confirm on production hardware. Developer-kit emulation documents CPU, GPU and memory performance scope. |
+
+The November 2026 software release and its per-module power guide apply to the stated release. Keep a separate record for the active carrier, firmware and supported sensor interfaces. [39.2.2 module support](https://docs.nvidia.com/jetson/archives/r39.2.2/DeveloperGuide/index.html) · [39.2.2 power and performance guide](https://docs.nvidia.com/jetson/archives/r39.2.2/DeveloperGuide/SD/PlatformPowerAndPerformance/JetsonThor.html)

@@ -1,4 +1,5 @@
 ---
+content_updated: "2026-12-05"
 soc_updated: "2026-11-28"
 soc_summary: IQ-9075 configurations for industrial edge AI, with 50 or 100 dense TOPS and board-specific camera and expansion support.
 ---
@@ -67,3 +68,9 @@ Qualcomm documents Yocto-based Qualcomm Linux and Ubuntu options for its evaluat
 ### Which IQ platform is the better fit?
 
 Compare the full camera-to-output pipeline and its memory and cooling requirements. See {doc}`Dragonwing IQ8 </processors/qualcomm/dragonwing-iq8>` for a related configuration with different NPU and PMIC options. See {doc}`Understanding TOPS </guides/edge-ai/understanding-tops>` for the conditions needed to compare published peaks.
+
+## Verify the handoff from model export to runtime
+
+Record the export format and input shape before conversion. Keep the converter version, target artifact checksum, runtime packages and operator-placement report from the shipping image. Confirm model accuracy on the same held-out inputs, then measure end-to-end performance while the regular media workload runs.
+
+For the documented Linux 1.7 baseline, keep the kernel and Yocto versions with that record. For separately documented interface and memory configurations, see the {doc}`higher-capacity platform archive <dragonwing-iq10>`. Use the {doc}`benchmark protocol </guides/edge-ai/benchmark-an-npu>` for comparing deployment results.

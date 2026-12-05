@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # What Is a Board Support Package (BSP) for Embedded Linux?
 
 ```{eval-rst}
@@ -57,3 +61,14 @@ Keep the results with the exact source manifest and the tested image. That gives
 For DTB selection and peripheral bring-up, see {doc}`device-tree-basics`.
 
 For update and recovery testing, see {doc}`ab-ota-updates`.
+
+## Assign ownership for every release artifact
+
+| Artifact | Typical owner in a board project | Evidence before release |
+| --- | --- | --- |
+| Boot firmware and boot media layout | Board bring-up or firmware team | Source revision, configuration, selected boot media and a recovery procedure that works on the intended hardware. |
+| Kernel, device tree and modules | Kernel and hardware integration team | Matching builds and a record of the actual DTB, driver binding, storage path and required peripherals. |
+| Root filesystem and application services | System image and application teams | Source manifest, software versions, essential service tests and a record of persistent data compatibility. |
+| Update policy and factory recovery | Release engineering | Signed or otherwise authenticated artifact IDs under the project policy, boot slot checks, and recovery evidence for failed updates. |
+
+On a smaller project, one person may own multiple rows. Keep the owner and acceptance evidence with each tested artifact, especially where coordinated changes are needed. Start with the {doc}`boot-chain guide <embedded-linux-boot-chain>` to verify the handoffs before testing updates.

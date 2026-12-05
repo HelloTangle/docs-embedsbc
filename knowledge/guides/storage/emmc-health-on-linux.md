@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # How to Check eMMC Health on Linux
 
 ~~~{eval-rst}
@@ -58,3 +62,14 @@ Compare health samples by part and firmware. A wear-band transition cannot tell 
 For a separate validation of deployment and recovery, see {doc}`/guides/linux/ab-ota-updates`.
 
 To confirm which application records survive a cut, follow the {doc}`independent power-loss test <emmc-power-loss-recovery>` with the shipping storage configuration.
+
+## Track the trend before setting a maintenance action
+
+| Sample field | What to keep | How to use it |
+| --- | --- | --- |
+| Device and firmware identity | Traceable device identifier, part, firmware revision and sample timestamp | Compare a continuous series for the same device and use the part's health guidance. |
+| Lifetime bands and pre-EOL | Both raw lifetime bytes, raw pre-EOL value and the part-specific interpretation | Escalate a repeated abnormal status using the maintenance policy. A change to the next band gives no exact failure date. |
+| Host-write interval | Whole-device write-sector counts and boot or reset boundary | Convert a valid counter delta using the block-statistics unit. Label gaps as unknown. Host writes omit internal flash write amplification. |
+| Operational signal | I/O errors, periods of unusual write load, and backup or recovery readiness | Investigate persistent errors promptly. Use the observed trend and service requirements to choose a maintenance window. |
+
+For illustration, a device can remain in one lifetime band even during a large increase in weekly host writes. Confirm that the counter intervals are comparable, then investigate the write source and confirm its durability requirements. A fleet replacement threshold should combine device-specific guidance, observed errors and the operational cost of failure.

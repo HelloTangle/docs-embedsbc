@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # CAN FD on Embedded Linux: A SocketCAN Bring-Up Guide
 
 ~~~{eval-rst}
@@ -61,3 +65,14 @@ Advance when the peer sees the expected frame and neither node reports rising er
 | Controller enters BUS-OFF | Capture the counters and error frames, fix the cause, then apply the appropriate manual or configured restart policy. |
 
 Before qualification, record the board, driver, cable and sample-point configuration. Test the actual node count, payload lengths and message schedule. See {doc}`device-tree-basics` when tracing the controller and transceiver properties back to the board description.
+
+### Compare the capture with the counters
+
+| Illustrative peer capture | Transmitter observation | Interpretation |
+| --- | --- | --- |
+| Classical ID `0x123`, four bytes, no FD flags | No observed increase in error counters | The peer received the frame at nominal timing. |
+| FD ID `0x123`, 12 bytes, BRS clear | No observed increase in error counters | Both nodes handled FD without switching the data rate. |
+| FD ID `0x123`, 12 bytes, BRS set | No observed increase in error counters | The switched-rate frame reached the peer in this test. |
+| Third test missing at the peer | An ACK or protocol error, or rising TX error count if reported | Recheck peer mode and compare data-phase timing and the physical path. |
+
+These are expected observations for the preceding commands. Check counters before and immediately after each test on both nodes, and record which counters the driver actually exposes. A healthy counter in a later snapshot cannot rule out a transient error. For using this bus alongside a display and local inference, see the {doc}`industrial HMI acceptance checks </compare/industrial-hmi-platform-selection>`.

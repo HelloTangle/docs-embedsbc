@@ -1,4 +1,5 @@
 ---
+content_updated: "2026-12-05"
 soc_updated: "2026-11-30"
 soc_summary: Orin Nano, NX, and AGX module choices for CUDA and TensorRT, with distinct memory, power modes, and media capabilities.
 ---
@@ -70,3 +71,13 @@ JetPack packages the Jetson Linux BSP, NVIDIA drivers, and accelerated libraries
 - Test the complete pipeline with capture and storage active if they are part of the product. A benchmark of model execution alone cannot measure those costs.
 
 For an alternative with an integrated NPU and a different software toolchain, see {doc}`Rockchip RK3588 </processors/rockchip/rk3588>`.
+
+## Match the module, carrier and image
+
+| Deployment choice | What to verify on the same board revision |
+| --- | --- |
+| Module and carrier | Record the module SKU and carrier revision, then map camera connectors, PCIe lanes, storage and required external peripherals. |
+| Power mode | Match the chosen profile to the module and carrier power budget. Measure sustained workload throughput at the intended cooling and input power. |
+| Software baseline | NVIDIA lists Jetson Linux 39.2.2 for AGX Orin, Orin NX and Orin Nano. Its 36.x archive lists AGX Orin Industrial separately. Check the carrier BSP and package set for the image you will ship. |
+
+Keep clock profile, flash image and application runtime together. For related module-level release and power checks, see the {doc}`next-generation module archive <jetson-thor>`. [Jetson Linux module support archive](https://developer.nvidia.com/embedded/jetson-linux-archive)

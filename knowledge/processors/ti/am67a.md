@@ -1,4 +1,5 @@
 ---
+content_updated: "2026-12-05"
 soc_updated: "2026-11-30"
 soc_summary: Industrial vision SoC with dual TI inference accelerators, four CSI-2 receivers and shared high-speed I/O.
 ---
@@ -68,3 +69,13 @@ TI's diagram covers the AM67x family. Use the device comparison table to determi
 TI lists industrial and building automation, smart vision cameras, surveillance, industrial PCs and human-machine interfaces among the AM67x family applications. Table 4-1 lists AM67A94 and AM67A74 without AEC-Q100 qualification. Confirm the ordering code and qualification requirements for the intended operating environment. [TI applications and device comparison](https://www.ti.com/lit/ds/symlink/am67a.pdf#page=3)
 
 For a TI family focused on HMI and gateways, see {doc}`TI AM62x <am62x>`.
+
+## Screen the ordering code against the workload
+
+| Hard requirement | Evidence for the exact orderable device |
+| --- | --- |
+| Concurrent cameras | Document available CSI inputs and ISP mode, route each sensor and verify per-stream drops with all paths active. |
+| Inference and media | Use the accelerator and memory limits from the ordered part, then measure model placement, capture-to-result timing and retained encoder throughput. |
+| Physical I/O and deployment | Match package and pin mux to the carrier, and record the precise SDK release and device tree. |
+
+For alternatives organized around system priorities, see the {doc}`display-versus-vision comparison </compare/am625-vs-am67a>` and the {doc}`camera pipeline comparison </compare/am62a7-vs-am67a>`.

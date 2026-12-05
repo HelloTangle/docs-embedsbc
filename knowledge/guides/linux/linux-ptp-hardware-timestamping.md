@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # Linux PTP and Hardware Timestamping Explained
 
 ~~~{eval-rst}
@@ -7,12 +11,11 @@
 
 Precision Time Protocol (PTP) aligns clocks across a network. On an embedded Linux endpoint, an Ethernet interface may have a PTP Hardware Clock (PHC), while applications often read the system clock. Work out which clock timestamps packets and which clock your application actually reads. [Linux PTP hardware clock documentation](https://docs.kernel.org/driver-api/ptp.html)
 
-~~~{figure} https://cdn.embedsbc.com/docs/knowledge/guides/linux/linux-ptp-hardware-timestamping/ptp-clock-path.webp
-:alt: PTP messages reach a hardware-timestamping NIC. ptp4l can synchronize the NIC clock and phc2sys can synchronize the system clock from it.
+~~~{figure} https://cdn.embedsbc.com/docs/knowledge/guides/linux/linux-ptp-hardware-timestamping/ptp-clock-domains.webp
+:alt: The application can receive raw hardware packet timestamps in the NIC clock domain or read the system clock, which can be synchronized from the hardware clock.
 :class: engineering-diagram
-:target: https://cdn.embedsbc.com/docs/knowledge/guides/linux/linux-ptp-hardware-timestamping/ptp-clock-path.webp
 
-Typical receiver-side clock flow in hardware timestamp mode. The correct synchronization direction depends on the role of the node.
+Two timestamp paths on a hardware-timestamped client. Record which clock and timescale each field uses before comparing the paths.
 ~~~
 
 ## Follow the time through the endpoint
@@ -56,3 +59,11 @@ In this example, the port reports that it is following a clock and shows a grand
 For queue scheduling and under-load latency testing, see {doc}`tsn-embedded-linux`.
 
 For two image streams, follow the {doc}`paired-frame timestamp test <camera-timestamp-skew>` to map timestamps to a common clock and count unmatched frames.
+
+| Observation | Evidence to compare | Likely place to investigate |
+| --- | --- | --- |
+| Network offset and application offset are both small | Check grandmaster, PHC-to-system residual and the application's chosen clock against the deployment limits. | Record the result under the intended load. |
+| PHC follows the grandmaster but application times differ by whole seconds | Check the PTP-to-UTC offset and its source, then identify the clock and timescale attached to each field. | Check clock conversion or configuration before changing the network servo. |
+| Packet timestamp stays aligned but application time varies with CPU load | Compare the raw hardware packet timestamp with the timestamp taken at handling or dequeue. | Separate scheduling or queue delay from clock error. |
+
+Use a hardware- or software-timestamped event whose source is explicit. Raw hardware packet timestamps can be in the PHC domain. A timestamp sampled with `CLOCK_MONOTONIC` is suitable for local intervals, but it needs a measured mapping before comparing it with PHC or wall-clock timestamps. [Linux socket timestamping](https://docs.kernel.org/networking/timestamping.html)

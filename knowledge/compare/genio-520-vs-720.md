@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # MediaTek Genio 520 vs. 720 for Embedded Cameras
 
 ~~~{eval-rst}
@@ -39,3 +43,15 @@ If the raw diagnostic feed is required, set its minimum resolution and frame rat
 MediaTek describes the processors as pin-to-pin and software compatible. Verify the module or carrier implementation and device image before reusing a design. Record sensor lane mapping, optics, tuning data, output formats, display and USB routing, and the thermal grade. On each variant, test the required streams first separately, then together with display, encode or inference active. Compare dropped frames and capture-to-result latency using the same measurement boundary.
 
 For detailed specifications, see {doc}`/processors/mediatek/genio-520` and {doc}`/processors/mediatek/genio-720`. For shared camera links, see {doc}`/guides/linux/csi2-virtual-channels`.
+
+## Document what each input must deliver
+
+| Required path | Hardware resource to account for | Software evidence |
+| --- | --- | --- |
+| Raw diagnostic feed | Receiver and DMA route, independent of any processed output requirement. | Raw capture node, correct source identity, format and sustained frame count. |
+| Processed camera feed | Receiver route plus ISP assignment, sensor tuning and processed output buffers. | Per-stream format, actual frame rate and the required image controls. |
+| Two simultaneous feeds | Combined lane load, ISP occupancy and memory traffic for both outputs. | With both streams enabled, log per-node queue depth, misses and any dropped frames. |
+
+Count sensor links and processed outputs separately. If a target image cannot expose the raw and processed paths together, record it as a BSP limitation for that release. Use the {doc}`media graph guide </guides/linux/v4l2-media-graph>` to identify the capture nodes before measuring.
+
+For a design that needs more processed streams than these paths document, consult the {doc}`higher-capacity camera and software profile </processors/mediatek/genio-pro-5100>` and verify the BSP release for the intended sensor modes.

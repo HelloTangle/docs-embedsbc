@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # Linux Hardware Watchdog: Setup, Testing, and Recovery
 
 ~~~{eval-rst}
@@ -60,3 +64,15 @@ Use a controlled watchdog-owner test to stop refreshing without an orderly close
 Size the timeout above the longest legitimate gap between refreshes under the target load. For example, an illustrative effective timeout of 30 seconds and a 45-second reset-to-ready interval can put recovery around 75 seconds after the last refresh. Measure each interval on the product, including startup with storage checks or other slow tasks. Check the worst case against the system's recovery requirement.
 
 Keep reboot count and reset cause where your platform can report them. A reset merely returns control to the boot sequence. See {doc}`ab-ota-updates` for fallback policy and {doc}`embedded-linux-boot-chain` to identify a repeated failure during startup.
+
+## Distinguish a process restart from a system reboot
+
+Read `/proc/sys/kernel/random/boot_id` before the fault and again after recovery. Keep the IDs with serial output and the external client's first successful operation. When the driver exposes a watchdog reset indication, record it separately from the changed boot ID.
+
+| Illustrative observation from separate tests | Boot ID before → after | Reset cause and readiness evidence |
+| --- | --- | --- |
+| A worker stalls and the service manager starts a new process | A → A | No system boot occurred. An external request succeeds again 8 seconds after the fault. |
+| Hardware refresh stops in a controlled bench test | B → C | Board booted again. The platform reports a watchdog reset and the first external request succeeds 63 seconds after the fault. |
+| Reset cause is unavailable | D → E | A fresh boot is confirmed. Record the reset cause as unknown and correlate with the external trace. |
+
+The identifiers and timings are illustrative. A changed boot ID shows Linux started again. Use the platform reset indication or independent capture to attribute the restart to the watchdog. [Linux watchdog sysfs attributes](https://www.kernel.org/doc/Documentation/ABI/testing/sysfs-class-watchdog)

@@ -1,4 +1,5 @@
 ---
+content_updated: "2026-12-05"
 soc_updated: "2026-11-29"
 soc_summary: Oryon application compute, Hexagon inference, and a real-time subsystem for robotics.
 ---
@@ -56,3 +57,12 @@ IQ-10800 functional block diagram. Source: [Qualcomm IQ-10800 product page](http
 Qualcomm lists autonomous mobile manipulation robots, humanoids, industrial robots and general-purpose robots. For a production design, confirm camera and real-time I/O support in the selected software release and size the two compute domains for concurrent operation. [Qualcomm IQ-10800 applications and software](https://www.qualcomm.com/internet-of-things/products/iq10-series/iq-10800) · [Qualcomm Linux documentation](https://www.qualcomm.com/developer/software/qualcomm-linux)
 
 See {doc}`Dragonwing IQ9 <dragonwing-iq9>` and {doc}`Understanding TOPS </guides/edge-ai/understanding-tops>`.
+
+## Check the memory configuration and release together
+
+| Published configuration | Carry into qualification |
+| --- | --- |
+| IQ-10800MD-AA, 64 GB | Record the exact board image and measure available memory during simultaneous capture, processing and inference. |
+| IQ-10800MD-AD, 32 GB | Apply the same model and queue budget. Retest memory headroom and the required physical interface paths. |
+
+The product brief lists Linux and Ubuntu. Obtain the board-specific release and feature list for the ordering configuration, then verify camera routes, external PHYs and accelerator packages. The 1.7 release notes used elsewhere in the family are a separate software baseline. [IQ10 Product Brief Rev. B](https://docs.qualcomm.com/doc/87-A2811-1/87-A2811-1_REV_B_Qualcomm_Dragonwing_IQ10_Series_Platform_Product_Brief.pdf)

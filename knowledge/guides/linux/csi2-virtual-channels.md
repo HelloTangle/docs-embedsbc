@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # MIPI CSI-2 Virtual Channels on Embedded Linux
 
 ~~~{eval-rst}
@@ -49,3 +53,11 @@ Use the transmitter configuration and receiver driver's documented mapping to id
 Two 1920 × 1080 RAW12 streams at 60 fps carry about 2.99 Gb/s of active image payload together. Four D-PHY data lanes would carry about 0.75 Gb/s per lane before packet overhead. Check the aggregator's actual output link frequency, packet overhead and burst behavior, along with receiver contexts and ISP throughput. The IDs do not create extra capacity.
 
 During bring-up, validate one camera at a time, then capture both together. Use a distinct test pattern or scene for each input to catch swapped or duplicated streams. Record negotiated formats, frame count and timestamps from each output. That distinguishes a routing or source-identity problem from dropped frames under contention. See {doc}`mipi-csi-2-basics` for lane-rate sizing and {doc}`v4l2-media-graph` for media topology inspection.
+
+| Check on the illustrative routing above | Expected image on video4 | Expected image on video5 |
+| --- | --- | --- |
+| Enable only camera A with a vertical pattern | Camera A's vertical pattern | No new image from camera B |
+| Enable only camera B with a horizontal pattern | No new image from camera A | Camera B's horizontal pattern |
+| Capture both | Vertical pattern and its own frame sequence | Horizontal pattern and its own frame sequence |
+
+If both nodes show the same marker, verify the transmitter's channel assignment and the active receiver routes before treating it as a bandwidth problem. If the markers are correct but sequences have gaps under load, check receiver errors, downstream throughput and buffer queues. When source identity is confirmed, use the {doc}`paired-frame timestamp test <camera-timestamp-skew>` to quantify skew.

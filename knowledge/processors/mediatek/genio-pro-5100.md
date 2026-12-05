@@ -1,4 +1,5 @@
 ---
+content_updated: "2026-12-05"
 soc_updated: "2026-11-30"
 soc_summary: MT8894 with three imaging pipelines, 53 TOPS published NPU performance, and up to 30 GB of LPDDR5X.
 soc_diagram_source: https://genio.mediatek.com/getContentAsset/4753125a-ac8f-453f-a1f1-acb6fe327b38/bb3b3afb-22bd-4001-bd3c-74091b9fe131/Genio-Pro-5100%28MT8894%29-Block-Diagram_261110-%28for-web%29.png?language=en
@@ -73,3 +74,14 @@ This vendor example illustrates why prompt processing and generated token rate s
 MediaTek lists Yocto for Q1 2027 and Ubuntu for Q2 2027 on the product page. IoT AI Hub v2.2 (2 October 2026) already documents model-specific benchmark data and downloads for the chip. Use that data to identify supported model paths and check the BSP release separately for peripheral and driver availability. [MediaTek product roadmap](https://genio.mediatek.com/genio-pro-5100) · [IoT AI Hub v2.2](https://genio.mediatek.com/doc/iot-aihub/ai_hub/releases/v2_2.html)
 
 MediaTek targets robotics, edge AI, transportation and logistics. For multi-camera designs, qualify sensor timing, ISP assignment, memory pressure and end-to-end inference under simultaneous load. [MediaTek product overview](https://genio.mediatek.com/genio-pro-5100)
+
+## Keep release and benchmark evidence together
+
+| Evidence | What the public sources establish |
+| --- | --- |
+| Documentation snapshot | IoT AI Hub v2.2, dated October 2, 2026, announced benchmark coverage and model downloads for this profile. |
+| Benchmark scope | The linked LiteRT table identifies the model and reports prompt processing and generation separately. Keep the table link and access date when citing either rate. |
+| Reproduction inputs | The platform performance table omits quantization, prompt length, runtime build and power mode for the cited row. Confirm these from the exact artifact and test record before comparing results with a deployment run. |
+| Board software | Check the target board's BSP release notes for available images, peripherals and drivers. Record that release separately from AI Hub model support. |
+
+Source status reviewed December 5, 2026. A versioned benchmark record helps select what to reproduce on the shipping image. [AI Hub release record](https://genio.mediatek.com/doc/iot-aihub/ai_hub/releases/v2_2.html) · [Vendor performance benchmarks](https://genio.mediatek.com/doc/iot-aihub/ai_hub/benchmark.html)

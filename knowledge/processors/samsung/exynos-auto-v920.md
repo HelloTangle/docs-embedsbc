@@ -1,4 +1,5 @@
 ---
+content_updated: "2026-12-05"
 soc_updated: "2026-11-30"
 soc_summary: Automotive cockpit SoC with Cortex-A78AE application cores, Xclipse graphics and a separate safety island.
 ---
@@ -50,3 +51,7 @@ Samsung's public product material groups the design into application compute, gr
 ## Manufacturer-stated applications and availability
 
 Samsung identifies automotive infotainment as the target application, with examples including multi-screen graphics, in-cabin monitoring and protected entertainment. The 2023 announcement's expected vehicle rollout date is a program forecast. Confirm current procurement, orderable variants and lifetime support with Samsung. [Samsung product page](https://semiconductor.samsung.com/processor/automotive-processor/exynos-auto-v920/) · [Samsung automotive processor overview](https://semiconductor.samsung.com/applications/automotive/exynos-for-automotive/)
+
+## Separate public documentation from integration evidence
+
+The product image illustrates the device. The public feature overview identifies the main compute and multimedia blocks. For the integration record, mark exact pin routing, supported concurrent camera and display modes, software releases and safety evidence as requiring their own documentation. The public design-win announcement was dated June 2023. It establishes the announced selection at that time. [Samsung product documentation](https://semiconductor.samsung.com/processor/automotive-processor/exynos-auto-v920/) · [Dated announcement](https://semiconductor.samsung.com/news-events/news/samsungs-exynos-auto-v920-to-power-hyundai-motors-next-generation-in-vehicle-infotainment-systems/)

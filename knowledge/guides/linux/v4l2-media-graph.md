@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # How to Read a V4L2 Media Graph
 
 ~~~{eval-rst}
@@ -51,3 +55,19 @@ Match the bus code and frame dimensions across linked pads. A processing entity 
 After the topology agrees with the intended output, capture frames using the supported application path and verify count, format and sustained frame rate. For lane mapping and bandwidth, see {doc}`mipi-csi-2-basics`. For sensor binding problems, see {doc}`device-tree-basics`.
 
 Once the route and formats are known, see {doc}`v4l2-dmabuf-zero-copy` for verifying buffer handoffs and tracing copies.
+
+## Check the active capture format
+
+The graph shows the device-to-device bus format on linked pads. Query the capture node for the active memory format after the pipeline is configured. `--list-formats-ext` lists capabilities, and `--get-fmt-video` reports the active capture format for the supported queue.
+
+~~~sh
+v4l2-ctl -d /dev/video2 --get-fmt-video
+~~~
+
+| Where to look | Illustrative result | What it establishes |
+| --- | --- | --- |
+| Linked sensor and receiver pads in `media-ctl -p` | `SRGGB10_1X10/1920x1080` on both connected pads | The two ends describe the same raw bus format. |
+| Link into the processed capture entity | Active link from the ISP source pad to the intended node | The chosen route reaches this capture device. |
+| Capture node format | `1920x1080`, FourCC `NV12` on the processed output | The application receives the processed memory format. Check it against what the consumer can accept. |
+
+Basic format agreement should be followed by validating actual frame count and content on the selected node. [Linux V4L2 format query](https://docs.kernel.org/userspace-api/media/v4l/vidioc-g-fmt.html)

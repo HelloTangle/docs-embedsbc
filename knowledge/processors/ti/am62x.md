@@ -1,4 +1,5 @@
 ---
+content_updated: "2026-12-05"
 soc_updated: "2026-11-29"
 soc_summary: Sitara AM62x for HMI and industrial control, with Cortex-A53, Cortex-M4F, PRU, and part-dependent graphics.
 ---
@@ -11,6 +12,8 @@ soc_summary: Sitara AM62x for HMI and industrial control, with Cortex-A53, Corte
 ```
 
 The TI AM62x Sitara family combines Cortex-A53 application processing with a Cortex-M4F MCU and programmable real-time I/O. Its fit depends on the exact SKU: AM625 devices in TI's common datasheet include 3D graphics, while AM623 and AM620-Q1 devices in the same comparison do not include that graphics engine.
+
+Start with the exact ordering code if display outputs, 3D graphics or programmable real-time I/O are mandatory. The PRU option requires feature code C. Verify the device comparison and package pin multiplexing before allocating the carrier interfaces.
 
 **Scope.** This profile covers the AM625, AM625-Q1, AM623 and AM620-Q1 devices named in TI's AM62x datasheet. Source review 29 November 2026.
 
@@ -124,3 +127,13 @@ For a graphical HMI, begin with the exact AM625 ordering code and confirm displa
 Look up the silicon revision before applying a workaround. For example, TI erratum **i2307** covers ROM selection of OSPI clocking modes from the boot configuration. Check its conditions and workaround before signing off an OSPI boot design. Verify the proposed boot sequence on the actual flash part and silicon revision. [TI AM62x silicon errata, SPRZ487G](https://www.ti.com/lit/er/sprz487g/sprz487g.pdf)
 
 For an industrial design that specifically requires an integrated inference accelerator, compare the documented capabilities of {doc}`NXP i.MX 95 </processors/nxp/imx95>`.
+
+## Qualify simultaneous board functions
+
+| Selection gate | Check alongside the ordering code |
+| --- | --- |
+| Display and graphics | Match the required display signal, connector and panel mode to the exact device and carrier. Record whether the chosen variant exposes the required graphics path. |
+| Programmable control | Verify the feature code and MCU or PRU ownership of the required peripheral, pins and interrupts. |
+| Shared I/O | Confirm the complete pin-mux plan with the required interfaces in use at the same time. Run the combined acceptance tests on the production image. |
+
+For a system-level choice between display work and a dedicated vision pipeline, see the {doc}`display-versus-vision comparison </compare/am625-vs-am67a>`.

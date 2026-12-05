@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # NXP i.MX 95 vs. i.MX 952 for Embedded Vision
 
 ```{eval-rst}
@@ -51,3 +55,13 @@ Review board-level signal assignments separately from software images. For a com
 3. Run capture, inference and the required display, recording or networking workload together. Measure sustained frame rate, frame drops, end-to-end latency and temperature on the target system.
 
 For full specifications, see {doc}`/processors/nxp/imx95` and {doc}`/processors/nxp/imx952`.
+
+## Capture what changes before approving a migration
+
+| Change | Pin down before board release | Verify before sign-off |
+| --- | --- | --- |
+| Package and board routing | Exact ordering codes, pinout, power rails, shared PHYs and carrier connectors. | Schematic review against both package tables. |
+| Sensor and image processing | Sensor mode, lane assignments, controls, ISP tuning and output formats. | Raw and processed capture together, with the intended display and inference workload active. |
+| Software image | BSP version, selected device tree, firmware, runtime and model export. | Cold boot, correct model execution, application acceptance and supported recovery. |
+
+Estimate schematic work, sensor retuning, model conversion and regression time separately. Mark evidence tied to the previous design so it can be repeated on the target.

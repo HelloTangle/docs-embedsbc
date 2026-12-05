@@ -1,4 +1,5 @@
 ---
+content_updated: "2026-12-05"
 soc_updated: "2026-11-30"
 soc_summary: Cortex-A78 and Cortex-A55, dual ISPs, and a 9-TOPS NPU for embedded IoT.
 ---
@@ -46,18 +47,9 @@ Genio 720 functional blocks and interfaces. Source: [MediaTek Genio 720 product 
 
 ## Genio 720 vs. Genio 520
 
-For the three-way comparison including camera bandwidth, memory and runtime status, see {doc}`Genio Pro 5100 <genio-pro-5100>`.
+Verify how the requested sensor inputs map to the two ISPs, which tuning and formats are supported, and what the intended software image exposes as separate outputs. Measure delivered frame rate and frame loss with both streams and the production workload active.
 
-| Selection criterion | Genio 720 (MT8391) | Genio 520 (MT8371) |
-| --- | --- | --- |
-| Cortex-A78 maximum clock | 2.6 GHz consumer, 2.4 GHz industrial | 2.2 GHz consumer, 2.0 GHz industrial |
-| ISP path | Two ISPs, up to one 32 MP or two 16 MP cameras at 30 fps | One ISP, up to one 16 MP camera at 30 fps |
-| NPU and platform ratings | 9 TOPS NPU, up to 10 TOPS platform | 9 TOPS NPU, up to 10 TOPS platform |
-| Pin compatibility | Pin-compatible with Genio 520 | Pin-compatible with Genio 720 |
-
-Specify the delivered frame rate and image-processing requirements for each camera. A second CSI receiver or a virtual channel provides a transport path. Processed stream capacity depends on the ISP configuration, so validate the real sensor and mode combination.
-
-[MediaTek Genio 520 (MT8371) specifications](https://genio.mediatek.com/genio-520) · {doc}`Genio 520 processor profile <genio-520>`
+Use the {doc}`dual-camera selection and validation guide </compare/genio-520-vs-720>` for the combined comparison.
 
 ## Manufacturer-stated target applications
 

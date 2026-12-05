@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # ROCK 5B NVMe Boot with SPI Firmware and Recovery
 
 ```{eval-rst}
@@ -64,3 +68,15 @@ A plain installation may show `/dev/nvme0n1p2` as the root source. Partition num
 [Radxa ROCK 5B Maskrom guide](https://docs.radxa.com/en/rock5/rock5b/low-level-dev/install-os/rkdevtool_maskrom) · [Radxa SPI firmware recovery](https://docs.radxa.com/en/rock5/rock5b/low-level-dev/install-os/rkdevtool_spi)
 
 For chip-versus-board I/O differences, see the {doc}`RK3588 hardware profile </processors/rockchip/rk3588>` and the {doc}`RK3588 vs. RK3576 comparison </compare/rk3588-vs-rk3576>`.
+
+## Save the hardware, image and recovery baseline
+
+Before following the flashing steps, record the board revision and image filename, the matching SPI firmware file, and the recovery tools and loader intended for that revision. Keep a working removable recovery image available. Confirm that the documented recovery mode and host-side connection are available before changing SPI.
+
+| Intended operation | Evidence to keep |
+| --- | --- |
+| Update SPI for NVMe boot | Board revision, SPI image identifier, tool result and working removable recovery baseline. |
+| Identify the SSD target | Device identifier, reported capacity and unmounted destination partitions. |
+| Recover a failed SPI boot | The board enters the documented recovery mode and is detected by the host. Use the recovery instructions for that exact board and loader. |
+
+See the {doc}`generic boot-chain troubleshooting guide </guides/linux/embedded-linux-boot-chain>` for distinguishing a firmware failure from Linux root discovery. [Board downloads](https://docs.radxa.com/en/rock5/rock5b/download) · [SPI erase and recovery documentation](https://docs.radxa.com/en/rock5/rock5b/low-level-dev/install-os/rkdevtool_spi)

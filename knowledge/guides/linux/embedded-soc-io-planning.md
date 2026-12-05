@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # Embedded SoC I/O Planning for Industrial Gateways
 
 ~~~{eval-rst}
@@ -36,3 +40,13 @@ On the bench, record hardware revision, image ID, active interfaces and baseline
 See {doc}`device-tree-basics` for board configuration and {doc}`/compare/industrial-gateway-platform-migration` for migration gates.
 
 If the workload also drives a panel and runs local inference, use the {doc}`industrial HMI acceptance checks </compare/industrial-hmi-platform-selection>` to test those functions under concurrent fieldbus load.
+
+## Record lane assignments before and after a design change
+
+| Required path | Example initial route | Example revised route | What passes on the target |
+| --- | --- | --- | --- |
+| Native SATA | Shared PHY lane in SATA mode | Keep SATA on the shared lane | Drive enumerates and transfers while USB is active. |
+| SuperSpeed USB | Same PHY lane in USB mode | Route USB through a separate controller and available upstream link | Device negotiates SuperSpeed and sustains its workload alongside both drives. |
+| NVMe and dual Ethernet | Independent routes in this design | Retain them and recheck the complete allocation | NVMe link width and both active Ethernet ports meet the original requirements under combined load. |
+
+This is a hypothetical reroute. Confirm that the proposed controller has a real, independent route and that the extra traffic fits its upstream bandwidth and power budget. Copy the table into the design record with actual lane names, connector numbers, the matching device tree and the measured result for each row.

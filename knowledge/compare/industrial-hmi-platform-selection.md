@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # Industrial HMI Platform Selection: Display, Control and Inference
 
 ~~~{eval-rst}
@@ -35,3 +39,13 @@ Consider an HMI with one LVDS panel, periodic CAN FD traffic and a quantized ano
 | Model | Record accuracy, p95 end-to-end latency and whole-board power. Include preprocessing and any fallback in the timing. The result meets the target with the HMI and CAN workload active. |
 
 If both approaches meet the requirements, compare software maintenance and the time needed to validate changes. If either misses a hard display or control requirement, resolve that constraint before ranking inference performance. This is a selection workflow. Capture measured results on the intended hardware. [Linux display configuration](https://docs.kernel.org/gpu/drm-kms.html) · [Linux CAN documentation](https://docs.kernel.org/networking/can.html)
+
+## Isolate the first failed gate
+
+| Failure under combined load | First diagnostic check |
+| --- | --- |
+| Panel is dark or the requested mode never becomes active | Check whether the display stack selected the expected connector and mode. Verify the panel enable, backlight control and lane mapping before changing application load. |
+| Control misses deadlines while the display is active | Compare the loop and interrupt timestamps with a baseline without display traffic. Check peripheral ownership and distinguish bus errors from scheduling delay. |
+| Scoring p95 increases while accuracy holds | Compare end-to-end timing with the model profile. Look for queueing, CPU fallback and input or output transfers. |
+
+Keep a passing baseline for each gate, then repeat with the other workloads enabled. For the individual procedures, see {doc}`SocketCAN bring-up </guides/linux/can-fd-socketcan>` and {doc}`end-to-end model benchmarking </guides/edge-ai/benchmark-an-npu>`.

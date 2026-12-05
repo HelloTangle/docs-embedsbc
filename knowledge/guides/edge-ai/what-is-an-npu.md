@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # What Is an NPU? A Guide to Neural Processing Units in Embedded Systems
 
 ~~~{eval-rst}
@@ -46,3 +50,12 @@ The same model can use more than one engine. A single unsupported operator can s
 ## How to read the NPU number in a data sheet
 
 TOPS is an arithmetic rate under stated counting, precision and sparsity conditions. For a language model, measure prompt processing and generated tokens per second separately. For a camera model, measure the capture-to-result path with the actual input format and postprocessing. See {doc}`understanding-tops` for rate comparisons, {doc}`int8-quantization-for-npus` for accuracy and operator placement, and {doc}`benchmark-an-npu` for a repeatable application test.
+
+## What should you check before deploying an NPU model?
+
+| Order | What to verify | Evidence to keep |
+| --- | --- | --- |
+| 1. Export | The exported model produces equivalent outputs with the production input shape and preprocessing. | Model revision and reference outputs. |
+| 2. Convert | The target artifact meets the task accuracy threshold after conversion or quantization. | Held-out evaluation results and conversion settings. |
+| 3. Inspect placement | The intended operations run on the accelerator. Any CPU fallback and transfer are visible in the runtime profile. | Placement report and timings for device boundaries. |
+| 4. Qualify deployment | End-to-end latency, sustained throughput and power meet the requirements with the intended cooling and load. | Sample counts, latency percentiles, errors or drops, and software versions. |

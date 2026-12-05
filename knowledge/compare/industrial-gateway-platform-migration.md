@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # Industrial Gateway Platform Migration: When to Upgrade
 
 ~~~{eval-rst}
@@ -34,3 +38,16 @@ Consider a gateway that logs events to NVMe and is adding CAN FD acquisition. It
 | Change the carrier or storage path | The candidate misses a hard requirement. If two physical PCIe lanes are required, a one-lane routing is disqualifying. If sustained write rate is the requirement, qualify it under concurrent load. |
 
 Keep the current unit as a known-good reference and compare equivalent images, input rates and test durations. See {doc}`/guides/linux/embedded-soc-io-planning` and {doc}`/guides/linux/can-fd-socketcan` for the bench procedures.
+
+## Record the decision with the acceptance results
+
+Use the {download}`migration acceptance CSV <templates/gateway-migration-acceptance.csv>` to record a requirement, its limit and the observed result for each design. Attach the topology, board and image revisions and the test conditions to the run record. Enter thresholds before running the test.
+
+| Illustrative requirement | Example limit to record | Evidence under the planned load |
+| --- | --- | --- |
+| Storage route | At least two physical PCIe lanes, if required by the design | Record both the schematic route and the negotiated link, along with controller and connector identifiers. |
+| Event storage | At least the application's required sustained write rate | Run the same traffic and storage fill level. Record duration, completed writes, queue depth and lost events. |
+| Network delivery | At most the approved packet loss at the stated offered load | Count sent and received packets using the same measurement window. |
+| Recovery | Ready within the approved time after a failed trial | Record the selected slot, fault time and first successful service operation. |
+
+Keep pass, fail and unmeasured results distinct. A migration decision should cite the specific gate that passed, failed or remains open.

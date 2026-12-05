@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # RK3588 Mainline Linux Support for GPU, Video, Camera, and NPU
 
 ```{eval-rst}
@@ -7,7 +11,7 @@
 
 An RK3588 board can boot mainline Linux while an application still falls back to software rendering or decoding. Check the exact board, kernel configuration, device tree and userspace. Start with the feature required by your product. The open graphics and NPU paths have upstream components, and upstream H.264 and HEVC decoding have a documented V4L2 path. For a CSI camera, qualify the sensor-to-capture and sensor-to-processed-output paths separately.
 
-**Evidence.** EmbedSBC Docs reviewed the linked maintainer and vendor documentation on November 29, 2026. The commands below are acceptance checks for your own image. This guide contains no EmbedSBC board measurements.
+**Evidence.** EmbedSBC Docs reviewed the linked maintainer and vendor documentation on December 5, 2026. The commands below are acceptance checks for your own image. This guide contains no EmbedSBC board measurements.
 
 For a board-level release checklist, see {doc}`what-is-a-board-support-package`.
 
@@ -59,3 +63,14 @@ For a release decision, keep one row per workload with board revision, kernel, u
 Start with the board vendor's image if your deployment depends on its tuned camera stack, its packaged media pipeline or a specific RKNN runtime. Identify the exact components your application relies on before moving to mainline. Conversely, for a long-lived system that needs standard Linux interfaces, use the matrix to qualify each required feature on the intended upstream image. Radxa lists different software options by board. [Radxa Rockchip software support matrix](https://docs.radxa.com/en/software-support-matrix/rockchip)
 
 See the {doc}`RK3588 hardware profile </processors/rockchip/rk3588>`, the {doc}`ROCK 5B NVMe boot guide </guides/storage/rock-5b-nvme-boot>` and the {doc}`RK3588 vs. RK3576 comparison </compare/rk3588-vs-rk3576>`.
+
+## Record the component versions behind each result
+
+| Path | Dated upstream evidence | What to identify on the shipping image |
+| --- | --- | --- |
+| Graphics | The Panthor path for the GPU was enabled in Linux 6.10. | Kernel and device tree, firmware packaged with the image, Mesa OpenGL or Vulkan build, and the renderer selected by the application. |
+| Stateless decode | The H.264 and HEVC decoder support was added for this silicon in Linux 7.0. | Decoder node and codec capability, media userspace version, selected decoder and output format. |
+| Camera capture and ISP | The Linux 7.0 contributor notes document a CSI-2 receiver driver alongside continuing camera work. | Sensor driver and device tree, receiver graph, ISP and tuning packages if used, and a captured frame from each required route. |
+| NPU | The kernel documents the Rocket interface; the userspace delegate has a separate support list. | Kernel interface, delegate or vendor runtime build, model placement and any fallback. |
+
+Source review December 5, 2026. A merge version identifies an upstream milestone. Distribution backports, device tree and packaged userspace can change what a board image exposes. [Linux 6.10 graphics contribution](https://www.collabora.com/news-and-blog/news-and-events/kernel-610-keep-the-updates-coming.html) · [Linux 7.0 media contribution](https://www.collabora.com/news-and-blog/news-and-events/from-panthor-to-rk3588-advancing-graphics-video-soc-support-linux-kernel-7.html)

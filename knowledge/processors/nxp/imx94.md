@@ -1,4 +1,5 @@
 ---
+content_updated: "2026-12-05"
 soc_updated: "2026-12-01"
 soc_summary: Preproduction NXP processor family with an integrated three-port TSN switch and Cortex-M real-time domains.
 ---
@@ -47,3 +48,13 @@ NXP lists Linux, Zephyr and FreeRTOS among its OS options. Confirm the software 
 For a related i.MX device aimed at vision and larger application workloads, see {doc}`imx95`. For a board-level software validation checklist, see {doc}`/guides/linux/what-is-a-board-support-package`.
 
 For a gateway port budget, see {doc}`/compare/imx94-vs-imx95`. For timing and queue validation, see {doc}`/guides/linux/tsn-embedded-linux`.
+
+## Allocate port and peripheral ownership explicitly
+
+| Domain decision | Evidence on the selected image |
+| --- | --- |
+| Linux management endpoint | Named connector, controller and PHY route, with link and counters under concurrent load. |
+| Real-time I/O | Owner for pins, interrupts and peripheral clocks, plus firmware revision and timing under Linux load. |
+| Scheduled Ethernet forwarding | Path in the switch, time base, gate configuration, frame sizes and offered load. |
+
+This allocation is a design worksheet. Confirm which roles can run together on the selected pins and firmware. Record the BSP, clock uncertainty, test duration and packet loss with the measured delay. See the {doc}`TSN acceptance checks </guides/linux/tsn-embedded-linux>`.

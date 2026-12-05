@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # MIPI CSI-2 Basics for Embedded Linux Cameras
 
 ```{eval-rst}
@@ -30,7 +34,7 @@ A virtual channel identifies a stream sharing a physical link. For example, an a
 
 For an uncompressed stream, use **width × height × frames per second × transmitted bits per pixel** as the active image payload. A 3840 × 2160 RAW10 stream at 60 fps carries about **4.98 Gb/s** of active image data. Split evenly, that is about **2.49 Gb/s per lane on two D-PHY data lanes**, or **1.24 Gb/s per lane on four**. This calculation excludes packet overhead and ignores how the sensor schedules transmission within the frame.
 
-At a 2.5 Gb/s receiver limit per lane, the two-lane case leaves only **11.68 Mb/s per lane** above the active-payload estimate. Use the sensor's documented mode and actual link frequency to evaluate whether it fits. On D-PHY, a 1.25 GHz link frequency corresponds to a 2.5 Gb/s data rate per lane because data transfers on both clock edges. Check the ISP's pixel rate and memory write traffic separately. Output packing in memory can differ from the transmitted bit depth. [NXP D-PHY bandwidth example](https://www.nxp.com/docs/en/application-note/AN13573.pdf#page=47) · [Linux link frequency guidance](https://docs.kernel.org/driver-api/media/tx-rx.html)
+At a 2.5 Gb/s receiver limit per lane, the two-lane case leaves only **11.68 Mb/s per lane** above the active-payload estimate. Use the sensor's documented mode and actual link frequency to evaluate whether it fits. On D-PHY, a 1.25 GHz link frequency corresponds to a 2.5 Gb/s data rate per lane because data transfers on both clock edges. Check the ISP's pixel rate and memory write traffic separately. Output packing in memory can differ from the transmitted bit depth. [Linux link frequency guidance](https://docs.kernel.org/driver-api/media/tx-rx.html)
 
 ## Trace a missing frame on Linux
 
@@ -46,8 +50,21 @@ v4l2-ctl -d /dev/video0 --list-formats-ext
 2. **Sensor present, no frames.** Confirm the active links and pad formats. Match the configured mode, PHY type and lane map at both ends, then check the kernel log and any receiver counters.
 3. **Raw capture works, processed output is missing.** Check the ISP route, supported format and required tuning data. After basic capture works, measure the target frame rate with the other cameras and workloads active.
 
-For device-tree diagnostics, see {doc}`device-tree-basics`. For a dual-camera sizing example, see {doc}`/compare/imx95-vs-imx952`.
+For device-tree diagnostics, see {doc}`device-tree-basics`.
 
 For a worked topology example, see {doc}`v4l2-media-graph`.
 
 For multiple cameras on one physical link, see {doc}`csi2-virtual-channels`.
+
+## Include overhead in the lane budget
+
+Use the transmitter's emitted byte or packet count for the selected mode. For an illustrative 3840 × 2160 RAW10 stream at 60 fps, suppose the combined per-line overhead is 8 bytes and the combined per-frame metadata budget is 256 bytes. These are hypothetical budget inputs and should be replaced with counts for the actual mode.
+
+| Budget item | Calculation | Rate |
+| --- | --- | --- |
+| Active image | 3840 × 2160 × 60 × 10 bits | 4,976.64 Mb/s |
+| Illustrative line overhead | 8 × 2160 × 60 × 8 bits | 8.29 Mb/s |
+| Illustrative frame metadata | 256 × 60 × 8 bits | 0.12 Mb/s |
+| Average per lane over two lanes | Sum divided by two | 2,492.53 Mb/s |
+
+That leaves about 7.47 Mb/s per lane at 2.5 Gb/s before any additional traffic or idle time. Check burst timing and the negotiated lane rate as well as this average. For multiple streams, verify source identity with {doc}`csi2-virtual-channels` and compare aligned events using {doc}`camera-timestamp-skew`.

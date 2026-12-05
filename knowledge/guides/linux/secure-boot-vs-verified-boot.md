@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # Secure Boot vs. Verified Boot on Embedded Linux
 
 ~~~{eval-rst}
@@ -40,3 +44,14 @@ On a recovery-capable lab unit, keep a known-good slot and modify a block in a d
 Record which keys and versions are accepted for normal and recovery boot, how you confirm the loaded slot, and what happens if both slots fail. Test the rollback policy independently. A valid signature establishes authorization under the key policy. A minimum-version rule is what can reject a correctly signed but obsolete image. Use lab hardware and vendor provisioning instructions when exercising policies that depend on irreversible device state.
 
 See the {doc}`embedded-linux-boot-chain` to place these checks in the boot log and {doc}`ab-ota-updates` for slot health and fallback.
+
+## Tie the running root to the authenticated release
+
+| What to record | Source of expected value | Evidence from the running unit |
+| --- | --- | --- |
+| Release ID and selected FIT configuration | Approved release manifest and signed configuration | Bootloader report identifying the selected configuration and verification result. |
+| Active slot and root partition ID | Storage layout associated with that release | Root mount source and the underlying data device for the verity mapping. Match the physical partition to the expected slot. |
+| Root digest and verification mode | Authenticated release metadata for the selected slot | The active mapping's root digest and error policy, collected with the platform's supported status tool. |
+| Fallback after a failed trial | Known-good release record with its own configuration, partition and digest | The fallback boot reports a matching set of evidence for the known-good release. |
+
+Compare all three identifiers from the same boot. A mapping name or a successful mount alone says little about which release is running. Keep the read-validation result and recovery outcome with the record. [U-Boot FIT signatures](https://docs.u-boot.org/en/latest/usage/fit/signature.html) · [Linux dm-verity target parameters](https://docs.kernel.org/admin-guide/device-mapper/verity.html)

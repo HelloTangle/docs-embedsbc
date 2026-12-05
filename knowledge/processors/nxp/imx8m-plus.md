@@ -1,4 +1,5 @@
 ---
+content_updated: "2026-12-05"
 soc_updated: "2026-12-02"
 soc_summary: Cortex-A53 and Cortex-M7 processing, dual imaging pipelines and NPU acceleration for Linux vision devices.
 ---
@@ -40,3 +41,14 @@ Start with the exact sensor module, lens and raw mode. First confirm raw capture
 For a versioned starting point, NXP's *i.MX 8M Plus Camera and Display Guide* (UG10168, revision `LF6.18.37_2.1.0`, 24 September 2026) describes the V4L2-to-ISP software path. Match the documentation to the deployed BSP and record the sensor driver, ISP tuning revision and inference runtime. Published subsystem ceilings are design inputs for these tests. [NXP UG10168, V4L2 and ISP communication](https://docs.nxp.com/bundle/UG10168/page/topics/v4l2_third-party_user_application_and_isp_stack_co.html) · [NXP i.MX BSP releases and guide versions](https://www.nxp.com/design/design-center/software/embedded-software/i-mx-software/embedded-linux-for-i-mx-applications-processors:IMXLINUX)
 
 See {doc}`/guides/linux/mipi-csi-2-basics` for lane-rate sizing and {doc}`/guides/edge-ai/benchmark-an-npu` for timing the complete workload.
+
+## Capture evidence from sensor input to model result
+
+| Boundary | Record during an acceptance run |
+| --- | --- |
+| Sensor and ISP | Sensor format and rate, selected tuning and raw and processed frame IDs. |
+| ISP output to model input | Pixel format, memory layout, resizing, color conversion and any copy. |
+| Inference runtime | Converted artifact, placement, accuracy and capture-to-result p95 under the intended load. |
+| Concurrent UI | Repeat with production display and application activity. Compare loss, queue growth and power with the baseline. |
+
+Use the {doc}`buffer handoff checklist </guides/linux/v4l2-dmabuf-zero-copy>` to locate conversion and copy evidence.

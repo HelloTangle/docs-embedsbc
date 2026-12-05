@@ -1,4 +1,5 @@
 ---
+content_updated: "2026-12-05"
 soc_updated: "2026-11-30"
 soc_summary: Cortex-A55 Linux compute, real-time Cortex-M cores, and an eIQ Neutron NPU for industrial vision and control.
 ---
@@ -78,3 +79,13 @@ NXP's documented NPU path quantizes supported operators to signed or unsigned 8-
 - Validate camera capture, inference, display output, and Ethernet simultaneously using the actual peripheral and memory configuration.
 
 For camera and high-speed I/O trade-offs, see {doc}`/compare/imx95-vs-imx952`. For interpretation of accelerator ratings, see {doc}`Understanding TOPS </guides/edge-ai/understanding-tops>`.
+
+## Select the package alongside the workload
+
+| Requirement | First screening check | Evidence before release |
+| --- | --- | --- |
+| High-speed network or storage | Use the full ordering code to verify network and PCIe options, then mark every populated lane and port. | Carrier schematic, negotiated links and simultaneous traffic test. |
+| Two camera inputs and display | Mark CSI receivers, the display path and all shared PHY assignments on the same package record. | Two identifiable streams and the required display mode active under load. |
+| Real-time task or model acceleration | Assign peripheral ownership and pin the firmware and runtime for the selected part and image. | Timing and recovery evidence for the real-time task, plus model placement and accuracy. |
+
+For another subsystem where display and deterministic I/O interact, see the {doc}`cockpit integration archive </processors/samsung/exynos-auto-v920>`. [Industrial data sheet](https://www.nxp.com/docs/en/data-sheet/IMX95IEC.pdf)

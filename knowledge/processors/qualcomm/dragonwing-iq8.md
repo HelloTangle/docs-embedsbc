@@ -1,4 +1,5 @@
 ---
+content_updated: "2026-12-05"
 soc_updated: "2026-11-28"
 soc_summary: IQ-8275 industrial edge platform with 20 or 40 dense TOPS, Adreno 623, and Qualcomm Linux or Ubuntu evaluation options.
 ---
@@ -67,3 +68,13 @@ Qualcomm provides Linux and Ubuntu evaluation paths. Qualcomm Linux 1.7 listed I
 Measure the same exported model against the latency target on both candidate configurations, including pre-processing and post-processing. Record package temperature, cooling, and system input power. Confirm an evaluation result transfers to the production SKU before locking the power design.
 
 See {doc}`Dragonwing IQ9 </processors/qualcomm/dragonwing-iq9>` for the related IQ-9075 platform. For comparing silicon peaks, see {doc}`Understanding TOPS </guides/edge-ai/understanding-tops>`.
+
+## Confirm that the carrier exposes every required interface
+
+| Design item | Carrier and software evidence |
+| --- | --- |
+| Camera and encoder | Schematics for the intended receiver routes, the sensor driver and ISP configuration, with simultaneous capture and encode logs. |
+| Expansion and Ethernet | Routed connector lanes and external PHY, followed by negotiated links and sustained traffic. |
+| Toolchain and inference | Software release ID, kernel, converter build and deployed runtime. The documented 1.7 baseline uses Linux 6.6.116 and Yocto Scarthgap 5.0.14 and identifies this SoC as beta. |
+
+A release status applies to that release. Confirm the current feature list for the actual board and run the {doc}`inference qualification protocol </guides/edge-ai/benchmark-an-npu>`. [Versioned release notes](https://docs.qualcomm.com/doc/80-70023-300/)

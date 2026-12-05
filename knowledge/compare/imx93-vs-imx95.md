@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # NXP i.MX 93 vs. i.MX 95 for Edge Devices
 
 ~~~{eval-rst}
@@ -44,3 +48,14 @@ If the DSI panel and both direct links are mandatory, evaluate a different platf
 For a compact controller, test the M33 task with Linux communication, input capture and any inference load active. Record who owns each peripheral and what happens when one domain restarts. For an edge gateway with concurrent video, accelerator work and networking, list each needed camera, display and Ethernet interface. Check shared pins and package constraints, then run all paths together.
 
 Treat an accelerator change as a model deployment change. Rebuild the artifact for the target runtime, inspect operators that fall back to the CPU, and repeat accuracy and end-to-end timing on both systems. Keep the application inputs and reported metric consistent so the comparison captures the platform change. See {doc}`/guides/edge-ai/benchmark-an-npu`, {doc}`/processors/nxp/imx93` and {doc}`/processors/nxp/imx95`.
+
+## Document simultaneous routes for the worked design
+
+| Required function | Hardware record | Evidence from the deployment image |
+| --- | --- | --- |
+| First direct camera | Ordered package, CSI receiver, data lane assignment and connector. | Live device tree endpoint and a distinct test image at the intended rate. |
+| Second direct camera | Independent receiver or documented shared path, with conflicting PHY modes marked. | Both camera streams active, separately identified and free of cross-routing. |
+| Panel | Active panel link and PHY mode, with every port in use marked on the same schematic. | Panel mode stays active while both sensors stream. |
+| Image and firmware | Silicon revision, BSP release, DTB filename and device tree revision. | Boot log and live route configuration correspond to the same hardware record. |
+
+If a required PHY mode conflicts with an active camera interface, resolve the routing decision before attempting a throughput test. See the {doc}`shared-lane planning guide </guides/linux/embedded-soc-io-planning>`.

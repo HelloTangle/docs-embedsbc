@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # Device Tree Basics for Embedded Linux
 
 ```{eval-rst}
@@ -67,3 +71,15 @@ fi
 Run `make dtbs_check` from the configured kernel build environment for the target architecture. Run `make dt_binding_check` as well if you change a binding schema. Schema checks test the shape of the devicetree and its properties. A hardware test still needs to demonstrate that the target peripheral works through the application's normal interface. Keep the kernel revision, deployed DTB and test result together in the release record. [Linux binding schema tests](https://docs.kernel.org/devicetree/bindings/writing-schema.html#testing)
 
 For the rest of the board release checklist, see {doc}`what-is-a-board-support-package`.
+
+## Compare the source, live tree and driver state
+
+For the illustrative sensor above, the board source enables a node at `0x48`. These shortened observations lead to different fixes:
+
+| Inspection | Example observation | Next step |
+| --- | --- | --- |
+| Live tree differs from the intended source | The node in `running.dts` contains `reg = <0x49>`, while the intended source has `reg = <0x48>`. | Confirm the loaded DTB and active overlays. Recheck the live address after deploying the corrected image. |
+| Linux instantiated the expected client | The earlier script prints `I2C client exists without a bound driver` for `2-0048`. | Read probe logs, confirm the matching driver is built or available as a module, and check supply or clock dependencies. |
+| The driver is bound | The `driver` link resolves to a driver directory. | Compare the first sensor reading with a known input before accepting the change. |
+
+If the I²C client exposes an `of_node` link, resolve it to confirm which firmware node created it. This ties Linux's logical bus identity back to the live tree. See the {doc}`boot-chain guide <embedded-linux-boot-chain>` to trace DTB selection earlier in the startup path.

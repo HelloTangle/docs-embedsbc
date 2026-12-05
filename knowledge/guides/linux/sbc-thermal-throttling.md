@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # How to Test Thermal Throttling on an SBC
 
 ~~~{eval-rst}
@@ -34,3 +38,14 @@ The CPU frequency interface may report a requested frequency rather than a hardw
 Choose the steady-state criterion in advance. For example, compare consecutive five-minute windows and report their temperature and throughput deltas, or mark the run as not stabilized if it reaches your time cap first. Keep unchanged load and supply, then repeat with a cooling improvement. An earlier rise in temperature followed by lower clocks and throughput, combined with a delayed or smaller slowdown under better cooling, supports a thermal explanation. Cooler, performance limits and thermal protections should stay within the board's rated conditions.
 
 Report benchmark version, test duration, ambient conditions, cold-window throughput, steady-window throughput and the time when the decline began. A short peak score alone leaves out the sustained behavior that matters for product sizing.
+
+## Align environmental and performance measurements
+
+Use a monotonic elapsed time and the same sampling window for temperature, active frequency domain, input power and completed work. If the power meter has an independent clock, align the beginning of the run and record timestamp uncertainty. The numbers below are illustrative.
+
+| Window | Mean device temperature | Reported mean CPU frequency | Mean input power | Completed work per second |
+| --- | ---: | ---: | ---: | ---: |
+| Cold, 0–10 s | 39 °C | 1,800 MHz | 8.4 W | 60 items/s |
+| Steady, 900–910 s | 76 °C | 1,300 MHz | 7.3 W | 46 items/s |
+
+Retain the time series, run conditions and cooling state. Report dips, timeouts and missing measurements separately. A same-time drop in frequency and throughput is a clue. Repeat with one cooling change and the same load to test the thermal hypothesis.

@@ -23,9 +23,9 @@ TSN_FIGURE = "knowledge/guides/linux/tsn-embedded-linux/tsn-gate-timing.webp"
 MEDIA_GRAPH_FIGURE = "knowledge/guides/linux/v4l2-media-graph/media-graph-example.webp"
 AB_OTA_FIGURE = "knowledge/guides/linux/ab-ota-updates/ab-update-flow.webp"
 THERMAL_FIGURE = "knowledge/guides/linux/sbc-thermal-throttling/thermal-traces.webp"
-GATEWAY_FIGURE = "knowledge/compare/imx94-vs-imx95/gateway-port-topologies.webp"
+GATEWAY_FIGURE = "knowledge/compare/imx94-vs-imx95/gateway-forwarding-paths.webp"
 HMI_VISION_FIGURE = "knowledge/compare/am625-vs-am67a/hmi-vision-workflows.webp"
-PTP_FIGURE = "knowledge/guides/linux/linux-ptp-hardware-timestamping/ptp-clock-path.webp"
+PTP_FIGURE = "knowledge/guides/linux/linux-ptp-hardware-timestamping/ptp-clock-domains.webp"
 VIRTUAL_CHANNEL_FIGURE = "knowledge/guides/linux/csi2-virtual-channels/virtual-channel-routing.webp"
 NPU_BENCHMARK_FIGURE = "knowledge/guides/edge-ai/benchmark-an-npu/npu-benchmark-boundaries.webp"
 TOPS_FIGURE = "knowledge/guides/edge-ai/understanding-tops/tops-comparison-checks.webp"
@@ -254,10 +254,10 @@ def render_comparison_paths(destination, title_text, paths):
 
 def render_gateway_topologies(destination):
     render_comparison_paths(destination, "Two gateway port topologies", (
-        ("i.MX 94 — switched gateway", ("Field link", "On-chip switch", "Field link"),
-         "Check switch, endpoint, and EtherCAT port sharing."),
-        ("i.MX 95 — high-speed host path", ("External switch", "Host Ethernet", "Linux services"),
-         "Check package, host-link rate, and switch support."),
+        ("Integrated forwarding", ("External PHYs", "On-chip switch", "Host path"),
+         "Verify egress scheduling in the switch."),
+        ("External fabric with host uplink", ("Switch + PHYs", "Host Ethernet", "Linux services"),
+         "Check the external switch and its TSN support."),
     ))
 
 
@@ -271,16 +271,12 @@ def render_hmi_vision(destination):
 
 
 def render_ptp_clock_path(destination):
-    render_four_stage_figure(
-        destination, "Linux PTP clock path", "Typical hardware-timestamped client",
-        (
-            ("Network grandmaster", "Sends timing messages"),
-            ("Ethernet interface", "Hardware timestamps packet events"),
-            ("PTP hardware clock", "ptp4l aligns the PHC to network time"),
-            ("System clock", "phc2sys can align it to the PHC"),
-        ),
-        "Check which clock the application reads",
-    )
+    render_comparison_paths(destination, "Linux PTP clock domains", (
+        ("Raw packet timestamp", ("NIC PHC", "Raw stamp", "Packet log"),
+         "ptp4l can align the PHC to network time."),
+        ("Application wall-clock timestamp", ("NIC PHC", "System clock", "App reads time"),
+         "phc2sys applies the configured timescale offset."),
+    ))
 
 
 def render_virtual_channels(destination):

@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # NXP i.MX 94 vs. i.MX 95 for Industrial Gateways
 
 ~~~{eval-rst}
@@ -7,10 +11,10 @@
 
 Start with what the gateway must do to each frame. A line or ring topology may require forwarding through an integrated switch. An edge computer may need a high-speed host uplink plus separate switching. The i.MX 94 has an integrated three-port TSN switch. The i.MX 95 family offers up to 10 GbE on an enabled 19 × 19 mm derivative. NXP lists the i.MX 94 family as preproduction and i.MX 95 as active. Verify the exact parts and supporting software. [NXP i.MX 94](https://www.nxp.com/products/i.MX94) · [NXP i.MX 95](https://www.nxp.com/products/i.MX95)
 
-~~~{figure} https://cdn.embedsbc.com/docs/knowledge/compare/imx94-vs-imx95/gateway-port-topologies.webp
-:alt: Two simplified gateway topologies, one forwarding through the i.MX 94 integrated switch and the other using an i.MX 95 high-speed host uplink with a separate switch where required.
+~~~{figure} https://cdn.embedsbc.com/docs/knowledge/compare/imx94-vs-imx95/gateway-forwarding-paths.webp
+:alt: Two generic forwarding paths, one through external PHYs and an integrated switch, and one using an external switch and PHYs with a host uplink.
 :class: engineering-diagram
-:target: https://cdn.embedsbc.com/docs/knowledge/compare/imx94-vs-imx95/gateway-port-topologies.webp
+:target: https://cdn.embedsbc.com/docs/knowledge/compare/imx94-vs-imx95/gateway-forwarding-paths.webp
 
 Illustrative system topologies. Package options, PHYs, external switching and software determine what a specific board can expose.
 ~~~
@@ -32,3 +36,15 @@ Use the ordering and package tables for specific pin assignments. [NXP i.MX 95 i
 For two switched uplinks, a management port and a two-port EtherCAT subdevice, label each connector by role. Map it to the controller, PHY, pin group and software feature. On i.MX 94, review the shared switch and EtherCAT resources before counting them as concurrently usable. On i.MX 95, an external switch may satisfy the two switched links. Qualify how its host link is wired and how management traffic and scheduled traffic are handled.
 
 During validation, record forwarding latency with background traffic, clock synchronization error where relevant, and link recovery. If fieldbus and host traffic must operate together, run both concurrently and check that management remains reachable. These are engineering checks for the target system. See {doc}`/guides/linux/tsn-embedded-linux` for the measurement approach, and the {doc}`/processors/nxp/imx94` and {doc}`/processors/nxp/imx95` profiles for device-specific details.
+
+## Validate which component forwards a frame
+
+Inject a known flow on one physical port and receive it at another while the host produces background traffic. Record ingress and egress counters, forwarding latency and packet loss. Use the switch and host counters to distinguish forwarding in the fabric from delivery to Linux and software forwarding.
+
+| Test | What to record |
+| --- | --- |
+| Link and routing | Each connector, external PHY, fabric port or host MAC, and the active pin mode. |
+| Time-aware forwarding | The component applying the queue schedule, its time base, gate configuration and traffic class. |
+| Link loss and recovery | Which path stops forwarding, the recovery time and whether management stays available. |
+
+These are acceptance tests for the actual carrier and software. Use the {doc}`PTP time-base checks </guides/linux/linux-ptp-hardware-timestamping>` before interpreting one-way delay.

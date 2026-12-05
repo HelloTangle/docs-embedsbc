@@ -1,4 +1,5 @@
 ---
+content_updated: "2026-12-05"
 soc_updated: "2026-12-02"
 soc_summary: Cortex-A55 Linux compute, Cortex-M33 and Ethos-U65 inference for industrial and IoT designs.
 ---
@@ -43,3 +44,9 @@ NXP documents a machine-learning path involving the Cortex-A, Cortex-M and Ethos
 3. Measure capture or input preparation, inference and postprocessing separately, then measure end-to-end latency and sustained throughput under realistic conditions. Keep the model revision and BSP alongside the results.
 
 NXP supplies i.MX Linux BSPs. Confirm the specific board entry and package contents for the release you intend to deploy. For network switching and additional real-time domains, see {doc}`imx94`. [NXP embedded Linux releases](https://www.nxp.com/design/design-center/software/embedded-software/i-mx-software/embedded-linux-for-i-mx-applications-processors:IMXLINUX)
+
+## Screen the exact derivative for inference
+
+NXP's ordering matrix lists a dual application-core configuration with an NPU (9352) and a dual-core configuration without it (9332). Verify the complete ordering code, package and grade using the current data sheet. If the project requires acceleration, confirm the selected part first, then retain the operator placement report and a reference accuracy check. If CPU inference is acceptable, apply the same end-to-end deadline and power limits.
+
+For the {doc}`camera and control comparison </compare/imx93-vs-imx95>` and {doc}`external image-processing options </compare/imx8m-plus-vs-imx93>`, start with the interface constraints before migrating a model. [NXP ordering and features matrix](https://www.nxp.com/docs/en/fact-sheet/iMX93FAMFS.pdf#page=4)
