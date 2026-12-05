@@ -54,3 +54,5 @@ gmIdentity      001122.fffe.334455
 In this example, the port reports that it is following a clock and shows a grandmaster identity to compare with the deployment record. The `master_offset` sample is the daemon's estimate relative to the grandmaster in nanoseconds. Compare samples over time with the application's time base and, where used, `phc2sys` offset logs. A missing or unexpected grandmaster points back to topology and profile checks. A small PHC offset alongside persistent system-clock error points to the local synchronization path. [LinuxPTP management client](https://www.linuxptp.org/documentation/pmc/)
 
 For queue scheduling and under-load latency testing, see {doc}`tsn-embedded-linux`.
+
+For two image streams, follow the {doc}`paired-frame timestamp test <camera-timestamp-skew>` to map timestamps to a common clock and count unmatched frames.

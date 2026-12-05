@@ -10,6 +10,9 @@
 
 {% block extrahead %}
   {{ super() }}
+  {% if pagename in ("search", "genindex") %}
+    <meta name="robots" content="noindex,follow">
+  {% endif %}
   {% if pagename == "search" %}
     <meta name="description" content="Search EmbedSBC Docs for processor specifications, embedded Linux guides, and platform comparisons.">
   {% elif pagename == "genindex" %}

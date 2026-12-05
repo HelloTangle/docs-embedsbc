@@ -1,0 +1,1 @@
+run_id,trial_id,fault_window,record_id,expected_checksum,external_ack_us,cut_marker_us,ack_status,recovered_checksum,recovery_status,boot_status,ready_after_ms

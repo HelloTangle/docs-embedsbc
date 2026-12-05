@@ -3,6 +3,8 @@
 import json
 from datetime import date
 from pathlib import Path
+from urllib.parse import urljoin
+from xml.etree import ElementTree as ET
 
 from docutils import nodes
 from sphinx.errors import SphinxError
@@ -48,7 +50,42 @@ def export_soc_cards(app, exception):
     manifest.write_text(json.dumps(cards, ensure_ascii=False), encoding="utf-8")
 
 
+def add_article_lastmod(app, exception):
+    if exception is not None or app.builder.format != "html":
+        return
+
+    updated_urls = {}
+    for docname, metadata in app.env.metadata.items():
+        if "content_updated" not in metadata:
+            continue
+        value = metadata["content_updated"]
+        try:
+            updated = date.fromisoformat(value)
+        except (TypeError, ValueError) as exc:
+            raise SphinxError(f"{docname}: content_updated must use YYYY-MM-DD") from exc
+        if value != updated.isoformat():
+            raise SphinxError(f"{docname}: content_updated must use YYYY-MM-DD")
+        url = urljoin(app.config.html_baseurl, app.builder.get_target_uri(docname))
+        updated_urls[url] = value
+
+    if not updated_urls:
+        return
+    namespace = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    ET.register_namespace("", namespace)
+    sitemap_path = Path(app.outdir) / app.config.sitemap_filename
+    sitemap = ET.parse(sitemap_path)
+    for entry in sitemap.getroot():
+        url = entry.findtext(f"{{{namespace}}}loc")
+        if url in updated_urls:
+            lastmod = entry.find(f"{{{namespace}}}lastmod")
+            if lastmod is None:
+                lastmod = ET.SubElement(entry, f"{{{namespace}}}lastmod")
+            lastmod.text = updated_urls[url]
+    sitemap.write(sitemap_path, encoding="utf-8", xml_declaration=True)
+
+
 def setup(app):
     app.connect("doctree-read", validate_images, priority=400)
     app.connect("build-finished", export_soc_cards, priority=800)
+    app.connect("build-finished", add_article_lastmod, priority=900)
     return {"parallel_read_safe": True, "parallel_write_safe": True}

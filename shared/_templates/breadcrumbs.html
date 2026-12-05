@@ -1,0 +1,5 @@
+{% extends "!components/breadcrumbs.html" %}
+
+{% block breadcrumbs %}
+  {{ super() | replace('href="' ~ pathto(root_doc) ~ '"', 'href="/"') }}
+{% endblock %}

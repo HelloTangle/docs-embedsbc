@@ -19,3 +19,12 @@ html_theme_options = {
         {'name': 'Platform Comparisons', 'url': 'compare/index.html'},
     ],
 }
+
+
+def set_homepage_url(app, pagename, templatename, context, doctree):
+    if pagename == "index":
+        context["pageurl"] = app.config.html_baseurl
+
+
+def setup(app):
+    app.connect("html-page-context", set_homepage_url)

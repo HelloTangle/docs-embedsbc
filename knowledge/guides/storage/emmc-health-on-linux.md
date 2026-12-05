@@ -56,3 +56,5 @@ If the counter increases from 8,388,608 to 10,485,760, the difference is 2,097,1
 Compare health samples by part and firmware. A wear-band transition cannot tell you the exact remaining service life. If high write volume accompanies a change, investigate logs, databases, update frequency and free-space policy before sizing a replacement.
 
 For a separate validation of deployment and recovery, see {doc}`/guides/linux/ab-ota-updates`.
+
+To confirm which application records survive a cut, follow the {doc}`independent power-loss test <emmc-power-loss-recovery>` with the shipping storage configuration.

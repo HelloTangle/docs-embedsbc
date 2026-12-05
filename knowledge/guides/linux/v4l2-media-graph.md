@@ -49,3 +49,5 @@ Match the bus code and frame dimensions across linked pads. A processing entity 
 | Frames appear on the wrong node | Capture node differs from the entity at the end of the desired path | Raw versus processed output, memory format and driver capabilities |
 
 After the topology agrees with the intended output, capture frames using the supported application path and verify count, format and sustained frame rate. For lane mapping and bandwidth, see {doc}`mipi-csi-2-basics`. For sensor binding problems, see {doc}`device-tree-basics`.
+
+Once the route and formats are known, see {doc}`v4l2-dmabuf-zero-copy` for verifying buffer handoffs and tracing copies.

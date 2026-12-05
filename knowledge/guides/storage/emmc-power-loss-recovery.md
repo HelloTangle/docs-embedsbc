@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # How to Test eMMC Power-Loss Recovery on Linux
 
 ~~~{eval-rst}
@@ -29,5 +33,15 @@ On Linux, synchronizing a file and synchronizing a newly changed directory entry
 ## Measure with an independent record
 
 Use a recoverable lab unit and a test fixture. Keep an external log of acknowledgements so the same cut cannot erase your test evidence. Write known records with IDs and checksums, apply cuts at defined stages, and compare recovered data with that log. Repeat with the shipping filesystem, mount options, eMMC part and storage fill level. Report acknowledged records missing after recovery, checksum failures, unacknowledged records recovered and boot failures separately.
+
+Use the {download}`power-cut recovery CSV template <templates/emmc-power-cut-recovery.csv>`. Run the recorder and cut trigger from a common external clock. Count a record as acknowledged before the cut only if the independent recorder received the acknowledgement before the cut marker. Keep ambiguous acknowledgements in a separate category. Compare recovered IDs and checksums against the expected values, including for records whose acknowledgement was never observed.
+
+| Illustrative observation | Classification |
+| --- | --- |
+| External recorder confirms record 41 before the cut, and its checksum matches after reboot. | Acknowledged record recovered intact. |
+| External recorder confirms record 42 before the cut, but the record is missing after reboot. | Durability failure for an acknowledged record. |
+| Record 43 is present and valid after reboot, with no confirmed acknowledgement before the cut. | Valid unacknowledged record recovered. Check whether retrying the request can create a duplicate effect. |
+
+Choose repeat counts and acceptance limits before running the test. Report the number of cuts per fault window, confirmed acknowledgements examined, missing or corrupt confirmed records, boot failures and observed readiness time. A run with no failures only demonstrates the storage stack and conditions tested.
 
 For lifetime telemetry, see {doc}`emmc-health-on-linux`. For switching system images and testing update interruption, see {doc}`/guides/linux/ab-ota-updates`.

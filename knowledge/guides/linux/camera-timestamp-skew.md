@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # How to Measure Camera Timestamp Skew in Linux
 
 ~~~{eval-rst}
@@ -31,3 +35,14 @@ Frame timestamps are meaningful only when the time base and the point in the fra
 3. For each valid pair, calculate B minus A. Report signed bias, absolute skew percentiles, maximum observed skew, pair count and unmatched count. Repeat with the normal application load and camera settings.
 
 For illustration, two paired start-of-exposure stamps of 1,000.000 ms and 1,000.180 ms on a common time base give **+180 µs** for B minus A. If those buffers are dequeued 5 ms apart, that is a separate application observation. If the driver uses end-of-frame timestamps, label the result accordingly. For clock validation across endpoints, see {doc}`linux-ptp-hardware-timestamping`. For two streams sharing one physical link, see {doc}`csi2-virtual-channels`.
+
+## Record paired and unmatched frames
+
+Use the {download}`paired-frame CSV template <templates/camera-timestamp-pairs.csv>`. Keep the raw timestamp and its clock domain for each stream. If clock conversion is necessary, record the conversion and its uncertainty with the run. Only fill the skew field for matching events mapped to a common clock.
+
+| Common event | Camera A time | Camera B time | Pair result |
+| --- | --- | --- | --- |
+| Trigger 101 | 1,000,000 µs | 1,000,180 µs | +180 µs signed skew |
+| Trigger 102 | 1,033,333 µs | Missing | Unmatched. Retain the row for the loss count. |
+
+These are illustrative values. Use signed skew to report bias and absolute skew for p95 and maximum. Publish the pairing window, percentile method, valid-pair count, and unmatched count for each stream. Evaluate synchronization across many events under normal load before drawing a conclusion from a small sample. See {doc}`v4l2-dmabuf-zero-copy` if changes to the buffer path also affect delivery time.

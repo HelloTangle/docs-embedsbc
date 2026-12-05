@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # Embedded Linux Boot Chain: From Boot ROM to Root Filesystem
 
 ~~~{eval-rst}
@@ -43,6 +47,25 @@ On this illustrative design, SPI holds the bootloader, a separate boot partition
 | Storage discovery | PCIe endpoint appears, then the NVMe namespace and its partitions | No NVMe namespace appears before the root-device wait |
 | Root mount | Linux reports mounting ext4 and then starts init | Linux keeps waiting for the configured root device |
 
+### Compare the first point of divergence
+
+The following paired serial excerpts are illustrative. Device names, identifiers and exact messages depend on the target.
+
+~~~text
+Known-good boot                          Boot stalled before root mount
+Starting kernel ...                      Starting kernel ...
+Command line: root=PARTUUID=... rootwait  Command line: root=PARTUUID=... rootwait
+nvme nvme0: pci function ...              Waiting for root device PARTUUID=...
+ nvme0n1: p1 p2
+VFS: Mounted root (ext4 filesystem) ...
+~~~
+
+| First missing checkpoint | Next diagnostic branch |
+| --- | --- |
+| Linux finds no NVMe namespace | Compare the PCIe link and NVMe probe logs. Check device tree, lane routing, power and early driver availability. |
+| Namespace and partition appear, but root is still waiting | Check the effective `root=` against the intended partition ID and slot from the rescue image. |
+| Correct partition appears, but mounting fails | Inspect the filesystem error, filesystem support and mount options. Keep the failing image and reproduce the condition on a lab unit. |
+
 1. Compare the effective kernel command line with the known-good unit. From a working rescue image, run `lsblk -o NAME,PARTUUID,FSTYPE,MOUNTPOINT` to match the intended partition to `root=`.
 2. If the namespace is absent in the failing Linux log, compare PCIe link and NVMe probe messages. Check the shipped DTB, controller power and link, and confirm the PCIe host and NVMe drivers are available at early boot. With this direct-mount design they must be built into the kernel.
 3. If Linux lists the namespace and partition but still waits, compare the effective partition identifier again. If it finds the partition but cannot mount it, check filesystem type, driver availability and filesystem integrity.
@@ -53,4 +76,4 @@ The fix passes when a cold boot on the shipping image enumerates the expected na
 
 On a running reference unit, collect `cat /proc/cmdline`, `lsblk -o NAME,PARTUUID,FSTYPE,MOUNTPOINT`, and `findmnt /`. The last command may report a mapped or overlay filesystem. Record the underlying devices as well if your design uses them. Keep these records with the bootloader build, DTB name and serial log. Then reproduce the failure on a recovery-capable bench unit while changing one variable at a time.
 
-Continue with {doc}`device-tree-basics` for hardware description, {doc}`secure-boot-vs-verified-boot` for authentication, and {doc}`ab-ota-updates` for trial boot and fallback.
+Continue with {doc}`device-tree-basics` for hardware description, {doc}`secure-boot-vs-verified-boot` for authentication, {doc}`ab-ota-updates` for trial boot and fallback, and {doc}`linux-hardware-watchdog` if the board repeatedly resets before reaching service.

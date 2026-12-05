@@ -34,3 +34,5 @@ Suppose the proposed carrier routes one configurable lane to either SATA or USB.
 On the bench, record hardware revision, image ID, active interfaces and baseline error counters before running the full workload. Keep both network links active during storage writes and USB transfers. Pass the design when the required interfaces stay available, measured performance meets the workload budget, and errors and resets stay within the product's acceptance limits.
 
 See {doc}`device-tree-basics` for board configuration and {doc}`/compare/industrial-gateway-platform-migration` for migration gates.
+
+If the workload also drives a panel and runs local inference, use the {doc}`industrial HMI acceptance checks </compare/industrial-hmi-platform-selection>` to test those functions under concurrent fieldbus load.

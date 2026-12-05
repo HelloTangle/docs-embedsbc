@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # How to Benchmark an NPU on Embedded Linux
 
 ~~~{eval-rst}
@@ -32,3 +36,16 @@ Measure accelerator execution and the whole application request at clearly defin
 4. Run at the production input rate and queue policy. Count drops and timeouts, using request IDs to distinguish arrivals in the measurement window from earlier work. For a separate, illustrative run, finish warm-up and drain the queue before the 10-second window starts. If 300 inputs arrive and 294 of those complete before the window ends, report **29.4 completed outputs/s** and **98% completed within the window**. Classify the six remaining requests at cutoff as dropped, timed out or in flight. If a request later completes, record that separately. The within-window completion fraction does not establish the per-request deadline success rate.
 
 Treat this as a product-level protocol. Published MLPerf scores follow scenario-specific rules and should be compared only with matching run conditions. [MLCommons inference policies](https://github.com/mlcommons/inference_policies) · {doc}`/guides/linux/sbc-thermal-throttling`
+
+## Capture one row per request
+
+Download the {download}`request log CSV template <templates/npu-request-log.csv>`. Keep the model ID, firmware, runtime, precision, accuracy target, deadline and queue policy in a companion run record. Write one row per arrival, including requests dropped before execution. Use a single monotonic time base for the input-ready, deadline and result-ready timestamps.
+
+| Report field | Calculation or evidence |
+| --- | --- |
+| p95 end-to-end latency | Calculate result-ready minus input-ready for completed requests. State the percentile method and sample count. Report which requests did not complete separately. |
+| On-time completion rate | Count valid results delivered by their individual deadlines, divided by all arrivals in the cohort. Stop admitting new requests at cutoff and observe existing ones through their deadlines. |
+| Fallback and copies | Record operator placement from the execution report. For observable input or output transfers, record bytes and copy time. Use an empty field where instrumentation gives no measurement. |
+| Single-request versus sustained run | Report latency, completion and drops for each phase on the same chart or side-by-side. Keep hardware configuration and model fixed. |
+
+For example, if 100 requests arrive, 92 finish by their own deadlines, five finish late, two drop and one times out, the on-time completion rate is **92%**. The late results still count toward completion if they are valid. These are illustrative counts. For changes in accuracy or operator placement after conversion, see {doc}`int8-quantization-for-npus`.

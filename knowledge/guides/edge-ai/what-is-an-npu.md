@@ -45,4 +45,4 @@ The same model can use more than one engine. A single unsupported operator can s
 
 ## How to read the NPU number in a data sheet
 
-TOPS is an arithmetic rate under a vendor's counting, precision and sparsity conditions. For a language model, measure prompt processing and generated tokens per second separately. For a camera model, measure the capture-to-result path with the actual input format and postprocessing. See {doc}`understanding-tops` for rate comparisons and {doc}`the Genio Pro 5100 profile </processors/mediatek/genio-pro-5100>` for an example that separates the specification from model-specific vendor data.
+TOPS is an arithmetic rate under stated counting, precision and sparsity conditions. For a language model, measure prompt processing and generated tokens per second separately. For a camera model, measure the capture-to-result path with the actual input format and postprocessing. See {doc}`understanding-tops` for rate comparisons, {doc}`int8-quantization-for-npus` for accuracy and operator placement, and {doc}`benchmark-an-npu` for a repeatable application test.

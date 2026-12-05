@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # A/B OTA Updates for Embedded Linux
 
 ~~~{eval-rst}
@@ -19,12 +23,19 @@ An A/B update lifecycle. The updater, bootloader and application each have a rol
 
 Keep the components that must change together in the same versioned release. Where the kernel and device tree live outside the root filesystem, the bootloader must still select copies compatible with the chosen slot. Record the update rules for shared boot firmware and persistent storage.
 
-| Test on a recovery-capable unit | Expected outcome | Evidence |
+## Test one interruption point per run
+
+Start each trial from the same known-good image and record the slot state before injecting a fault. Use an external log or fixture so interruption cannot erase the evidence. The expected outcomes below describe an example policy. Use the actual write, activation and confirmation boundaries of your updater and bootloader.
+
+| Interruption point or control run | Expected outcome under the stated policy | Evidence to keep |
 | --- | --- | --- |
-| Installation is interrupted before activation | The known-good slot remains bootable | Active slot, boot log and reported update state |
-| Trial slot fails to boot or pass health checks | The configured attempt policy leads to fallback | Attempt count, selected slot and application version |
-| Trial passes health checks | The slot remains active across later boots | Slot confirmation, application readiness and essential I/O |
-| Old image starts after a data migration | The old application can use the data or a documented recovery path restores it | Schema version, health checks and representative records |
+| Power cut while writing the inactive slot | The active slot remains bootable. The incomplete slot is ineligible for trial boot. | Initial and recovered slot, updater state, and boot log. |
+| Power cut just before and just after the boot selection changes, in separate runs | The earlier cut leaves the old slot active. Once activation is durable, the later cut can enter the trial with the configured attempt policy. | Last durable updater state, first selected slot, attempt count, package version. |
+| Reset after the trial has started, before health confirmation | The unit either retries within the attempt budget or returns to the known-good slot. Repeated failed trials reach fallback. | Attempt count per boot, active slot, application version and readiness. |
+| Cut after durable confirmation, with a successful health check as the control | The confirmed slot remains selected across subsequent boots under the normal policy. | Confirmation state, successful service check and recovered slot. |
+| Force fallback after the new image writes shared data | The earlier image reads compatible data, or the documented recovery path restores usable data. | Schema and record versions, integrity checks and regained product function. |
+
+For these tests, log the fault window and device revision, the cut or reset time, image ID, selected slot and time to service readiness. Repeat each window and report the run count and failures per window. If a hardware watchdog initiates trial resets, measure its behavior with the {doc}`linux-hardware-watchdog` guide. For persistent-storage guarantees, follow the {doc}`eMMC power-loss test </guides/storage/emmc-power-loss-recovery>`.
 
 ## Treat persistent data as a compatibility boundary
 

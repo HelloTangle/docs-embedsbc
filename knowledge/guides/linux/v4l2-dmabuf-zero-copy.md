@@ -1,3 +1,7 @@
+---
+content_updated: "2026-12-05"
+---
+
 # V4L2 DMA-BUF and Zero-Copy Camera Pipelines
 
 ~~~{eval-rst}
@@ -31,3 +35,13 @@ V4L2 exposes buffer export using `VIDIOC_EXPBUF` for suitable MMAP buffers. A V4
 Compare two runs on the same board. Keep frame size, output format, queue depth and consumer behavior fixed. Start with a known copied path, then use shared buffers at the handoff under review. Inspect negotiated formats and available runtime traces for staging or conversion. Track frame count, drops, CPU time and capture-to-result latency. Low CPU use alone cannot tell you whether hardware or the driver copied the frame.
 
 A tightly packed 1920 × 1080 NV12 frame has about 3.11 MB of active image data. At 60 fps, one extra full-frame read plus write represents about **373 MB/s** of data movement before stride padding and hardware effects. This is a sizing example. Measure workload performance and memory traffic using the platform's supported instrumentation. See {doc}`v4l2-media-graph` for tracing the upstream capture route.
+
+## Record the evidence at every handoff
+
+| Observation | Evidence to keep | Conclusion you can report |
+| --- | --- | --- |
+| Import succeeds | Log the exporter and importer, the DMA-BUF allocation identity, buffer layout and frame or sequence ID. Different file descriptor numbers can refer to the same buffer. | The importer accepted the shared allocation at this boundary. |
+| Processing uses an intermediate allocation | Capture the negotiated format and trace or runtime report showing which buffer the next device reads. Record whether the operation is a copy, a format conversion or a new processing output. | Name the stage that writes a different allocation and account for its memory traffic. |
+| Shared backing is observed through each claimed handoff | Record the backing buffer at each producer-consumer boundary, synchronization, and evidence for any extra transfers. | Claim zero-copy for the verified boundaries. Report unobserved parts of the pipeline as unverified. |
+
+Capture a known-copy run using the same trace configuration as the proposed shared path. Check that the instrumentation can actually see the known copy. Compare frame loss and latency as well as copy evidence, since changing the buffer ownership can also change queue behavior. For pairing frames across two capture streams, see {doc}`camera-timestamp-skew`.

@@ -28,6 +28,7 @@ HMI_VISION_FIGURE = "knowledge/compare/am625-vs-am67a/hmi-vision-workflows.webp"
 PTP_FIGURE = "knowledge/guides/linux/linux-ptp-hardware-timestamping/ptp-clock-path.webp"
 VIRTUAL_CHANNEL_FIGURE = "knowledge/guides/linux/csi2-virtual-channels/virtual-channel-routing.webp"
 NPU_BENCHMARK_FIGURE = "knowledge/guides/edge-ai/benchmark-an-npu/npu-benchmark-boundaries.webp"
+TOPS_FIGURE = "knowledge/guides/edge-ai/understanding-tops/tops-comparison-checks.webp"
 EMMC_FIGURE = "knowledge/guides/storage/emmc-health-on-linux/emmc-health-check.webp"
 GENIO_COMPARISON_FIGURE = "knowledge/compare/genio-520-vs-720/genio-camera-paths.webp"
 IMX93_COMPARISON_FIGURE = "knowledge/compare/imx93-vs-imx95/imx-edge-device-paths.webp"
@@ -547,6 +548,21 @@ def render_hmi_selection(destination):
     ))
 
 
+def render_tops_comparison(destination):
+    render_four_stage_figure(
+        destination,
+        "How to compare TOPS ratings",
+        "Start with the conditions behind the number",
+        (
+            ("Arithmetic precision", "Match the input and weight formats"),
+            ("Sparsity", "Check the required zero pattern"),
+            ("Operation count", "Verify how the source counts a MAC"),
+            ("Application measurements", "Compare latency, accuracy and throughput"),
+        ),
+        "Keep peak ratings tied to their conditions",
+    )
+
+
 def render_four_stage_figure(destination, title_text, subtitle, stages, footer):
     canvas = Image.new("RGB", (880, 910), "#eef3f8")
     draw = ImageDraw.Draw(canvas)
@@ -681,6 +697,7 @@ def main(staging_directory, endpoint):
         (PTP_FIGURE, render_ptp_clock_path),
         (VIRTUAL_CHANNEL_FIGURE, render_virtual_channels),
         (NPU_BENCHMARK_FIGURE, render_npu_benchmark),
+        (TOPS_FIGURE, render_tops_comparison),
         (EMMC_FIGURE, render_emmc_health),
         (GENIO_COMPARISON_FIGURE, render_genio_camera_paths),
         (IMX93_COMPARISON_FIGURE, render_imx93_comparison),

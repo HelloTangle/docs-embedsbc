@@ -3,6 +3,7 @@
 import argparse
 import shutil
 from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit
 from xml.etree import ElementTree as ET
 
 
@@ -13,12 +14,21 @@ def merge_sitemaps(homepage, knowledge):
     sitemap = ET.parse(destination)
     root = sitemap.getroot()
     location = f"{{{namespace}}}loc"
-    existing = {entry.findtext(location) for entry in root}
-    for entry in ET.parse(knowledge / "sitemap.xml").getroot():
-        url = entry.findtext(location)
-        if url not in existing:
+    entries = [*root, *ET.parse(knowledge / "sitemap.xml").getroot()]
+    root[:] = []
+    seen = set()
+    for entry in entries:
+        loc = entry.find(location)
+        if loc is None or not loc.text:
+            continue
+        url = urlsplit(loc.text)
+        if url.path in {"/search.html", "/genindex.html"}:
+            continue
+        if url.path == "/index.html":
+            loc.text = urlunsplit(url._replace(path="/"))
+        if loc.text not in seen:
             root.append(entry)
-            existing.add(url)
+            seen.add(loc.text)
     sitemap.write(destination, encoding="utf-8", xml_declaration=True)
 
 

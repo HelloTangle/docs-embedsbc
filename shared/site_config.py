@@ -20,6 +20,7 @@ html_theme_options = {
         'image_light': str(static / 'brand/embedsbc-nav-light.webp'),
         'image_dark': str(static / 'brand/embedsbc-nav-dark.webp'),
         'alt_text': 'EmbedSBC Docs home',
+        'link': '/',
     },
     'show_nav_level': 1,
     'navbar_end': ['theme-switcher'],
