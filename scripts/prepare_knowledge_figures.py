@@ -39,6 +39,13 @@ POWER_LOSS_FIGURE = "knowledge/guides/storage/emmc-power-loss-recovery/emmc-dura
 AM62A7_FIGURE = "knowledge/processors/ti/am62a7/official-block-diagram.webp"
 TI_VISION_COMPARISON_FIGURE = "knowledge/compare/am62a7-vs-am67a/ti-camera-selection.webp"
 IMX8MP_COMPARISON_FIGURE = "knowledge/compare/imx8m-plus-vs-imx93/imx-vision-control-paths.webp"
+BOOT_CHAIN_FIGURE = "knowledge/guides/linux/embedded-linux-boot-chain/boot-handoffs.webp"
+BOOT_TRUST_FIGURE = "knowledge/guides/linux/secure-boot-vs-verified-boot/boot-trust-chain.webp"
+WATCHDOG_FIGURE = "knowledge/guides/linux/linux-hardware-watchdog/watchdog-timing.webp"
+CAN_FD_FIGURE = "knowledge/guides/linux/can-fd-socketcan/can-fd-bench-bus.webp"
+SOC_IO_FIGURE = "knowledge/guides/linux/embedded-soc-io-planning/gateway-io-budget.webp"
+GATEWAY_MIGRATION_FIGURE = "knowledge/compare/industrial-gateway-platform-migration/gateway-migration-paths.webp"
+HMI_SELECTION_FIGURE = "knowledge/compare/industrial-hmi-platform-selection/hmi-control-paths.webp"
 GENIO_PROFILE = Path("knowledge/processors/mediatek/genio-pro-5100.md")
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 
@@ -430,6 +437,116 @@ def render_imx8mp_comparison(destination):
     ))
 
 
+def render_boot_chain(destination):
+    render_four_stage_figure(
+        destination,
+        "Embedded Linux boot chain",
+        "Example board using U-Boot SPL",
+        (
+            ("Boot ROM", "Selects a source and loads SPL"),
+            ("U-Boot SPL", "Prepares DRAM and loads full firmware"),
+            ("Full U-Boot", "Selects the kernel, DTB and boot arguments"),
+            ("Linux and userspace", "Reach the root filesystem and start init"),
+        ),
+        "Find the last handoff confirmed in the log",
+    )
+
+
+def render_boot_trust(destination):
+    render_four_stage_figure(
+        destination,
+        "A boot trust chain",
+        "Example with signed FIT and dm-verity",
+        (
+            ("Hardware trust anchor", "Boot ROM authenticates first mutable firmware"),
+            ("Trusted bootloader", "Enforces the selected FIT signature"),
+            ("Kernel and root digest", "Receive authenticated release metadata"),
+            ("Root filesystem reads", "dm-verity checks data against the digest"),
+        ),
+        "Test signed recovery under the same policy",
+    )
+
+
+def render_watchdog_timing(destination):
+    canvas = Image.new("RGB", (880, 480), "#eef3f8")
+    draw = ImageDraw.Draw(canvas)
+    title = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 43)
+    heading = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 30)
+    body = ImageFont.truetype(str(FONT_DIR / "DejaVuSans.ttf"), 26)
+    draw.text((55, 42), "Hardware watchdog timing", font=title, fill="#10283d")
+    draw.text((55, 105), "Illustrative, with two successful refreshes", font=body, fill="#355069")
+    draw.rounded_rectangle((55, 160, 825, 413), radius=20, fill="white")
+    draw.line((110, 260, 785, 260), fill="#386189", width=5)
+    draw.polygon(((774, 249), (793, 260), (774, 271)), fill="#386189")
+    for x, label in ((140, "Refresh"), (365, "Last refresh"), (750, "Reset")):
+        draw.line((x, 240, x, 280), fill="#386189", width=5)
+        draw.text((x, 207), label, font=heading, fill="#183953", anchor="mm")
+    draw.line((365, 307, 750, 307), fill="#a64b37", width=5)
+    draw.text((558, 355), "Effective hardware timeout", font=body, fill="#843a2b", anchor="mm")
+    save(canvas, destination)
+
+
+def render_can_fd_bus(destination):
+    canvas = Image.new("RGB", (880, 595), "#eef3f8")
+    draw = ImageDraw.Draw(canvas)
+    title = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 43)
+    heading = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 29)
+    body = ImageFont.truetype(str(FONT_DIR / "DejaVuSans.ttf"), 25)
+    draw.text((55, 42), "Two-node CAN FD bench bus", font=title, fill="#10283d")
+    for x, label in ((203, "Linux node A"), (677, "Linux node B")):
+        draw.rounded_rectangle((x - 146, 127, x + 146, 235), radius=16, fill="white")
+        draw.text((x, 158), label, font=heading, fill="#183953", anchor="mm")
+        draw.text((x, 198), "CAN FD controller", font=body, fill="#355069", anchor="mm")
+        draw.line((x, 235, x, 274), fill="#386189", width=4)
+        draw.rounded_rectangle((x - 121, 274, x + 121, 332), radius=12, fill="#dceaf8")
+        draw.text((x, 303), "Transceiver", font=body, fill="#183953", anchor="mm")
+        draw.line((x - 24, 332, x - 24, 410), fill="#386189", width=4)
+        draw.line((x + 24, 332, x + 24, 402), fill="#287464", width=4)
+        draw.line((x + 24, 418, x + 24, 470), fill="#287464", width=4)
+    for y, label, color in ((410, "CAN_H", "#386189"), (470, "CAN_L", "#287464")):
+        draw.line((100, y, 780, y), fill=color, width=5)
+        draw.text((440, y - 22), label, font=body, fill=color, anchor="mm")
+    for x, y, color in ((179, 410, "#386189"), (653, 410, "#386189"),
+                        (227, 470, "#287464"), (701, 470, "#287464")):
+        draw.ellipse((x - 5, y - 5, x + 5, y + 5), fill=color)
+    for x in (100, 780):
+        draw.line((x, 410, x, 470), fill="#183953", width=3)
+        draw.rectangle((x - 8, 427, x + 8, 453), fill="white", outline="#183953", width=3)
+        draw.text((x, 509), "120 Ω", font=body, fill="#183953", anchor="mm")
+    draw.text((440, 554), "Use the reference or isolation specified by the hardware.", font=body,
+              fill="#355069", anchor="mm")
+    save(canvas, destination)
+
+
+def render_soc_io_budget(destination):
+    render_four_stage_figure(
+        destination,
+        "Gateway I/O budget",
+        "Trace each required port on the carrier",
+        (
+            ("Controller", "Select the required interface function"),
+            ("PHY and lane", "Record shared resources and mode selection"),
+            ("Carrier routing", "Trace the lane or bus to the connector"),
+            ("Linux and load test", "Check link mode and simultaneous traffic"),
+        ),
+        "Qualify the complete interface combination",
+    )
+
+
+def render_gateway_migration(destination):
+    render_comparison_paths(destination, "Gateway migration checks", (
+        ("Existing NVMe path", ("SoC controller", "Board routing", "SSD"), "Record link width and sustained writes."),
+        ("Target CAN FD path", ("CAN controller", "Transceiver", "Physical peer"), "Check reception and errors at both configured rates."),
+    ))
+
+
+def render_hmi_selection(destination):
+    render_comparison_paths(destination, "Industrial HMI checks", (
+        ("Display path", ("UI workload", "Display output", "Panel"), "Check display timing, carrier routing and the driver."),
+        ("Scoring path", ("Input data", "Model runtime", "Output check"), "Measure delegated work and CPU fallback under load."),
+    ))
+
+
 def render_four_stage_figure(destination, title_text, subtitle, stages, footer):
     canvas = Image.new("RGB", (880, 910), "#eef3f8")
     draw = ImageDraw.Draw(canvas)
@@ -575,6 +692,13 @@ def main(staging_directory, endpoint):
         (AM62A7_FIGURE, prepare_am62a7_figure),
         (TI_VISION_COMPARISON_FIGURE, render_ti_vision_comparison),
         (IMX8MP_COMPARISON_FIGURE, render_imx8mp_comparison),
+        (BOOT_CHAIN_FIGURE, render_boot_chain),
+        (BOOT_TRUST_FIGURE, render_boot_trust),
+        (WATCHDOG_FIGURE, render_watchdog_timing),
+        (CAN_FD_FIGURE, render_can_fd_bus),
+        (SOC_IO_FIGURE, render_soc_io_budget),
+        (GATEWAY_MIGRATION_FIGURE, render_gateway_migration),
+        (HMI_SELECTION_FIGURE, render_hmi_selection),
     )
     for key, prepare in figures:
         if r2_has_webp(endpoint, key):

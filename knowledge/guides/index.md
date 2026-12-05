@@ -13,6 +13,7 @@ Learn the engineering concepts that affect embedded platform selection and deplo
 
 linux/what-is-a-board-support-package
 linux/device-tree-basics
+linux/embedded-linux-boot-chain
 linux/rk3588-mainline-linux-support
 ```
 
@@ -41,11 +42,21 @@ edge-ai/int8-quantization-for-npus
 :caption: System Integration
 :maxdepth: 1
 
-linux/tsn-embedded-linux
-linux/linux-ptp-hardware-timestamping
+linux/secure-boot-vs-verified-boot
 linux/ab-ota-updates
+linux/linux-hardware-watchdog
 linux/sbc-thermal-throttling
+linux/embedded-soc-io-planning
 storage/rock-5b-nvme-boot
 storage/emmc-health-on-linux
 storage/emmc-power-loss-recovery
+```
+
+```{toctree}
+:caption: Networking & Fieldbuses
+:maxdepth: 1
+
+linux/tsn-embedded-linux
+linux/linux-ptp-hardware-timestamping
+linux/can-fd-socketcan
 ```
