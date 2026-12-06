@@ -1,0 +1,1 @@
+run_id,device_id,image_id,test_mode,start_trigger,external_clock,trigger_ms,reset_ms,kernel_marker_ms,userspace_marker_ms,ready_ms,probe_interval_ms,ready_operation,outcome,evidence_path,notes

@@ -70,4 +70,7 @@ linux/persistent-logs-embedded-linux
 linux/diagnose-embedded-linux-oom
 linux/measure-embedded-device-power
 linux/embedded-linux-production-acceptance
+linux/embedded-linux-offline-telemetry-queue
+linux/embedded-linux-offline-timekeeping
+linux/measure-embedded-linux-scheduling-latency
 ```

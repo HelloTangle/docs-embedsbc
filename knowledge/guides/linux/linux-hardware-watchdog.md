@@ -76,3 +76,5 @@ Read `/proc/sys/kernel/random/boot_id` before the fault and again after recovery
 | Reset cause is unavailable | D → E | A fresh boot is confirmed. Record the reset cause as unknown and correlate with the external trace. |
 
 The identifiers and timings are illustrative. A changed boot ID shows Linux started again. Use the platform reset indication or independent capture to attribute the restart to the watchdog. [Linux watchdog sysfs attributes](https://www.kernel.org/doc/Documentation/ABI/testing/sysfs-class-watchdog)
+
+Use the {doc}`boot and recovery timing record <measure-embedded-linux-boot-time>` with the same external readiness probe as the production checklist. Preserve both the fault and reset timestamps so fault-to-ready and reset-to-ready can be reported separately.

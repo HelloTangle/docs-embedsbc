@@ -38,3 +38,5 @@ Replace the unit name with the service under investigation. Capture the old boot
 | Network interruption | Forwarded events resume under the intended buffering and retention policy. |
 
 Run these tests with production verbosity and retention settings. Use {doc}`/guides/storage/emmc-power-loss-recovery` for the durability test method and {doc}`/compare/mqtt-vs-http-device-telemetry` for remote delivery semantics.
+
+Keep the last event found in local storage and the last event accepted by the remote application as separate observations. For periods when the network is unavailable, see {doc}`embedded-linux-offline-telemetry-queue` for retention and {doc}`embedded-linux-offline-timekeeping` for interpreting timestamps after a correction.

@@ -7,3 +7,5 @@ release_id,hardware_rev,image_id,run_id,gate,mandatory,requirement,threshold,uni
 ,,,,storage_durability,yes,,,,,,,,
 ,,,,update_rollback,yes,,,,,,,,
 ,,,,offline_telemetry,yes,,,,,,,,
+,,,,offline_clock_quality,no,,,,,,,,
+,,,,control_loop_deadline,no,,,,,,,,

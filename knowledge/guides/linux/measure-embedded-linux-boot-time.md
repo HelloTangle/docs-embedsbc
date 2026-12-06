@@ -31,6 +31,8 @@ On a systemd image, save `systemd-analyze time` and use `systemd-analyze critica
 
 ## Test cold start, reboot and recovery separately
 
+Use the {download}`boot and recovery timing CSV <templates/boot-and-recovery-timing.csv>` to record markers and probe cadence in one place. Store the recovery trigger separately from the reset edge. Leave an unobserved marker blank and record the reason. Use the same external operation as the {doc}`production acceptance checklist <embedded-linux-production-acceptance>` so cold boot and watchdog recovery have a comparable endpoint.
+
 Use the same power supply, storage, sensor connections and readiness probe across runs. For a cold-start suite, define how long power stays off and how the external recorder detects the start. Time each request at a known cadence and record the probe resolution. Classify timeouts separately, and report the run count, median and slowest observed run. Report a percentile only with its method and sample count.
 
 In an illustrative run, the kernel marker occurs 1.8 s after power-on, userspace begins at 3.2 s, and the first valid measurement arrives at 7.6 s. The last interval is 4.4 s. Investigate service dependencies and hardware readiness before changing the bootloader. For related diagnosis, see {doc}`embedded-linux-boot-chain` and for reset-to-ready timing see {doc}`linux-hardware-watchdog`.

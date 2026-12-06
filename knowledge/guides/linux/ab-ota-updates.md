@@ -46,3 +46,5 @@ Imagine release B adds an application database field. Make the early migration a
 Confirm the actual product function, such as a sensor reading that must be published or a service that must access its database. Allow realistic startup time and align it with the boot attempt policy. Validate signed-bundle rejection, repeat the failure tests with the shipping storage layout, and document a recovery method for cases where neither slot boots. These are acceptance scenarios, with results to be captured on the target. [RAUC concepts and reference](https://rauc.readthedocs.io/en/latest/reference.html)
 
 For the broader release record, see {doc}`what-is-a-board-support-package`.
+
+Define trial readiness with the same essential operation as the {doc}`production acceptance checklist <embedded-linux-production-acceptance>`. Record when that operation first succeeds and when the updater durably confirms the slot. Each timestamp answers a different recovery question.
