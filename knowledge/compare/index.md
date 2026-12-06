@@ -12,6 +12,8 @@ Compare embedded platforms by the constraints that matter to your design, from I
 
 rk3588-vs-rk3576
 industrial-gateway-platform-migration
+emmc-vs-nvme-embedded-linux
+mqtt-vs-http-device-telemetry
 imx95-vs-imx952
 imx94-vs-imx95
 am625-vs-am67a

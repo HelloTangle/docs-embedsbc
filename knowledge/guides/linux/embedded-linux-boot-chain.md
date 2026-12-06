@@ -77,3 +77,5 @@ The fix passes when a cold boot on the shipping image enumerates the expected na
 On a running reference unit, collect `cat /proc/cmdline`, `lsblk -o NAME,PARTUUID,FSTYPE,MOUNTPOINT`, and `findmnt /`. The last command may report a mapped or overlay filesystem. Record the underlying devices as well if your design uses them. Keep these records with the bootloader build, DTB name and serial log. Then reproduce the failure on a recovery-capable bench unit while changing one variable at a time.
 
 Continue with {doc}`device-tree-basics` for hardware description, {doc}`secure-boot-vs-verified-boot` for authentication, {doc}`ab-ota-updates` for trial boot and fallback, and {doc}`linux-hardware-watchdog` if the board repeatedly resets before reaching service.
+
+After the boot path is working, use the {doc}`boot-time measurement guide <measure-embedded-linux-boot-time>` to quantify each delay and verify product readiness.

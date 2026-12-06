@@ -72,3 +72,5 @@ For update and recovery testing, see {doc}`ab-ota-updates`.
 | Update policy and factory recovery | Release engineering | Signed or otherwise authenticated artifact IDs under the project policy, boot slot checks, and recovery evidence for failed updates. |
 
 On a smaller project, one person may own multiple rows. Keep the owner and acceptance evidence with each tested artifact, especially where coordinated changes are needed. Start with the {doc}`boot-chain guide <embedded-linux-boot-chain>` to verify the handoffs before testing updates.
+
+Use the {doc}`production acceptance checklist <embedded-linux-production-acceptance>` to carry those artifact versions into the final release decision.

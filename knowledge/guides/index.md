@@ -60,3 +60,14 @@ linux/tsn-embedded-linux
 linux/linux-ptp-hardware-timestamping
 linux/can-fd-socketcan
 ```
+
+```{toctree}
+:caption: Production & Field Diagnostics
+:maxdepth: 1
+
+linux/measure-embedded-linux-boot-time
+linux/persistent-logs-embedded-linux
+linux/diagnose-embedded-linux-oom
+linux/measure-embedded-device-power
+linux/embedded-linux-production-acceptance
+```

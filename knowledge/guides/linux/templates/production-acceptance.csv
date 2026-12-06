@@ -1,0 +1,9 @@
+release_id,hardware_rev,image_id,run_id,gate,mandatory,requirement,threshold,unit,observed,sample_count,outcome,evidence_path,owner
+,,,,cold_start,yes,,,,,,,,
+,,,,watchdog_recovery,yes,,,,,,,,
+,,,,persistent_logs,yes,,,,,,,,
+,,,,memory_under_load,yes,,,,,,,,
+,,,,power_and_thermal,yes,,,,,,,,
+,,,,storage_durability,yes,,,,,,,,
+,,,,update_rollback,yes,,,,,,,,
+,,,,offline_telemetry,yes,,,,,,,,

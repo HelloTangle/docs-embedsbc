@@ -2,6 +2,7 @@
 
 import json
 import sys
+from functools import partial
 from io import BytesIO
 from pathlib import Path
 from subprocess import check_output
@@ -10,6 +11,58 @@ from urllib.request import Request, urlopen
 
 import yaml
 from PIL import Image, ImageDraw, ImageFont
+
+PRODUCTION_FIGURES = (
+    ("guides/linux/measure-embedded-linux-boot-time/boot-time-boundaries",
+     "Measure time to readiness", "Use an external timeline",
+     (("Power-on", "Mark the start edge"),
+      ("Kernel starts", "Capture a recognizable serial marker"),
+      ("Userspace begins", "Identify the init boundary"),
+      ("First valid response", "Confirm the product works externally")),
+     "Repeat cold, warm and recovery boots separately"),
+    ("guides/linux/persistent-logs-embedded-linux/log-retention-path",
+     "Retain evidence across boots", "Track one diagnostic event",
+     (("Tag the event", "Record its boot ID and event ID"),
+      ("Keep bounded local logs", "Set retention and write budgets"),
+      ("Record critical events", "Use an independent recorder if needed"),
+      ("Compare after reboot", "Measure the last event that survives")),
+     "Test clean and abrupt resets separately"),
+    ("guides/linux/diagnose-embedded-linux-oom/oom-diagnostic-path",
+     "Diagnose memory failures", "Collect evidence before changing limits",
+     (("Identify the process", "Match the exit to a time window"),
+      ("Find the memory group", "Collect limits and counter deltas"),
+      ("Check host pressure", "Read the kernel record for that window"),
+      ("Confirm the cause", "Repeat the workload after one change")),
+     "Keep scope, victim and event evidence together"),
+    ("guides/linux/measure-embedded-device-power/power-measurement-boundaries",
+     "Measure device input power", "Align electrical and workload events",
+     (("Set the boundary", "State which loads the meter includes"),
+      ("Sample voltage and current", "Use pairs from the same time"),
+      ("Mark the workload window", "Count valid completed tasks"),
+      ("Report power and energy", "Include the sample rate and run state")),
+     "Keep startup, idle and sustained runs distinct"),
+    ("compare/emmc-vs-nvme-embedded-linux/storage-qualification-path",
+     "Qualify embedded storage", "Apply the same gates to each medium",
+     (("Boot path", "Prove cold boot and the correct root device"),
+      ("Sustained writes", "Measure latency at the intended fill level"),
+      ("Durability", "Verify externally recorded acknowledgements"),
+      ("Field recovery", "Time the actual replacement procedure")),
+     "Use the shipping image and workload"),
+    ("compare/mqtt-vs-http-device-telemetry/telemetry-ack-boundaries",
+     "Confirm telemetry delivery", "Test an interruption and reconnect",
+     (("Queue locally", "Assign an event ID"),
+      ("Send and retry", "Retain the event during ambiguous delivery"),
+      ("Check acceptance", "Use the acknowledgement the design requires"),
+      ("Remove the local copy", "Confirm the receiver handled duplicates")),
+     "A transport reply has a defined scope"),
+    ("guides/linux/embedded-linux-production-acceptance/production-acceptance-flow",
+     "Qualify a production release", "Record evidence for each mandatory gate",
+     (("Pin the release", "Record hardware, image and configuration"),
+      ("Set the limits", "Choose thresholds before testing"),
+      ("Run acceptance tests", "Record evidence and measurement conditions"),
+      ("Decide and record", "Resolve open mandatory tests")),
+     "Repeat affected tests after a release change"),
+)
 
 NPU_FIGURE = "knowledge/guides/edge-ai/npu-inference-flow.webp"
 GENIO_FIGURE = "knowledge/processors/mediatek/genio-pro-5100/official-block-diagram.webp"
@@ -712,6 +765,9 @@ def main(staging_directory, endpoint):
         (SOC_IO_FIGURE, render_soc_io_budget),
         (GATEWAY_MIGRATION_FIGURE, render_gateway_migration),
         (HMI_SELECTION_FIGURE, render_hmi_selection),
+        *((f"knowledge/{key}.webp", partial(
+            render_four_stage_figure, title_text=title, subtitle=subtitle, stages=stages, footer=footer,
+        )) for key, title, subtitle, stages, footer in PRODUCTION_FIGURES),
     )
     for key, prepare in figures:
         if r2_has_webp(endpoint, key):
