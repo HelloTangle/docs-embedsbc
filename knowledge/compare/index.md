@@ -10,6 +10,8 @@ Compare embedded platforms by the constraints that matter to your design, from I
 ```{toctree}
 :maxdepth: 1
 
+camera-soc-vs-general-purpose-soc
+integrated-vs-external-ethernet-switch
 rk3588-vs-rk3576
 industrial-gateway-platform-migration
 emmc-vs-nvme-embedded-linux

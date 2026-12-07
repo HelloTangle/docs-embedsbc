@@ -18,6 +18,8 @@ A proposed gateway upgrade earns its place by meeting a new requirement while pr
 Trace the storage and CAN FD signal paths on both carriers before comparing benchmark results.
 ~~~
 
+If the migration changes where Ethernet frames are forwarded, compare the {doc}`integrated and external switch paths <integrated-vs-external-ethernet-switch>` before setting the port, timing and recovery gates.
+
 ## Compare the current and candidate designs
 
 Consider a gateway that logs events to NVMe and is adding CAN FD acquisition. Its current carrier routes two PCIe lanes to storage. The candidate routes one lane and supports a CAN FD transceiver on the planned carrier. These are illustrative configurations. Record the actual routing and measured results for a production decision.

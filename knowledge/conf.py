@@ -16,12 +16,11 @@ html_static_path = [*html_static_path, '_static']
 html_theme_options = {
     **html_theme_options,
     'show_nav_level': 0,
-    'article_footer_items': ['article-updated'],
+    'article_footer_items': [],
 }
 
 
 def configure_knowledge_page(app, pagename, templatename, context, doctree):
-    context["content_updated"] = app.env.metadata.get(pagename, {}).get("content_updated")
     if pagename.startswith('processors/'):
         app.add_js_file('processor-navigation.js', defer='defer')
 

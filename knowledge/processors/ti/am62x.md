@@ -15,7 +15,7 @@ The TI AM62x Sitara family combines Cortex-A53 application processing with a Cor
 
 Start with the exact ordering code if display outputs, 3D graphics or programmable real-time I/O are mandatory. The PRU option requires feature code C. Verify the device comparison and package pin multiplexing before allocating the carrier interfaces.
 
-**Scope.** This profile covers the AM625, AM625-Q1, AM623 and AM620-Q1 devices named in TI's AM62x datasheet. Source review 29 November 2026.
+**Scope.** This profile covers the AM625, AM625-Q1, AM623 and AM620-Q1 devices named in TI's AM62x datasheet.
 
 ## Specifications and variant boundaries
 

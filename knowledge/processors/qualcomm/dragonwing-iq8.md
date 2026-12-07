@@ -13,7 +13,7 @@ soc_summary: IQ-8275 industrial edge platform with 20 or 40 dense TOPS, Adreno 6
 
 Qualcomm Dragonwing IQ8 covers industrial edge processors such as IQ-8275, also documented as QCS8275. The IQ-8275 combines a Kryo CPU, Adreno graphics, a Hexagon tensor processor, and dedicated media blocks. Vendor documentation offers 20 and 40 dense TOPS configurations. The hardware configuration and operating image determine which capabilities are available.
 
-**Scope.** This profile covers IQ-8275. Source review: 28 November 2026.
+**Scope.** This profile covers IQ-8275.
 
 ## IQ-8275 specifications
 

@@ -31,6 +31,8 @@ Illustrative system topologies. Package options, PHYs, external switching and so
 
 Use the ordering and package tables for specific pin assignments. [NXP i.MX 95 industrial connectivity summary](https://docs.nxp.com/bundle/IMX95IEC/page/topics/introduction.html)
 
+For a topology decision independent of the processor family, see the {doc}`integrated versus external Ethernet switch comparison <integrated-vs-external-ethernet-switch>`.
+
 ## Work through a gateway port budget
 
 For two switched uplinks, a management port and a two-port EtherCAT subdevice, label each connector by role. Map it to the controller, PHY, pin group and software feature. On i.MX 94, review the shared switch and EtherCAT resources before counting them as concurrently usable. On i.MX 95, an external switch may satisfy the two switched links. Qualify how its host link is wired and how management traffic and scheduled traffic are handled.

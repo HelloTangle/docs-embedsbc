@@ -19,6 +19,8 @@ The AM62A7 is a candidate for a camera design that fits one CSI-2 receive interf
 The route through the receiver is the first selection gate. Each design still needs ISP, memory, codec and SDK validation.
 ~~~
 
+For a shortlist that includes general-purpose processors, use the {doc}`camera-focused versus general-purpose selection guide <camera-soc-vs-general-purpose-soc>` to compare where image processing runs and which outputs must operate together.
+
 ## Compare the three resource budgets
 
 | Resource | AM62A7 | AM67A |

@@ -11,6 +11,8 @@ content_updated: "2026-12-07"
 
 An embedded vision release passes when every required output reaches its intended consumer correctly and on time on the shipping image. Start with the actual board, sensor modes, DTB, ISP tuning, runtime and model version. Download the {download}`vision acceptance CSV <templates/vision-pipeline-acceptance.csv>` and set limits before testing.
 
+When comparing architectures before board selection, use the {doc}`camera SoC selection guide </compare/camera-soc-vs-general-purpose-soc>` to choose the candidate pipelines for these tests.
+
 ~~~{figure} https://cdn.embedsbc.com/docs/knowledge/guides/linux/embedded-vision-acceptance-checklist/vision-acceptance-flow.webp
 :alt: Qualify the production camera pipeline from correct routing and images through concurrent load and long-run recovery.
 :class: engineering-diagram

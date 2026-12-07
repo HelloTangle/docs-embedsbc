@@ -13,7 +13,7 @@ soc_summary: Cortex-A55 Linux compute, real-time Cortex-M cores, and an eIQ Neut
 
 The i.MX 95 applications processor family combines a Cortex-A55 cluster, separate Cortex-M7 and Cortex-M33 processors, an eIQ Neutron NPU, and an EdgeLock Secure Enclave. It fits designs that put Linux user-space applications, a camera or inference pipeline, and real-time functions on the same platform. The orderable part number and package determine which blocks and operating limits apply.
 
-**Scope.** The primary reference is NXP's industrial data sheet. The orderable derivative, package and drive mode determine the applicable limits. Source review: 30 November 2026.
+**Scope.** The primary reference is NXP's industrial data sheet. The orderable derivative, package and drive mode determine the applicable limits.
 
 ## Specifications
 

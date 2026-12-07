@@ -288,10 +288,6 @@ html[data-theme="dark"] #embedsbc-docs:has(.docs-home-hero) {
   overflow-wrap: anywhere;
 }
 
-.docs-home-soc .docs-home-soc-updated {
-  font-size: 0.85rem;
-}
-
 .docs-home-compare-link {
   margin-top: 1rem;
 }

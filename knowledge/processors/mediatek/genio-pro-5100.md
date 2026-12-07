@@ -84,4 +84,4 @@ MediaTek targets robotics, edge AI, transportation and logistics. For multi-came
 | Reproduction inputs | The platform performance table omits quantization, prompt length, runtime build and power mode for the cited row. Confirm these from the exact artifact and test record before comparing results with a deployment run. |
 | Board software | Check the target board's BSP release notes for available images, peripherals and drivers. Record that release separately from AI Hub model support. |
 
-Source status reviewed December 5, 2026. A versioned benchmark record helps select what to reproduce on the shipping image. [AI Hub release record](https://genio.mediatek.com/doc/iot-aihub/ai_hub/releases/v2_2.html) · [Vendor performance benchmarks](https://genio.mediatek.com/doc/iot-aihub/ai_hub/benchmark.html)
+A versioned benchmark record helps select what to reproduce on the shipping image. [AI Hub release record](https://genio.mediatek.com/doc/iot-aihub/ai_hub/releases/v2_2.html) · [Vendor performance benchmarks](https://genio.mediatek.com/doc/iot-aihub/ai_hub/benchmark.html)

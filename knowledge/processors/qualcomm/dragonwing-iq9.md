@@ -13,7 +13,7 @@ soc_summary: IQ-9075 configurations for industrial edge AI, with 50 or 100 dense
 
 Qualcomm Dragonwing IQ9 is a family of heterogeneous processors for industrial edge devices. The IQ-9075 combines an eight-core Kryo CPU, Adreno graphics, a Hexagon accelerator, camera and media blocks, and a subsystem for real-time workloads. Qualcomm documents 50 and 100 dense TOPS IQ-9075 configurations with different power hardware requirements.
 
-**Scope.** Detailed specifications on this page refer to **IQ-9075**. Use separate IQ-9100 chipset and module documentation if that part is required. Source review: 28 November 2026.
+**Scope.** Detailed specifications on this page refer to **IQ-9075**. Use separate IQ-9100 chipset and module documentation if that part is required.
 
 ## IQ-9075 specifications
 

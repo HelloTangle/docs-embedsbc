@@ -11,7 +11,7 @@ content_updated: "2026-12-07"
 
 An RK3588 board can boot mainline Linux while an application still falls back to software rendering or decoding. Check the exact board, kernel configuration, device tree and userspace. Start with the feature required by your product. The open graphics and NPU paths have upstream components, and upstream H.264 and HEVC decoding have a documented V4L2 path. For a CSI camera, qualify the sensor-to-capture and sensor-to-processed-output paths separately.
 
-**Evidence.** EmbedSBC Docs reviewed the linked maintainer and vendor documentation on December 5, 2026. The commands below are acceptance checks for your own image. This guide contains no EmbedSBC board measurements.
+**Evidence.** EmbedSBC Docs reviewed the linked maintainer and vendor documentation. The commands below are acceptance checks for your own image. This guide contains no EmbedSBC board measurements.
 
 For a board-level release checklist, see {doc}`what-is-a-board-support-package`.
 
@@ -66,4 +66,4 @@ See the {doc}`RK3588 hardware profile </processors/rockchip/rk3588>`, the {doc}`
 
 ## Record the component versions behind each result
 
-Source review December 7, 2026. Upstream milestones describe kernel changes. Distribution backports, the loaded device tree and userspace packaging determine what a particular image exposes. When switching images, repeat each required workload and keep separate versions and evidence for the old and new image in the {doc}`BSP upgrade regression record <validate-embedded-linux-kernel-bsp-upgrade>`. [Linux 6.10 graphics contribution](https://www.collabora.com/news-and-blog/news-and-events/kernel-610-keep-the-updates-coming.html) · [Linux 7.0 media contribution](https://www.collabora.com/news-and-blog/news-and-events/from-panthor-to-rk3588-advancing-graphics-video-soc-support-linux-kernel-7.html) · [GStreamer 1.28 notes](https://gstreamer.freedesktop.org/releases/1.28/)
+Upstream milestones describe kernel changes. Distribution backports, the loaded device tree and userspace packaging determine what a particular image exposes. When switching images, repeat each required workload and keep separate versions and evidence for the old and new image in the {doc}`BSP upgrade regression record <validate-embedded-linux-kernel-bsp-upgrade>`. [Linux 6.10 graphics contribution](https://www.collabora.com/news-and-blog/news-and-events/kernel-610-keep-the-updates-coming.html) · [Linux 7.0 media contribution](https://www.collabora.com/news-and-blog/news-and-events/from-panthor-to-rk3588-advancing-graphics-video-soc-support-linux-kernel-7.html) · [GStreamer 1.28 notes](https://gstreamer.freedesktop.org/releases/1.28/)

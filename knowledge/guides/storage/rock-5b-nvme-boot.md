@@ -11,7 +11,7 @@ content_updated: "2026-12-05"
 
 The Radxa ROCK 5B can cold-boot from an NVMe SSD without a microSD card. Radxa's documented setup stores the bootloader in onboard SPI NOR and the operating system on the SSD. First establish a working microSD boot, then prove that Linux sees the SSD before changing firmware. After installation, remove microSD and verify the mounted root filesystem. [Radxa ROCK 5B FAQ](https://docs.radxa.com/en/rock5/rock5b/faq) · [Radxa NVMe installation guide](https://docs.radxa.com/en/rock5/rock5b/getting-started/install-os/nvme)
 
-**Scope.** EmbedSBC Docs reviewed the Radxa procedure on November 29, 2026. This guide covers the ROCK 5B and the Radxa OS workflow. The checks identify evidence to capture on your board. This guide contains no EmbedSBC cold-boot measurements.
+**Scope.** EmbedSBC Docs reviewed the Radxa procedure. This guide covers the ROCK 5B and the Radxa OS workflow. The checks identify evidence to capture on your board. This guide contains no EmbedSBC cold-boot measurements.
 
 ```{figure} https://cdn.embedsbc.com/docs/knowledge/guides/storage/rock-5b-nvme-boot/spi-to-nvme-boot-chain.webp
 :alt: ROCK 5B NVMe boot sequence from Boot ROM and SPI NOR firmware to PCIe SSD detection and the Linux root mount.

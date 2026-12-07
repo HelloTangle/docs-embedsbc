@@ -161,6 +161,8 @@ MEDIA_GRAPH_FIGURE = "knowledge/guides/linux/v4l2-media-graph/media-graph-exampl
 AB_OTA_FIGURE = "knowledge/guides/linux/ab-ota-updates/ab-update-flow.webp"
 THERMAL_FIGURE = "knowledge/guides/linux/sbc-thermal-throttling/thermal-traces.webp"
 GATEWAY_FIGURE = "knowledge/compare/imx94-vs-imx95/gateway-forwarding-paths.webp"
+VISION_SOC_PATHS_FIGURE = "knowledge/compare/camera-soc-vs-general-purpose-soc/vision-soc-paths.webp"
+GATEWAY_SWITCH_PATHS_FIGURE = "knowledge/compare/integrated-vs-external-ethernet-switch/gateway-switch-topologies.webp"
 HMI_VISION_FIGURE = "knowledge/compare/am625-vs-am67a/hmi-vision-workflows.webp"
 PTP_FIGURE = "knowledge/guides/linux/linux-ptp-hardware-timestamping/ptp-clock-domains.webp"
 VIRTUAL_CHANNEL_FIGURE = "knowledge/guides/linux/csi2-virtual-channels/virtual-channel-routing.webp"
@@ -395,6 +397,24 @@ def render_gateway_topologies(destination):
          "Verify egress scheduling in the switch."),
         ("External fabric with host uplink", ("Switch + PHYs", "Host Ethernet", "Linux services"),
          "Check the external switch and its TSN support."),
+    ))
+
+
+def render_vision_soc_paths(destination):
+    render_comparison_paths(destination, "Two vision processing paths", (
+        ("Camera-focused SoC", ("Raw sensor", "Dedicated ISP", "App outputs"),
+         "Test tuning, recording and inference together."),
+        ("General-purpose host", ("Video frames", "Host ingest", "App outputs"),
+         "Check conversion, load and result latency."),
+    ))
+
+
+def render_gateway_switch_paths(destination):
+    render_comparison_paths(destination, "Two ways to reach host services", (
+        ("Integrated switch", ("Field ports", "On-chip fabric", "Internal path"),
+         "Check the internal host path and its limits."),
+        ("External managed switch", ("Field ports", "Switch fabric", "CPU link"),
+         "Budget traffic using the switch-to-host link."),
     ))
 
 
@@ -826,6 +846,8 @@ def main(staging_directory, endpoint):
         (AB_OTA_FIGURE, render_ab_ota),
         (THERMAL_FIGURE, render_thermal_traces),
         (GATEWAY_FIGURE, render_gateway_topologies),
+        (VISION_SOC_PATHS_FIGURE, render_vision_soc_paths),
+        (GATEWAY_SWITCH_PATHS_FIGURE, render_gateway_switch_paths),
         (HMI_VISION_FIGURE, render_hmi_vision),
         (PTP_FIGURE, render_ptp_clock_path),
         (VIRTUAL_CHANNEL_FIGURE, render_virtual_channels),

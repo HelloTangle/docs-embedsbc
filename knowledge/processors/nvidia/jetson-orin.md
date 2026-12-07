@@ -13,7 +13,7 @@ soc_summary: Orin Nano, NX, and AGX module choices for CUDA and TensorRT, with d
 
 NVIDIA Jetson Orin is an embedded computing platform built around Orin system-on-chip technology. This profile compares selected **production modules** in the original Orin Nano, Orin NX and AGX Orin families. Modules integrate memory and expose interfaces through carriers. Developer kits bundle a module and carrier, with kit specifications documented separately.
 
-**Scope.** The table below covers representative modules, including configurations enabled by NVIDIA's documented higher-power modes. Figures are published peaks. Source review: 30 November 2026.
+**Scope.** The table below covers representative modules, including configurations enabled by NVIDIA's documented higher-power modes. Figures are published peaks.
 
 ## Representative Orin modules
 
