@@ -49,3 +49,5 @@ Download the {download}`request log CSV template <templates/npu-request-log.csv>
 | Single-request versus sustained run | Report latency, completion and drops for each phase on the same chart or side-by-side. Keep hardware configuration and model fixed. |
 
 For example, if 100 requests arrive, 92 finish by their own deadlines, five finish late, two drop and one times out, the on-time completion rate is **92%**. The late results still count toward completion if they are valid. These are illustrative counts. For changes in accuracy or operator placement after conversion, see {doc}`int8-quantization-for-npus`.
+
+For a camera-fed workload, include the [vision queue and buffer budget](../linux/size-embedded-vision-buffers.md) and report capture, inference completion and delivery as separate rates.

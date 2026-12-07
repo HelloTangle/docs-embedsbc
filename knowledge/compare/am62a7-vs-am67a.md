@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-07"
 ---
 
 # TI AM62A7 vs. AM67A for Camera AI
@@ -36,7 +36,7 @@ These are silicon figures and interface descriptions. Review exact derivative an
 
 **Four direct camera links with recording.** AM67A's four CSI receivers are a starting point for the board routing. Check exposed lanes, raw or processed output for every sensor, and required encode channels on the SDK. Then measure per-camera drops and the elapsed time from exposure or capture to the application result while recording is active. The cases above describe acceptance tests. See {doc}`/processors/ti/am62a7`, {doc}`/processors/ti/am67a` and {doc}`/guides/linux/csi2-virtual-channels`.
 
-## Track three independent rates
+## Track each output rate
 
 | Stage | What to budget before hardware selection | Evidence under concurrent load |
 | --- | --- | --- |
@@ -44,4 +44,4 @@ These are silicon figures and interface descriptions. Review exact derivative an
 | ISP output | Pixels per second and processed memory format, with actual stride and plane count. | Negotiated format, produced frame rate and drops while all cameras run. |
 | Inference input | Model input size, sampling rate and any necessary copy or format conversion. | Placement, latency and count of completed results against the task deadline. |
 
-Published maxima apply to the stated modes. Use the project's concurrent operating point as the design target. For a common sizing method, see the {doc}`camera lane-budget guide </guides/linux/mipi-csi-2-basics>`.
+For a recorded stream, log the encode output rate and retained frames independently of inference. Start with one stream, then add all required streams and run recording and inference together on the same board image. Published maxima apply to the stated modes. Use the project's concurrent operating point as the design target. For a common sizing method, see the {doc}`camera lane-budget guide </guides/linux/mipi-csi-2-basics>`. Use the {doc}`vision acceptance checklist </guides/linux/embedded-vision-acceptance-checklist>` to save the exact ordering code, BSP, enabled routes, test duration and evidence for each gate.

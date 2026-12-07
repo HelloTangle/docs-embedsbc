@@ -34,3 +34,5 @@ QoS 2 has a specific protocol exchange. Independently define how your applicatio
 Use an isolated test endpoint and monotonic event IDs. Interrupt connectivity after the receiving side records an event but before the device receives its acknowledgement. Reconnect, retransmit according to policy and compare the external record with the device's queue. Check that the event is retained until the specified acknowledgement, that it appears once in the application record, and that subsequent events drain at the required rate. Repeat with a device reboot while offline. For local evidence during this test, see {doc}`/guides/linux/persistent-logs-embedded-linux`.
 
 Once the acknowledgement boundary is defined, use the {doc}`offline queue design guide </guides/linux/embedded-linux-offline-telemetry-queue>` to calculate stored backlog and measure how quickly it drains while new events arrive.
+
+Use the same [network outage recovery test](../guides/linux/network-outage-recovery-test.md) for either protocol, with stable record IDs and a receiver-side definition of durable acceptance.

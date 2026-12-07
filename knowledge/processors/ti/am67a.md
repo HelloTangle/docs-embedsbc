@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-07"
 soc_updated: "2026-11-30"
 soc_summary: Industrial vision SoC with dual TI inference accelerators, four CSI-2 receivers and shared high-speed I/O.
 ---
@@ -74,8 +74,8 @@ For a TI family focused on HMI and gateways, see {doc}`TI AM62x <am62x>`.
 
 | Hard requirement | Evidence for the exact orderable device |
 | --- | --- |
-| Concurrent cameras | Document available CSI inputs and ISP mode, route each sensor and verify per-stream drops with all paths active. |
-| Inference and media | Use the accelerator and memory limits from the ordered part, then measure model placement, capture-to-result timing and retained encoder throughput. |
+| Concurrent cameras | Map each CSI input to its raw capture node and, where required, its ISP output. Retain per-stream format, actual rate and drops in capture-only and all-paths-active runs. |
+| Inference and media | Use the accelerator and memory limits from the ordered part. With all required cameras active, log inference deadlines and encoder output counts separately. |
 | Physical I/O and deployment | Match package and pin mux to the carrier, and record the precise SDK release and device tree. |
 
-For alternatives organized around system priorities, see the {doc}`display-versus-vision comparison </compare/am625-vs-am67a>` and the {doc}`camera pipeline comparison </compare/am62a7-vs-am67a>`.
+Keep the published mode limits and the concurrent results in separate rows of the {doc}`vision acceptance worksheet </guides/linux/embedded-vision-acceptance-checklist>`. For alternatives organized around system priorities, see the {doc}`display-versus-vision comparison </compare/am625-vs-am67a>` and the {doc}`camera pipeline comparison </compare/am62a7-vs-am67a>`.

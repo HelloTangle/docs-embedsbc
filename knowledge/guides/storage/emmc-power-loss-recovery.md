@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-07"
 ---
 
 # How to Test eMMC Power-Loss Recovery on Linux
@@ -45,3 +45,5 @@ Use the {download}`power-cut recovery CSV template <templates/emmc-power-cut-rec
 Choose repeat counts and acceptance limits before running the test. Report the number of cuts per fault window, confirmed acknowledgements examined, missing or corrupt confirmed records, boot failures and observed readiness time. A run with no failures only demonstrates the storage stack and conditions tested.
 
 For lifetime telemetry, see {doc}`emmc-health-on-linux`. For switching system images and testing update interruption, see {doc}`/guides/linux/ab-ota-updates`.
+
+If a release changes the root mount or where applications store state, confirm the tested record lands on the intended writable filesystem before repeating the test. See {doc}`/guides/linux/embedded-linux-read-only-root-filesystem`.

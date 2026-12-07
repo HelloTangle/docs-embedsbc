@@ -67,3 +67,5 @@ For two image streams, follow the {doc}`paired-frame timestamp test <camera-time
 | Packet timestamp stays aligned but application time varies with CPU load | Compare the raw hardware packet timestamp with the timestamp taken at handling or dequeue. | Separate scheduling or queue delay from clock error. |
 
 Use a hardware- or software-timestamped event whose source is explicit. Raw hardware packet timestamps can be in the PHC domain. A timestamp sampled with `CLOCK_MONOTONIC` is suitable for local intervals, but it needs a measured mapping before comparing it with PHC or wall-clock timestamps. [Linux socket timestamping](https://docs.kernel.org/networking/timestamping.html)
+
+For a network test, use the [packet loss and latency guide](measure-packet-loss-and-latency.md) to record the timestamp source, peer clock offset and probe deadline together.

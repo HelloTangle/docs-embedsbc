@@ -1,0 +1,6 @@
+run_id,board_revision,image_id,stream_id,gate,workload,threshold,unit,observed,outcome,evidence_path
+,,,,routing_and_image_correctness,,,,,,
+,,,,concurrent_frame_rate_and_loss,,,,,,
+,,,,capture_to_result_latency,,,,,,
+,,,,sustained_power_thermal_and_queue_age,,,,,,
+,,,,recovery_to_first_correct_frame,,,,,,

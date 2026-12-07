@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-07"
 soc_updated: "2026-12-01"
 soc_summary: Preproduction NXP processor family with an integrated three-port TSN switch and Cortex-M real-time domains.
 ---
@@ -55,6 +55,7 @@ For a gateway port budget, see {doc}`/compare/imx94-vs-imx95`. For timing and qu
 | --- | --- |
 | Linux management endpoint | Named connector, controller and PHY route, with link and counters under concurrent load. |
 | Real-time I/O | Owner for pins, interrupts and peripheral clocks, plus firmware revision and timing under Linux load. |
-| Scheduled Ethernet forwarding | Path in the switch, time base, gate configuration, frame sizes and offered load. |
+| Scheduled Ethernet forwarding | Fabric ingress and scheduled egress port, traffic class and queue, time base, gate configuration, frame sizes and offered load. |
+| Pins shared with EtherCAT | Active mux mode, PHY routing and per-port counters with the full required connector set enabled. |
 
-This allocation is a design worksheet. Confirm which roles can run together on the selected pins and firmware. Record the BSP, clock uncertainty, test duration and packet loss with the measured delay. See the {doc}`TSN acceptance checks </guides/linux/tsn-embedded-linux>`.
+This allocation is a design worksheet. Confirm which roles can run together on the selected pins and firmware. Record the BSP, clock uncertainty, test duration and packet loss with the measured delay. Use the {doc}`TSN acceptance checks </guides/linux/tsn-embedded-linux>` for the scheduled stream. If carrier drops, use the {doc}`Ethernet evidence checklist </guides/linux/troubleshoot-ethernet-link-flaps>` to compare the local connector with the peer port. If carrier stays up, measure the fabric path separately from a flow terminating at the host MAC.

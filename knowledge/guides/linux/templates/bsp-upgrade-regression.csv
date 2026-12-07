@@ -1,0 +1,5 @@
+run_id,board_revision,baseline_image,candidate_image,gate,test_conditions,threshold,unit,baseline_result,candidate_result,outcome,evidence_path
+,,,,cold_boot_and_readiness,,,,,,,
+,,,,peripheral_driver_binding,,,,,,,
+,,,,workload_under_load,,,,,,,
+,,,,update_and_recovery,,,,,,,

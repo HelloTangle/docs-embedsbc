@@ -45,3 +45,5 @@ A tightly packed 1920 × 1080 NV12 frame has about 3.11 MB of active image data.
 | Shared backing is observed through each claimed handoff | Record the backing buffer at each producer-consumer boundary, synchronization, and evidence for any extra transfers. | Claim zero-copy for the verified boundaries. Report unobserved parts of the pipeline as unverified. |
 
 Capture a known-copy run using the same trace configuration as the proposed shared path. Check that the instrumentation can actually see the known copy. Compare frame loss and latency as well as copy evidence, since changing the buffer ownership can also change queue behavior. For pairing frames across two capture streams, see {doc}`camera-timestamp-skew`.
+
+Use the [vision buffer sizing guide](size-embedded-vision-buffers.md) to track the lifetime of each shared surface and the latency cost of queued frames.

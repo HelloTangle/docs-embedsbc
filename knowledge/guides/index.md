@@ -26,6 +26,9 @@ linux/v4l2-media-graph
 linux/csi2-virtual-channels
 linux/v4l2-dmabuf-zero-copy
 linux/camera-timestamp-skew
+linux/diagnose-camera-dropped-frames
+linux/size-embedded-vision-buffers
+linux/embedded-vision-acceptance-checklist
 ```
 
 ```{toctree}
@@ -44,6 +47,9 @@ edge-ai/int8-quantization-for-npus
 
 linux/secure-boot-vs-verified-boot
 linux/ab-ota-updates
+linux/embedded-linux-read-only-root-filesystem
+linux/validate-embedded-linux-kernel-bsp-upgrade
+linux/staged-ota-rollouts-embedded-linux
 linux/linux-hardware-watchdog
 linux/sbc-thermal-throttling
 linux/embedded-soc-io-planning
@@ -58,6 +64,9 @@ storage/emmc-power-loss-recovery
 
 linux/tsn-embedded-linux
 linux/linux-ptp-hardware-timestamping
+linux/troubleshoot-ethernet-link-flaps
+linux/measure-packet-loss-and-latency
+linux/network-outage-recovery-test
 linux/can-fd-socketcan
 ```
 

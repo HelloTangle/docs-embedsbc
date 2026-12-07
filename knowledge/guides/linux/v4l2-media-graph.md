@@ -71,3 +71,5 @@ v4l2-ctl -d /dev/video2 --get-fmt-video
 | Capture node format | `1920x1080`, FourCC `NV12` on the processed output | The application receives the processed memory format. Check it against what the consumer can accept. |
 
 Basic format agreement should be followed by validating actual frame count and content on the selected node. [Linux V4L2 format query](https://docs.kernel.org/userspace-api/media/v4l/vidioc-g-fmt.html)
+
+Once the graph streams, use the [camera dropped-frame guide](diagnose-camera-dropped-frames.md) to locate the first stage where a frame is lost.

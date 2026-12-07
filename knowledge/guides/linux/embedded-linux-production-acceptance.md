@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-06"
+content_updated: "2026-12-07"
 ---
 
 # Embedded Linux Production Acceptance Checklist
@@ -44,6 +44,12 @@ For cold boot, watchdog recovery and OTA trial confirmation, choose the same rep
 In the release record, distinguish local log persistence, successful transport and durable application acceptance. Attach the relevant acknowledgement and recovery evidence to each gate. Use the optional CSV rows for applications that also depend on offline clock quality or a bounded control-loop delay.
 
 ## Record the release decision
+
+| What changed | Start with | Evidence before release |
+| --- | --- | --- |
+| Kernel or BSP | {doc}`validate-embedded-linux-kernel-bsp-upgrade` | Matched old and new results, first failing boundary and recovery evidence. |
+| Root image or writable paths | {doc}`embedded-linux-read-only-root-filesystem` | Effective mounts, expected persistent data and a recoverable rollback. |
+| OTA deployment scope | {doc}`staged-ota-rollouts-embedded-linux` | Pilot coverage, confirmed devices, outstanding reports and a tested pause. |
 
 Run a known-good control and then repeat each mandatory fault window on recoverable lab hardware. For each run retain the threshold and units, observed value, sample count, result and a path to the raw evidence. Use separate outcomes for pass, fail and unmeasured. An unmeasured mandatory gate remains open. Record who owns it and when the team will retest it.
 

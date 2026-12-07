@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-07"
 ---
 
 # A/B OTA Updates for Embedded Linux
@@ -48,3 +48,5 @@ Confirm the actual product function, such as a sensor reading that must be publi
 For the broader release record, see {doc}`what-is-a-board-support-package`.
 
 Define trial readiness with the same essential operation as the {doc}`production acceptance checklist <embedded-linux-production-acceptance>`. Record when that operation first succeeds and when the updater durably confirms the slot. Each timestamp answers a different recovery question.
+
+Slot confirmation describes one device. Use {doc}`staged-ota-rollouts-embedded-linux` to decide when enough devices have confirmed to expand the rollout. For writable paths that must survive switching slots, follow {doc}`embedded-linux-read-only-root-filesystem`.

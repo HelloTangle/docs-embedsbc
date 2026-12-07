@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-07"
 ---
 
 # NXP i.MX 94 vs. i.MX 95 for Industrial Gateways
@@ -43,8 +43,8 @@ Inject a known flow on one physical port and receive it at another while the hos
 
 | Test | What to record |
 | --- | --- |
-| Link and routing | Each connector, external PHY, fabric port or host MAC, and the active pin mode. |
-| Time-aware forwarding | The component applying the queue schedule, its time base, gate configuration and traffic class. |
+| Link and routing | Map each connector to its PHY and to a fabric port or host MAC. Save the active pin mode and verify simultaneous use with the required EtherCAT configuration. |
+| Time-aware forwarding | The switch or endpoint applying the schedule, its actual egress port and queue, gate configuration, traffic class and timestamp clock. |
 | Link loss and recovery | Which path stops forwarding, the recovery time and whether management stays available. |
 
-These are acceptance tests for the actual carrier and software. Use the {doc}`PTP time-base checks </guides/linux/linux-ptp-hardware-timestamping>` before interpreting one-way delay.
+These are acceptance tests for the actual carrier and software. Use the {doc}`PTP time-base checks </guides/linux/linux-ptp-hardware-timestamping>` before interpreting one-way delay. Run a fabric-to-fabric flow and a host-terminated flow separately. Use the {doc}`packet measurement guide </guides/linux/measure-packet-loss-and-latency>` to record each flow's sample window, timeout and counter deltas.

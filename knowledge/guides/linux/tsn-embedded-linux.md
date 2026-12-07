@@ -53,3 +53,5 @@ The values below define an illustrative one-hop acceptance test. Set limits from
 | Delay and variation | Every observed one-way delay is at most 250 µs, with a peak-to-peak delay spread of at most 50 µs in the test window. | Record maximum, minimum, p99, count of missed deadlines and packet loss. Use maximum minus minimum for this stated definition of jitter. |
 
 Account for timestamp uncertainty when declaring a borderline pass. Also report the sample count and run duration. Tests with representative contention provide evidence for that scenario, and broader guarantees need coverage of the planned operating envelope.
+
+Use the [packet loss and latency guide](measure-packet-loss-and-latency.md) to qualify the scheduled stream under competing traffic. Record the egress port, traffic class and clock state for each run.

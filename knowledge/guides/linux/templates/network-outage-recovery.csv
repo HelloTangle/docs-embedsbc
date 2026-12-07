@@ -1,0 +1,1 @@
+run_id,device_id,image_id,fault_case,clock_reference,outage_start_ms,carrier_return_ms,first_valid_operation_ms,queue_recovered_ms,probe_interval_ms,event_range,missing_events,duplicate_effects,outcome,evidence_path,notes

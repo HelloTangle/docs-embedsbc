@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-07"
 ---
 
 # What Is a Board Support Package (BSP) for Embedded Linux?
@@ -74,3 +74,5 @@ For update and recovery testing, see {doc}`ab-ota-updates`.
 On a smaller project, one person may own multiple rows. Keep the owner and acceptance evidence with each tested artifact, especially where coordinated changes are needed. Start with the {doc}`boot-chain guide <embedded-linux-boot-chain>` to verify the handoffs before testing updates.
 
 Use the {doc}`production acceptance checklist <embedded-linux-production-acceptance>` to carry those artifact versions into the final release decision.
+
+When replacing a working kernel or BSP, use the {doc}`side-by-side regression record <validate-embedded-linux-kernel-bsp-upgrade>` to capture changes and compare results on the same board.

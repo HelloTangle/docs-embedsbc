@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-07"
 ---
 
 # Secure Boot vs. Verified Boot on Embedded Linux
@@ -55,3 +55,5 @@ See the {doc}`embedded-linux-boot-chain` to place these checks in the boot log a
 | Fallback after a failed trial | Known-good release record with its own configuration, partition and digest | The fallback boot reports a matching set of evidence for the known-good release. |
 
 Compare all three identifiers from the same boot. A mapping name or a successful mount alone says little about which release is running. Keep the read-validation result and recovery outcome with the record. [U-Boot FIT signatures](https://docs.u-boot.org/en/latest/usage/fit/signature.html) · [Linux dm-verity target parameters](https://docs.kernel.org/admin-guide/device-mapper/verity.html)
+
+If writable data sits beside a verified root, validate its lifetime separately. See {doc}`embedded-linux-read-only-root-filesystem` for mount layout and rollback tests.

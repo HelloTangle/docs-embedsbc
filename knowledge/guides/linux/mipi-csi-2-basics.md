@@ -68,3 +68,5 @@ Use the transmitter's emitted byte or packet count for the selected mode. For an
 | Average per lane over two lanes | Sum divided by two | 2,492.53 Mb/s |
 
 That leaves about 7.47 Mb/s per lane at 2.5 Gb/s before any additional traffic or idle time. Check burst timing and the negotiated lane rate as well as this average. For multiple streams, verify source identity with {doc}`csi2-virtual-channels` and compare aligned events using {doc}`camera-timestamp-skew`.
+
+Translate the configured link modes into an [embedded vision acceptance checklist](embedded-vision-acceptance-checklist.md) for raw capture, processing and concurrent operation.

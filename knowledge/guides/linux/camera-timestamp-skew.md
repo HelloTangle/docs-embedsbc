@@ -46,3 +46,5 @@ Use the {download}`paired-frame CSV template <templates/camera-timestamp-pairs.c
 | Trigger 102 | 1,033,333 µs | Missing | Unmatched. Retain the row for the loss count. |
 
 These are illustrative values. Use signed skew to report bias and absolute skew for p95 and maximum. Publish the pairing window, percentile method, valid-pair count, and unmatched count for each stream. Evaluate synchronization across many events under normal load before drawing a conclusion from a small sample. See {doc}`v4l2-dmabuf-zero-copy` if changes to the buffer path also affect delivery time.
+
+Record the matching policy and its reject count in the [embedded vision acceptance checklist](embedded-vision-acceptance-checklist.md).

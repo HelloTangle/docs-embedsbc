@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-07"
 ---
 
 # RK3588 Mainline Linux Support for GPU, Video, Camera, and NPU
@@ -25,13 +25,13 @@ From driver to application on RK3588. Each row ends with the evidence to collect
 
 ## Mainline and vendor support matrix
 
-| Required feature | Upstream Linux and userspace | What to verify on the selected board |
-| --- | --- | --- |
-| Mali-G610 GPU | Panthor is the kernel driver. Mesa provides the Panfrost OpenGL and PanVK Vulkan paths. | Verify the actual renderer under your compositor or headless session. Run the application's required API and extensions. |
-| H.264 and HEVC decode | Collabora documents merged RK3588 `rkvdec` support and the V4L2 stateless userspace integration in GStreamer 1.28. | Check the codec, bit depth, resolution and stream count. Record which decoder the application selected. |
-| CSI capture | Collabora documents VICAP and CSI receiver bring-up with a Sony IMX415. Its report describes ongoing work for the full ISP path. | Verify the sensor driver, media graph, negotiated bus format and capture endpoint for your own module. Track the exact kernel and device tree. |
-| ISP and camera processing | Treat raw capture, hardware ISP and libcamera processing as separate checks. The linked upstream report describes the work on the ISP driver, routing and camera pipeline. | Verify a processed frame, the input sensor, tuning files and the sustained frame rate required by the product. |
-| NPU inference | Linux `rocket` submits work to the NPU. Mesa Teflon offers a TensorFlow Lite delegate and documents tested models on the PINE64 QuartzPro64. | Confirm the runtime loaded the delegate and capture delegated operators. Compare outputs against CPU inference. For RKNN artifacts, qualify the vendor RKNN runtime and matching driver separately. |
+| Required feature | Kernel evidence | Firmware and board configuration | Userspace and acceptance check |
+| --- | --- | --- | --- |
+| Mali-G610 GPU | Panthor enablement documented in Linux 6.10. | Record the DTB and firmware supplied with the booted image. | Record Mesa Panfrost or PanVK build and the renderer selected by the application. Exercise the required API and extensions. |
+| H.264 and HEVC decode | Decode support documented in Linux 7.0. | Identify the active decoder node and image-specific board configuration. | Record the stateless userspace version, including the GStreamer 1.28 integration where used. Verify the selected decoder, stream format and sustained load. |
+| CSI capture | The Linux 7.0 contributor notes document the CSI-2 receiver driver. | Confirm sensor driver, lane map, DTB route and negotiated bus format. | Trace the media graph, then verify raw frames from every required route. |
+| ISP and camera processing | The upstream camera report describes separate ISP driver and camera pipeline work. | Record the sensor mode, tuning packages and configured ISP path on the board image. | Verify processed output and frame rate on the shipping stack. Report raw capture and processed capture separately. |
+| NPU inference | Linux documents the Rocket kernel interface. | Record the accelerator node, target image and driver. | Confirm Mesa Teflon delegate loading and operator placement where used. For RKNN artifacts, qualify the matching vendor runtime and driver separately. Compare against reference accuracy. |
 
 [Mesa GPU driver documentation](https://docs.mesa3d.org/drivers/panfrost.html) · [Collabora decoder integration](https://www.collabora.com/news-and-blog/news-and-events/rk3588-and-rk3576-video-decoders-support-merged-in-the-upstream-linux-kernel.html) · [Collabora camera and ISP status](https://www.collabora.com/news-and-blog/news-and-events/mainline-video-capture-and-camera-support-for-rockchip-rk3588.html) · [Linux Rocket driver](https://www.kernel.org/doc/html/latest/accel/rocket/index.html) · [Mesa Teflon](https://docs.mesa3d.org/teflon.html) · [Rockchip RKNN-Toolkit2](https://github.com/airockchip/rknn-toolkit2)
 
@@ -66,11 +66,4 @@ See the {doc}`RK3588 hardware profile </processors/rockchip/rk3588>`, the {doc}`
 
 ## Record the component versions behind each result
 
-| Path | Dated upstream evidence | What to identify on the shipping image |
-| --- | --- | --- |
-| Graphics | The Panthor path for the GPU was enabled in Linux 6.10. | Kernel and device tree, firmware packaged with the image, Mesa OpenGL or Vulkan build, and the renderer selected by the application. |
-| Stateless decode | The H.264 and HEVC decoder support was added for this silicon in Linux 7.0. | Decoder node and codec capability, media userspace version, selected decoder and output format. |
-| Camera capture and ISP | The Linux 7.0 contributor notes document a CSI-2 receiver driver alongside continuing camera work. | Sensor driver and device tree, receiver graph, ISP and tuning packages if used, and a captured frame from each required route. |
-| NPU | The kernel documents the Rocket interface; the userspace delegate has a separate support list. | Kernel interface, delegate or vendor runtime build, model placement and any fallback. |
-
-Source review December 5, 2026. A merge version identifies an upstream milestone. Distribution backports, device tree and packaged userspace can change what a board image exposes. [Linux 6.10 graphics contribution](https://www.collabora.com/news-and-blog/news-and-events/kernel-610-keep-the-updates-coming.html) · [Linux 7.0 media contribution](https://www.collabora.com/news-and-blog/news-and-events/from-panthor-to-rk3588-advancing-graphics-video-soc-support-linux-kernel-7.html)
+Source review December 7, 2026. Upstream milestones describe kernel changes. Distribution backports, the loaded device tree and userspace packaging determine what a particular image exposes. When switching images, repeat each required workload and keep separate versions and evidence for the old and new image in the {doc}`BSP upgrade regression record <validate-embedded-linux-kernel-bsp-upgrade>`. [Linux 6.10 graphics contribution](https://www.collabora.com/news-and-blog/news-and-events/kernel-610-keep-the-updates-coming.html) · [Linux 7.0 media contribution](https://www.collabora.com/news-and-blog/news-and-events/from-panthor-to-rk3588-advancing-graphics-video-soc-support-linux-kernel-7.html) · [GStreamer 1.28 notes](https://gstreamer.freedesktop.org/releases/1.28/)
