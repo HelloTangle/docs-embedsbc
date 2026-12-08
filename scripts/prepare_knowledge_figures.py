@@ -162,6 +162,7 @@ AB_OTA_FIGURE = "knowledge/guides/linux/ab-ota-updates/ab-update-flow.webp"
 THERMAL_FIGURE = "knowledge/guides/linux/sbc-thermal-throttling/thermal-traces.webp"
 GATEWAY_FIGURE = "knowledge/compare/imx94-vs-imx95/gateway-forwarding-paths.webp"
 VISION_SOC_PATHS_FIGURE = "knowledge/compare/camera-soc-vs-general-purpose-soc/vision-soc-paths.webp"
+CAMERA_INTERFACE_FIGURE = "knowledge/compare/mipi-csi-2-vs-usb-vs-gige-cameras/camera-interface-topologies.webp"
 GATEWAY_SWITCH_PATHS_FIGURE = "knowledge/compare/integrated-vs-external-ethernet-switch/gateway-switch-topologies.webp"
 HMI_VISION_FIGURE = "knowledge/compare/am625-vs-am67a/hmi-vision-workflows.webp"
 PTP_FIGURE = "knowledge/guides/linux/linux-ptp-hardware-timestamping/ptp-clock-domains.webp"
@@ -174,6 +175,8 @@ IMX93_COMPARISON_FIGURE = "knowledge/compare/imx93-vs-imx95/imx-edge-device-path
 IMX8MP_FIGURE = "knowledge/processors/nxp/imx8m-plus/official-block-diagram.webp"
 DMABUF_FIGURE = "knowledge/guides/linux/v4l2-dmabuf-zero-copy/camera-buffer-handoff.webp"
 CAMERA_TIMESTAMP_FIGURE = "knowledge/guides/linux/camera-timestamp-skew/camera-timing-boundaries.webp"
+CAMERA_TRIGGER_FIGURE = "knowledge/guides/linux/hardware-trigger-vs-timestamp-matching/trigger-and-match-timing.webp"
+CONCURRENT_VISION_FIGURE = "knowledge/guides/linux/validate-concurrent-camera-capture-encoding-inference/concurrent-vision-measurement.webp"
 QUANTIZATION_FIGURE = "knowledge/guides/edge-ai/int8-quantization-for-npus/int8-validation-flow.webp"
 POWER_LOSS_FIGURE = "knowledge/guides/storage/emmc-power-loss-recovery/emmc-durability-path.webp"
 AM62A7_FIGURE = "knowledge/processors/ti/am62a7/official-block-diagram.webp"
@@ -370,7 +373,7 @@ def render_thermal_traces(destination):
 
 
 def render_comparison_paths(destination, title_text, paths):
-    canvas = Image.new("RGB", (880, 560), "#eef3f8")
+    canvas = Image.new("RGB", (880, 180 + 190 * len(paths)), "#eef3f8")
     draw = ImageDraw.Draw(canvas)
     title = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 42)
     body = ImageFont.truetype(str(FONT_DIR / "DejaVuSans.ttf"), 29)
@@ -406,6 +409,17 @@ def render_vision_soc_paths(destination):
          "Test tuning, recording and inference together."),
         ("General-purpose host", ("Video frames", "Host ingest", "App outputs"),
          "Check conversion, load and result latency."),
+    ))
+
+
+def render_camera_interface_paths(destination):
+    render_comparison_paths(destination, "Three camera interfaces", (
+        ("Direct MIPI CSI-2", ("Raw sensor", "CSI receiver", "Capture path"),
+         "Check lane routing and the sensor driver."),
+        ("USB camera", ("USB camera", "USB host", "Capture app"),
+         "Check protocol, bus capacity and power."),
+        ("GigE cameras", ("GigE cameras", "Switch", "Host NIC"),
+         "Check the uplink with all streams active."),
     ))
 
 
@@ -544,6 +558,65 @@ def render_camera_timestamp_boundaries(destination):
     draw.line((55, 559, 816, 559), fill="#386189", width=4)
     draw.polygon(((815, 550), (833, 559), (815, 568)), fill="#386189")
     draw.text((55, 579), "Time — illustrative, not to scale", font=body, fill="#355069")
+    save(canvas, destination)
+
+
+def render_camera_trigger_timing(destination):
+    canvas = Image.new("RGB", (880, 660), "#eef3f8")
+    draw = ImageDraw.Draw(canvas)
+    title = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 43)
+    label = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 30)
+    body = ImageFont.truetype(str(FONT_DIR / "DejaVuSans.ttf"), 28)
+    draw.text((55, 42), "Triggering and frame matching", font=title, fill="#10283d")
+    draw.rounded_rectangle((55, 118, 825, 354), radius=18, fill="#ffffff")
+    draw.text((80, 137), "Shared trigger and exposures", font=label, fill="#10283d")
+    draw.line((290, 200, 290, 326), fill="#a2b6cb", width=4)
+    draw.text((290, 184), "Trigger", font=body, fill="#355069", anchor="mm")
+    for y, start, color, name in ((235, 348, "#236e9b", "Camera A"), (302, 388, "#287464", "Camera B")):
+        draw.text((80, y), name, font=body, fill="#10283d", anchor="lm")
+        draw.line((235, y, 790, y), fill="#a2b6cb", width=3)
+        draw.rounded_rectangle((start, y - 20, start + 176, y + 20), radius=9, fill=color)
+        draw.text((start + 88, y), "Exposure", font=body, fill="white", anchor="mm")
+    draw.rounded_rectangle((55, 376, 825, 608), radius=18, fill="#ffffff")
+    draw.text((80, 393), "Matching independent frames", font=label, fill="#10283d")
+    draw.rounded_rectangle((306, 445, 560, 554), radius=10, fill="#dceaf8")
+    for y, name in ((465, "Camera A"), (530, "Camera B")):
+        draw.text((80, y), name, font=body, fill="#10283d", anchor="lm")
+        draw.line((235, y, 790, y), fill="#a2b6cb", width=3)
+    for x, y, color in ((433, 465, "#236e9b"), (488, 530, "#287464"), (726, 530, "#a64935")):
+        draw.ellipse((x - 10, y - 10, x + 10, y + 10), fill=color)
+    draw.text((433, 577), "Matching window", font=body, fill="#355069", anchor="mm")
+    draw.text((726, 577), "Outside", font=body, fill="#355069", anchor="mm")
+    draw.text((55, 625), "Time runs left to right", font=body, fill="#355069")
+    save(canvas, destination)
+
+
+def render_concurrent_vision_measurement(destination):
+    canvas = Image.new("RGB", (880, 620), "#eef3f8")
+    draw = ImageDraw.Draw(canvas)
+    title = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 43)
+    label = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 30)
+    body = ImageFont.truetype(str(FONT_DIR / "DejaVuSans.ttf"), 28)
+    draw.text((55, 42), "Concurrent vision measurements", font=title, fill="#10283d")
+    draw.rounded_rectangle((220, 118, 660, 218), radius=18, fill="#dceaf8")
+    draw.text((440, 147), "Capture and ISP", font=label, fill="#10283d", anchor="mm")
+    draw.text((440, 187), "Sequence and capture time", font=body, fill="#355069", anchor="mm")
+    draw.line((440, 220, 440, 258), fill="#386189", width=5)
+    draw.line((232, 258, 648, 258), fill="#386189", width=5)
+    for x, queue, output, evidence in (
+        (232, "Recording queue", "Encode and save", "Count retained frames"),
+        (648, "Inference queue", "Run model", "Count on-time results"),
+    ):
+        for top, bottom in ((258, 294), (388, 438)):
+            draw.line((x, top, x, bottom - 8), fill="#386189", width=5)
+            draw.polygon(((x - 8, bottom - 13), (x + 8, bottom - 13), (x, bottom)), fill="#386189")
+        draw.rounded_rectangle((x - 176, 296, x + 176, 388), radius=18, fill="#ffffff")
+        draw.text((x, 322), queue, font=label, fill="#10283d", anchor="mm")
+        draw.text((x, 359), "Track age and drops", font=body, fill="#355069", anchor="mm")
+        draw.rounded_rectangle((x - 176, 440, x + 176, 532), radius=18, fill="#dceaf8")
+        draw.text((x, 466), output, font=label, fill="#10283d", anchor="mm")
+        draw.text((x, 504), evidence, font=body, fill="#355069", anchor="mm")
+    draw.text((55, 566), "Keep a frame ID through each branch", font=body, fill="#355069")
     save(canvas, destination)
 
 
@@ -847,6 +920,7 @@ def main(staging_directory, endpoint):
         (THERMAL_FIGURE, render_thermal_traces),
         (GATEWAY_FIGURE, render_gateway_topologies),
         (VISION_SOC_PATHS_FIGURE, render_vision_soc_paths),
+        (CAMERA_INTERFACE_FIGURE, render_camera_interface_paths),
         (GATEWAY_SWITCH_PATHS_FIGURE, render_gateway_switch_paths),
         (HMI_VISION_FIGURE, render_hmi_vision),
         (PTP_FIGURE, render_ptp_clock_path),
@@ -859,6 +933,8 @@ def main(staging_directory, endpoint):
         (IMX8MP_FIGURE, prepare_imx8mp_figure),
         (DMABUF_FIGURE, render_dmabuf_handoff),
         (CAMERA_TIMESTAMP_FIGURE, render_camera_timestamp_boundaries),
+        (CAMERA_TRIGGER_FIGURE, render_camera_trigger_timing),
+        (CONCURRENT_VISION_FIGURE, render_concurrent_vision_measurement),
         (QUANTIZATION_FIGURE, render_quantization_validation),
         (POWER_LOSS_FIGURE, render_emmc_durability),
         (AM62A7_FIGURE, prepare_am62a7_figure),

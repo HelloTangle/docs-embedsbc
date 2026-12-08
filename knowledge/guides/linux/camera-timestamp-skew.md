@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-08"
 ---
 
 # How to Measure Camera Timestamp Skew in Linux
@@ -18,6 +18,10 @@ To measure skew between two cameras, pair frames representing the same trigger o
 
 Frame timestamps are meaningful only when the time base and the point in the frame are known.
 ~~~
+
+Before testing, decide whether the application needs aligned exposure or accepts nearest-timestamp pairing within a defined tolerance. For aligned exposure, identify the trigger source and the sensor event to observe. For pairing, define a common clock, the matching window and how to count unmatched frames. Use the {doc}`camera interface comparison </compare/mipi-csi-2-vs-usb-vs-gige-cameras>` to check available controls and timestamp sources.
+
+See {doc}`hardware-trigger-vs-timestamp-matching` to set an exposure or pairing requirement before choosing the measurement points below.
 
 ## Decide what the measurement represents
 

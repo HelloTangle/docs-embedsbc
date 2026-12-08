@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-07"
+content_updated: "2026-12-08"
 ---
 
 # Camera SoC vs. General-Purpose SoC for Embedded Vision
@@ -17,6 +17,10 @@ Choose a camera-focused SoC when the required sensor modes and simultaneous imag
 
 Two candidate pipelines. Check the input and each concurrent output before choosing where image processing runs.
 ~~~
+
+## Screen the host after choosing the interface
+
+Use the {doc}`camera interface comparison <mipi-csi-2-vs-usb-vs-gige-cameras>` to settle the physical connection and stream protocol. Map the chosen connection from the actual connector to the receiver or host controller, then to the negotiated capture format and the required ISP route. Verify the sensor driver or acquisition stack, media links and tuning on the shipping BSP. With all cameras active, enable each required output together and record encode sessions, inference deadlines and any format conversions or copies.
 
 ## Compare the complete camera path
 

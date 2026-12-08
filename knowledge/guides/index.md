@@ -26,6 +26,8 @@ linux/v4l2-media-graph
 linux/csi2-virtual-channels
 linux/v4l2-dmabuf-zero-copy
 linux/camera-timestamp-skew
+linux/hardware-trigger-vs-timestamp-matching
+linux/validate-concurrent-camera-capture-encoding-inference
 linux/diagnose-camera-dropped-frames
 linux/size-embedded-vision-buffers
 linux/embedded-vision-acceptance-checklist

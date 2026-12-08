@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-07"
+content_updated: "2026-12-08"
 ---
 
 # Embedded Vision Pipeline Acceptance Checklist
@@ -27,5 +27,17 @@ When comparing architectures before board selection, use the {doc}`camera SoC se
 | Recovery | Restart or disconnect the required component on recoverable test hardware | The pipeline restores the intended routes and produces a correct result within the allowed time |
 
 Keep the test conditions and actual evidence with the record. Distinguish planned frame sampling, late results and missing records. Validate the output with display, encoding and inference active when they are part of the production design. A single-stream test serves as a useful baseline before adding concurrent work.
+
+## Check concurrent recording and recovery
+
+Use {doc}`validate-concurrent-camera-capture-encoding-inference` to add outputs one at a time and locate the first stage to fail. Set the pairing policy with {doc}`hardware-trigger-vs-timestamp-matching` before measuring synchronized recovery.
+
+| Gate | Test condition | Evidence to retain |
+| --- | --- | --- |
+| All cameras recording | Enable every production camera and recorder, with required inference and display active. | Per-stream captured and retained frames, allowed drops, queue age and recording continuity over the stated run. |
+| First correct frame | Interrupt one stream using a method supported by the test hardware, then restore it. | Restore event, time to the first correctly identified frame and whether unaffected cameras stayed within limits. |
+| First valid paired set | Continue the normal pairing rule after the interrupted stream returns. | First complete set within tolerance, time from restore, timestamp source, and unmatched or rejected frames during the recovery window. |
+
+For a synchronized application, record the first correct frame and the first valid paired set as separate events. Repeat the test under production load. Use the {doc}`camera interface comparison </compare/mipi-csi-2-vs-usb-vs-gige-cameras>` to choose which cable, controller or network interruption to exercise on the bench.
 
 Start with {doc}`mipi-csi-2-basics` and {doc}`v4l2-media-graph` for capture. Follow {doc}`diagnose-camera-dropped-frames` and {doc}`size-embedded-vision-buffers` for loss and backlog. Use {doc}`camera-timestamp-skew` when two streams need a common timing basis.

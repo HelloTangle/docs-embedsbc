@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-08"
 soc_updated: "2026-11-30"
 soc_summary: Cortex-A78 and Cortex-A55, dual ISPs, and a 9-TOPS NPU for embedded IoT.
 ---
@@ -54,6 +54,18 @@ Use the {doc}`dual-camera selection and validation guide </compare/genio-520-vs-
 ## Manufacturer-stated target applications
 
 MediaTek lists industrial automation and inspection, smart retail, home devices, enterprise display and smart-city systems. For an HMI or vision design, verify concurrent display output, camera capture, encode throughput and model latency at the intended temperature grade. [MediaTek Genio 720 applications](https://genio.mediatek.com/genio-720#applications)
+
+## Qualify capture and recording on the Linux image
+
+| Decision | Published or documented evidence | Verify on the selected carrier |
+| --- | --- | --- |
+| Receive two physical links or virtual channels | MediaTek lists two four-lane CSI inputs and up to six 1080p30 virtual-channel streams. | Map receiver, virtual channel and capture node for every enabled source. Save the negotiated format and per-stream frame count. |
+| Produce two ISP outputs | Published ISP modes include one 32 MP30 camera or two 16 MP30 cameras. IoT Yocto v26.0 documents a separate P1 bypass path for 4K30 or 4K60 YUV422 capture on the EVK. | Exercise both processed outputs with the intended sensors and tuning. A bypass run exercises sensor transport without the ISP processing path. |
+| Record while processing | The product page lists up to 4K30 H.264 or H.265 encode. | Check codec, simultaneous session count and retained frames with both cameras, ISP processing and required inference active. Record the BSP version and test duration. |
+
+[MediaTek product specifications](https://genio.mediatek.com/genio-720) · [IoT Yocto v26.0 release notes](https://genio.mediatek.com/doc/iot-yocto/latest/sw/yocto/release-notes/iot-yocto-v26.0-release-note.html)
+
+Use the {doc}`camera interface comparison </compare/mipi-csi-2-vs-usb-vs-gige-cameras>` if the carrier will also use USB or Ethernet acquisition, and the {doc}`vision acceptance checklist </guides/linux/embedded-vision-acceptance-checklist>` for concurrent runs.
 
 ## Software support
 

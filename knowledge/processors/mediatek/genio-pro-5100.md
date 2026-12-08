@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-08"
 soc_updated: "2026-11-30"
 soc_summary: MT8894 with three imaging pipelines, 53 TOPS published NPU performance, and up to 30 GB of LPDDR5X.
 soc_diagram_source: https://genio.mediatek.com/getContentAsset/4753125a-ac8f-453f-a1f1-acb6fe327b38/bb3b3afb-22bd-4001-bd3c-74091b9fe131/Genio-Pro-5100%28MT8894%29-Block-Diagram_261110-%28for-web%29.png?language=en
@@ -57,6 +57,17 @@ Genio Pro 5100 functional block diagram, including companion components. Source:
 [MediaTek Genio 720 specifications](https://genio.mediatek.com/genio-720) · [MediaTek Genio 520 specifications](https://genio.mediatek.com/genio-520) · [Canonical early-access announcement](https://canonical.com/blog/canonical-expands-ubuntu-support-to-next-generation-mediatek-genio-520-and-720-platforms)
 
 For one processed camera at up to 16 MP30, evaluate whether the {doc}`Genio 520 <genio-520>` meets the software and I/O needs. For two processed 16 MP30 streams, check the {doc}`Genio 720 <genio-720>` modes. Consider the 5100 if your workload needs a third documented ISP path, more memory or higher-speed I/O. The virtual-channel counts describe transport configurations. Validate simultaneous sensor routing and ISP modes with the intended drivers and format.
+
+## Qualify three processed cameras and concurrent recording
+
+| Decision | MediaTek's published scope | Evidence required before selection |
+| --- | --- | --- |
+| Receive cameras through CSI | Four four-lane interfaces and up to sixteen FHD30 virtual-channel inputs. | Route the actual sensors or aggregator. Record physical port, virtual channel, data type and loss for every stream. |
+| Process three cameras | Published ISP modes include three 36 MP inputs at 30 fps per camera. | Verify three processed outputs with the intended sensor modes, tuning, format and board image. Evaluate additional virtual-channel streams separately. |
+| Encode with all outputs active | Up to 8K30 H.264 or H.265 encode is a published codec limit. | Request supported concurrent sessions and combined operating modes. Measure retained rates, queue age and inference deadlines on the same image. |
+| Deploy on Linux | The product page lists Yocto for Q1 2027 and Ubuntu for Q2 2027 as roadmap entries. | Request the BSP release and supported sensor and codec matrix for the intended silicon and carrier. Record which combined modes were exercised. |
+
+Use the published limits to screen the design and record actual concurrent results in the {doc}`vision acceptance checklist </guides/linux/embedded-vision-acceptance-checklist>`. Use the {doc}`camera interface comparison </compare/mipi-csi-2-vs-usb-vs-gige-cameras>` if some cameras will use a separate acquisition path. [MediaTek product specifications and operating system roadmap](https://genio.mediatek.com/genio-pro-5100)
 
 ## Vendor benchmark example
 
