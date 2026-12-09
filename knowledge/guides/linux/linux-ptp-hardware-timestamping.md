@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-09"
 ---
 
 # Linux PTP and Hardware Timestamping Explained
@@ -69,3 +69,5 @@ For two image streams, follow the {doc}`paired-frame timestamp test <camera-time
 Use a hardware- or software-timestamped event whose source is explicit. Raw hardware packet timestamps can be in the PHC domain. A timestamp sampled with `CLOCK_MONOTONIC` is suitable for local intervals, but it needs a measured mapping before comparing it with PHC or wall-clock timestamps. [Linux socket timestamping](https://docs.kernel.org/networking/timestamping.html)
 
 For a network test, use the [packet loss and latency guide](measure-packet-loss-and-latency.md) to record the timestamp source, peer clock offset and probe deadline together.
+
+For production acceptance, use the {doc}`clock loss and recovery test <test-ptp-clock-loss-and-recovery>` to verify when application timestamps become degraded and when trust can resume.

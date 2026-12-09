@@ -13,6 +13,27 @@ import yaml
 from PIL import Image, ImageDraw, ImageFont
 
 PRODUCTION_FIGURES = (
+    ("guides/linux/verify-multi-camera-recording-after-reconnect/recording-reconnect-evidence",
+     "Verify saved video", "Follow the same stream across recovery",
+     (("Log stream identity", "Record source, sequence and epoch"),
+      ("Close the segment", "Capture recorder and muxer status"),
+      ("Decode saved frames", "Check segment boundaries and order"),
+      ("Reconcile the timeline", "Count missing and duplicate frames")),
+     "Check every unaffected camera too"),
+    ("guides/linux/test-ptp-clock-loss-and-recovery/ptp-loss-recovery-timeline",
+     "Qualify the clock again", "Measure trust across source loss",
+     (("Baseline", "Record parent and reference error"),
+      ("Timing source lost", "Mark output using the degraded policy"),
+      ("Clock relocks", "Measure error on the application clock"),
+      ("Restore trust", "Check the error window before resuming")),
+     "Record elapsed time on a monotonic clock"),
+    ("guides/linux/build-embedded-linux-peripheral-support-matrix/peripheral-support-evidence",
+     "Qualify one peripheral", "Apply each gate to the exact image",
+     (("Detected", "Confirm route, device and driver"),
+      ("Function passed", "Exercise the required operating mode"),
+      ("Concurrent passed", "Add shared loads and measure outputs"),
+      ("Upgrade retested", "Pin the new build and repeat the gates")),
+     "Keep the evidence for each gate"),
     ("guides/linux/troubleshoot-ethernet-link-flaps/ethernet-link-evidence",
      "Find the first link fault", "Compare counters and events on both ends",
       (("Watch carrier", "Record down and up events"),
@@ -164,6 +185,9 @@ GATEWAY_FIGURE = "knowledge/compare/imx94-vs-imx95/gateway-forwarding-paths.webp
 VISION_SOC_PATHS_FIGURE = "knowledge/compare/camera-soc-vs-general-purpose-soc/vision-soc-paths.webp"
 CAMERA_INTERFACE_FIGURE = "knowledge/compare/mipi-csi-2-vs-usb-vs-gige-cameras/camera-interface-topologies.webp"
 GATEWAY_SWITCH_PATHS_FIGURE = "knowledge/compare/integrated-vs-external-ethernet-switch/gateway-switch-topologies.webp"
+CAMERA_RESTART_FIGURE = "knowledge/compare/camera-reconnect-stream-vs-pipeline/camera-restart-boundaries.webp"
+GATEWAY_VLAN_FIGURE = "knowledge/guides/linux/validate-vlan-segmentation-embedded-linux-gateway/gateway-vlan-validation.webp"
+LINUX_STACK_FIGURE = "knowledge/compare/mainline-linux-vs-vendor-bsp/linux-stack-qualification.webp"
 HMI_VISION_FIGURE = "knowledge/compare/am625-vs-am67a/hmi-vision-workflows.webp"
 PTP_FIGURE = "knowledge/guides/linux/linux-ptp-hardware-timestamping/ptp-clock-domains.webp"
 VIRTUAL_CHANNEL_FIGURE = "knowledge/guides/linux/csi2-virtual-channels/virtual-channel-routing.webp"
@@ -420,6 +444,35 @@ def render_camera_interface_paths(destination):
          "Check protocol, bus capacity and power."),
         ("GigE cameras", ("GigE cameras", "Switch", "Host NIC"),
          "Check the uplink with all streams active."),
+    ))
+
+
+def render_camera_restart(destination):
+    render_comparison_paths(destination, "Camera restart boundaries", (
+        ("Restart one stream", ("Stop input", "Reopen route", "Verify output"),
+         "Check continuity on the other inputs."),
+        ("Rebuild the pipeline", ("Stop all", "Reset state", "Verify outputs"),
+         "Measure the outage across every stream."),
+    ))
+
+
+def render_gateway_vlan(destination):
+    render_comparison_paths(destination, "Three gateway VLAN paths", (
+        ("Management", ("Untagged port", "VLAN 10", "Tagged uplink"),
+         "Check the management service path."),
+        ("Control", ("Untagged port", "VLAN 20", "Tagged uplink"),
+         "Verify both reachability and isolation."),
+        ("Collection", ("Untagged port", "VLAN 30", "Tagged uplink"),
+         "Check forwarding on the actual peer."),
+    ))
+
+
+def render_linux_stack(destination):
+    render_comparison_paths(destination, "Qualify both Linux stacks", (
+        ("Upstream-based distribution", ("Kernel + DTB", "Firmware", "Release tests"),
+         "Record the exact packages and board revision."),
+        ("Vendor BSP image", ("Board kernel", "Runtime", "Same tests"),
+         "Verify features, maintenance, and rollback."),
     ))
 
 
@@ -922,6 +975,9 @@ def main(staging_directory, endpoint):
         (VISION_SOC_PATHS_FIGURE, render_vision_soc_paths),
         (CAMERA_INTERFACE_FIGURE, render_camera_interface_paths),
         (GATEWAY_SWITCH_PATHS_FIGURE, render_gateway_switch_paths),
+        (CAMERA_RESTART_FIGURE, render_camera_restart),
+        (GATEWAY_VLAN_FIGURE, render_gateway_vlan),
+        (LINUX_STACK_FIGURE, render_linux_stack),
         (HMI_VISION_FIGURE, render_hmi_vision),
         (PTP_FIGURE, render_ptp_clock_path),
         (VIRTUAL_CHANNEL_FIGURE, render_virtual_channels),

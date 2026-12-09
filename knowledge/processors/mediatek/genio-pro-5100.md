@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-08"
+content_updated: "2026-12-09"
 soc_updated: "2026-11-30"
 soc_summary: MT8894 with three imaging pipelines, 53 TOPS published NPU performance, and up to 30 GB of LPDDR5X.
 soc_diagram_source: https://genio.mediatek.com/getContentAsset/4753125a-ac8f-453f-a1f1-acb6fe327b38/bb3b3afb-22bd-4001-bd3c-74091b9fe131/Genio-Pro-5100%28MT8894%29-Block-Diagram_261110-%28for-web%29.png?language=en
@@ -68,6 +68,8 @@ For one processed camera at up to 16 MP30, evaluate whether the {doc}`Genio 520 
 | Deploy on Linux | The product page lists Yocto for Q1 2027 and Ubuntu for Q2 2027 as roadmap entries. | Request the BSP release and supported sensor and codec matrix for the intended silicon and carrier. Record which combined modes were exercised. |
 
 Use the published limits to screen the design and record actual concurrent results in the {doc}`vision acceptance checklist </guides/linux/embedded-vision-acceptance-checklist>`. Use the {doc}`camera interface comparison </compare/mipi-csi-2-vs-usb-vs-gige-cameras>` if some cameras will use a separate acquisition path. [MediaTek product specifications and operating system roadmap](https://genio.mediatek.com/genio-pro-5100)
+
+For multi-camera recovery, retain physical receiver, virtual channel and stream identity across each restart. Check any shared receiver or ISP route before choosing independent recovery. Measure how long unaffected outputs continue and verify the first decodable restored recording against the capture log. Use the {doc}`recording continuity procedure </guides/linux/verify-multi-camera-recording-after-reconnect>` on the exact carrier and BSP.
 
 ## Vendor benchmark example
 

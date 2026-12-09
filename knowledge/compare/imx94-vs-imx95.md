@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-07"
+content_updated: "2026-12-09"
 ---
 
 # NXP i.MX 94 vs. i.MX 95 for Industrial Gateways
@@ -40,6 +40,8 @@ For two switched uplinks, a management port and a two-port EtherCAT subdevice, l
 During validation, record forwarding latency with background traffic, clock synchronization error where relevant, and link recovery. If fieldbus and host traffic must operate together, run both concurrently and check that management remains reachable. These are engineering checks for the target system. See {doc}`/guides/linux/tsn-embedded-linux` for the measurement approach, and the {doc}`/processors/nxp/imx94` and {doc}`/processors/nxp/imx95` profiles for device-specific details.
 
 ## Validate which component forwards a frame
+
+Keep an independent management path during the test, where the design provides one. For each host and switched flow, record physical ingress and egress, the VLAN treatment and the exact device that timestamps it. Repeat the {doc}`VLAN acceptance matrix </guides/linux/validate-vlan-segmentation-embedded-linux-gateway>` and {doc}`clock-source recovery test </guides/linux/test-ptp-clock-loss-and-recovery>` on both candidate designs.
 
 Inject a known flow on one physical port and receive it at another while the host produces background traffic. Record ingress and egress counters, forwarding latency and packet loss. Use the switch and host counters to distinguish forwarding in the fabric from delivery to Linux and software forwarding.
 

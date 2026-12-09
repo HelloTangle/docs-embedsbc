@@ -1,0 +1,5 @@
+board_revision,connector_or_endpoint,controller,feature,mode,image_id,kernel,device_tree,firmware,userspace,gate,result,limit,observed,evidence_path
+,,,,,,,,,,detected,,,,
+,,,,,,,,,,function_passed,,,,
+,,,,,,,,,,concurrent_passed,,,,
+,,,,,,,,,,upgrade_retested,,,,

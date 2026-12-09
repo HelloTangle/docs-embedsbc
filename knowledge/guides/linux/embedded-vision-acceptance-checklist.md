@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-08"
+content_updated: "2026-12-09"
 ---
 
 # Embedded Vision Pipeline Acceptance Checklist
@@ -29,6 +29,8 @@ When comparing architectures before board selection, use the {doc}`camera SoC se
 Keep the test conditions and actual evidence with the record. Distinguish planned frame sampling, late results and missing records. Validate the output with display, encoding and inference active when they are part of the production design. A single-stream test serves as a useful baseline before adding concurrent work.
 
 ## Check concurrent recording and recovery
+
+Choose between {doc}`single-stream and full-pipeline restart </compare/camera-reconnect-stream-vs-pipeline>`, then use {doc}`verify-multi-camera-recording-after-reconnect` to reconcile saved segments with the capture log.
 
 Use {doc}`validate-concurrent-camera-capture-encoding-inference` to add outputs one at a time and locate the first stage to fail. Set the pairing policy with {doc}`hardware-trigger-vs-timestamp-matching` before measuring synchronized recovery.
 

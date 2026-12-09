@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-07"
+content_updated: "2026-12-09"
 soc_updated: "2026-12-01"
 soc_summary: Preproduction NXP processor family with an integrated three-port TSN switch and Cortex-M real-time domains.
 ---
@@ -40,6 +40,8 @@ i.MX 94 family block diagram. Source: [NXP product documentation](https://www.nx
 Start with the connectors your design needs and assign each one a role. A switched port forwards frames through the switch fabric. A native MAC is a host endpoint. EtherCAT subdevice ports serve a different fieldbus role and share resources with the TSN switch on this family. For a gateway with two switched uplinks, a management endpoint and EtherCAT, request the multiplexing matrix for the selected package and map each required connector to its controller, PHY and pins. Confirm that the proposed combination is supported at the same time.
 
 NXP describes industrial control and automotive edge connectivity as target applications. For a scheduled traffic design, qualify the specific TSN functions required by the network, such as time synchronization or scheduled transmission, on the selected release and topology. Measure synchronization error and worst observed forwarding latency under competing traffic. Record the traffic mix, timestamping method and test duration with the result. [NXP launch announcement](https://www.nxp.com/company/about-nxp/newsroom/NW-NXP-NEW-IMX94-APPLICATIONS-PROCESSORS)
+
+For each exposed connector, record the fabric port, VLAN membership and actual forwarding or host termination path. Run separate allowed and denied flows between field and management ports, and map the timestamp point and PHC for the tested traffic. Use the {doc}`gateway VLAN test </guides/linux/validate-vlan-segmentation-embedded-linux-gateway>` and {doc}`PTP loss and recovery test </guides/linux/test-ptp-clock-loss-and-recovery>` on the intended carrier and BSP.
 
 ## Qualify the Linux and real-time domains
 

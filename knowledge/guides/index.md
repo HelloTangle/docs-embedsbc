@@ -15,6 +15,7 @@ linux/what-is-a-board-support-package
 linux/device-tree-basics
 linux/embedded-linux-boot-chain
 linux/rk3588-mainline-linux-support
+linux/build-embedded-linux-peripheral-support-matrix
 ```
 
 ```{toctree}
@@ -28,6 +29,7 @@ linux/v4l2-dmabuf-zero-copy
 linux/camera-timestamp-skew
 linux/hardware-trigger-vs-timestamp-matching
 linux/validate-concurrent-camera-capture-encoding-inference
+linux/verify-multi-camera-recording-after-reconnect
 linux/diagnose-camera-dropped-frames
 linux/size-embedded-vision-buffers
 linux/embedded-vision-acceptance-checklist
@@ -66,6 +68,8 @@ storage/emmc-power-loss-recovery
 
 linux/tsn-embedded-linux
 linux/linux-ptp-hardware-timestamping
+linux/test-ptp-clock-loss-and-recovery
+linux/validate-vlan-segmentation-embedded-linux-gateway
 linux/troubleshoot-ethernet-link-flaps
 linux/measure-packet-loss-and-latency
 linux/network-outage-recovery-test

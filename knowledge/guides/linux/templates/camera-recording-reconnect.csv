@@ -1,0 +1,6 @@
+run_id,image_id,restart_scope,stream_id,epoch,gate,event_monotonic_ns,segment_id,clock_source,expected,observed,unit,outcome,evidence_path
+,,,,,first_valid_capture,,,,,,,,
+,,,,,first_decodable_segment,,,,,,,,
+,,,,,unaffected_recording_continuity,,,,,,,,
+,,,,,first_valid_pair,,,,,,,,
+,,,,,gap_and_duplicate_reconciliation,,,,,,,,

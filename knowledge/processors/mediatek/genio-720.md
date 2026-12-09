@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-08"
+content_updated: "2026-12-09"
 soc_updated: "2026-11-30"
 soc_summary: Cortex-A78 and Cortex-A55, dual ISPs, and a 9-TOPS NPU for embedded IoT.
 ---
@@ -66,6 +66,10 @@ MediaTek lists industrial automation and inspection, smart retail, home devices,
 [MediaTek product specifications](https://genio.mediatek.com/genio-720) · [IoT Yocto v26.0 release notes](https://genio.mediatek.com/doc/iot-yocto/latest/sw/yocto/release-notes/iot-yocto-v26.0-release-note.html)
 
 Use the {doc}`camera interface comparison </compare/mipi-csi-2-vs-usb-vs-gige-cameras>` if the carrier will also use USB or Ethernet acquisition, and the {doc}`vision acceptance checklist </guides/linux/embedded-vision-acceptance-checklist>` for concurrent runs.
+
+## Check recovery on both camera paths
+
+Record the physical input and media route for each camera before disconnect testing. Test whether one source can be brought back without stopping the other ISP output or reopening its recorder. Check the first retained frame and decode the affected segment. If the driver resets shared resources, measure the interruption on both streams. These are board-image checks. See the {doc}`restart boundary comparison </compare/camera-reconnect-stream-vs-pipeline>`.
 
 ## Software support
 
