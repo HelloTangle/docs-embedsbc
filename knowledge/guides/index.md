@@ -30,6 +30,8 @@ linux/camera-timestamp-skew
 linux/hardware-trigger-vs-timestamp-matching
 linux/validate-concurrent-camera-capture-encoding-inference
 linux/verify-multi-camera-recording-after-reconnect
+linux/validate-recording-integrity-after-power-loss
+linux/validate-sustained-embedded-vision-performance
 linux/diagnose-camera-dropped-frames
 linux/size-embedded-vision-buffers
 linux/embedded-vision-acceptance-checklist

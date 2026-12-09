@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-07"
+content_updated: "2026-12-09"
 ---
 
 # TI AM62A7 vs. AM67A for Camera AI
@@ -37,6 +37,19 @@ These are silicon figures and interface descriptions. Review exact derivative an
 **Two 5 MP cameras at 30 fps.** If the application needs 5 million active pixels per frame from each sensor, the two streams total **300 Mpixel/s** before any additional processing overhead. This is close to the AM62A7's published 315 Mpixel/s ISP figure. A shared CSI-2 design still needs a supported aggregator and stream routing. Calculate the transport budget separately from the ISP budget, then verify both outputs and the production model together.
 
 **Four direct camera links with recording.** AM67A's four CSI receivers are a starting point for the board routing. Check exposed lanes, raw or processed output for every sensor, and required encode channels on the SDK. Then measure per-camera drops and the elapsed time from exposure or capture to the application result while recording is active. The cases above describe acceptance tests. See {doc}`/processors/ti/am62a7`, {doc}`/processors/ti/am67a` and {doc}`/guides/linux/csi2-virtual-channels`.
+
+## Apply the same sustained recording gates
+
+| Gate | Compare on the two candidate boards |
+| --- | --- |
+| Camera transport | Map every source to a receiver or virtual channel. Save negotiated format and frames received with all cameras running. |
+| ISP and memory | Confirm required tuning and outputs. Record buffer layout, queue age and any copies under the same load. |
+| Encode and inference | Use the intended session count and codec settings. Compare frames retained per stream and on-time inference results through thermal stabilization. |
+| Storage and recovery | Use the same recording policy and representative storage fill. Independently decode saved segments and verify retained footage and recovery after a controlled interruption. |
+
+TI's AM62A multimedia measurements are tied to the starter kit and SDK 9.0. The AM67A Linux SDK 11.00.00 documents codec capacity and memory constraints. Qualify the production camera, recording and inference combination separately on each board. [TI AM62A multimedia note](https://www.ti.com/lit/an/sprade7/sprade7.pdf) · [TI AM67A Linux SDK codec documentation](https://software-dl.ti.com/jacinto7/esd/processor-sdk-linux-am67a/11_00_00/exports/docs/linux/Foundational_Components_Multimedia_wave5.html)
+
+Use the {doc}`sustained performance guide </guides/linux/validate-sustained-embedded-vision-performance>` and {doc}`recording integrity guide </guides/linux/validate-recording-integrity-after-power-loss>` to apply the same limits and evidence on both candidates.
 
 ## Track each output rate
 

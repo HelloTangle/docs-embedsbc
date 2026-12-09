@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-07"
+content_updated: "2026-12-09"
 soc_updated: "2026-11-30"
 soc_summary: Industrial vision SoC with dual TI inference accelerators, four CSI-2 receivers and shared high-speed I/O.
 ---
@@ -69,6 +69,16 @@ TI's diagram covers the AM67x family. Use the device comparison table to determi
 TI lists industrial and building automation, smart vision cameras, surveillance, industrial PCs and human-machine interfaces among the AM67x family applications. Table 4-1 lists AM67A94 and AM67A74 without AEC-Q100 qualification. Confirm the ordering code and qualification requirements for the intended operating environment. [TI applications and device comparison](https://www.ti.com/lit/ds/symlink/am67a.pdf#page=3)
 
 For a TI family focused on HMI and gateways, see {doc}`TI AM62x <am62x>`.
+
+## Qualify sustained recording by receiver and codec session
+
+| Gate | Supplier evidence | Target-board verification |
+| --- | --- | --- |
+| Route sensor inputs | The datasheet lists four CSI-2 receivers with up to four lanes each. | Confirm which receivers the carrier exposes and verify the required modes, lane count and sensor drivers. |
+| Produce ISP outputs | The datasheet identifies VPAC3L with ISP. TI's Linux Edge AI guide documents capture configuration that can feed an ISP path when required. | Record capture node, ISP tuning, processed format and frames delivered on each active route. |
+| Schedule encode and decode | Linux SDK 11.00.00 documents a 4K60-equivalent codec load and a combined encode/decode instance ceiling constrained by contiguous memory availability. | Qualify the exact session mix and bitrate together with ISP, inference and recording. Measure retained frame rate through thermal stabilization. |
+
+Use the {doc}`sustained vision performance guide </guides/linux/validate-sustained-embedded-vision-performance>` for the combined run and the {doc}`recording power-loss guide </guides/linux/validate-recording-integrity-after-power-loss>` for footage recovery. [TI AM67x datasheet](https://www.ti.com/lit/ds/symlink/am67a.pdf) · [TI Linux Edge AI camera configuration](https://software-dl.ti.com/jacinto7/esd/processor-sdk-linux-am67a/latest/exports/edgeai-docs/common/configuration_file.html) · [TI AM67A Linux SDK 11.00.00 codec documentation](https://software-dl.ti.com/jacinto7/esd/processor-sdk-linux-am67a/11_00_00/exports/docs/linux/Foundational_Components_Multimedia_wave5.html)
 
 ## Screen the ordering code against the workload
 

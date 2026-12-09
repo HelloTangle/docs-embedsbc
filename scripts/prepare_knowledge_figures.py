@@ -13,6 +13,13 @@ import yaml
 from PIL import Image, ImageDraw, ImageFont
 
 PRODUCTION_FIGURES = (
+    ("guides/linux/validate-recording-integrity-after-power-loss/recording-persistence-boundaries",
+     "Verify retained footage", "Follow a segment across power loss",
+     (("Encode frames", "Keep stream and frame identity"),
+      ("Finalize the segment", "Record the completed muxer boundary"),
+      ("Sync file and directory", "Track the recorder's commit result"),
+      ("Decode after reboot", "Measure lost footage and restart time")),
+     "Check the last committed and interrupted segments"),
     ("guides/linux/verify-multi-camera-recording-after-reconnect/recording-reconnect-evidence",
      "Verify saved video", "Follow the same stream across recovery",
      (("Log stream identity", "Record source, sequence and epoch"),
@@ -181,6 +188,7 @@ TSN_FIGURE = "knowledge/guides/linux/tsn-embedded-linux/tsn-gate-timing.webp"
 MEDIA_GRAPH_FIGURE = "knowledge/guides/linux/v4l2-media-graph/media-graph-example.webp"
 AB_OTA_FIGURE = "knowledge/guides/linux/ab-ota-updates/ab-update-flow.webp"
 THERMAL_FIGURE = "knowledge/guides/linux/sbc-thermal-throttling/thermal-traces.webp"
+SUSTAINED_VISION_FIGURE = "knowledge/guides/linux/validate-sustained-embedded-vision-performance/vision-sustained-performance-trends.webp"
 GATEWAY_FIGURE = "knowledge/compare/imx94-vs-imx95/gateway-forwarding-paths.webp"
 VISION_SOC_PATHS_FIGURE = "knowledge/compare/camera-soc-vs-general-purpose-soc/vision-soc-paths.webp"
 CAMERA_INTERFACE_FIGURE = "knowledge/compare/mipi-csi-2-vs-usb-vs-gige-cameras/camera-interface-topologies.webp"
@@ -393,6 +401,45 @@ def render_thermal_traces(destination):
         draw.line([(x, y + 43 + offset) for x, offset in zip(x_values, values)], fill=color, width=6, joint="curve")
     draw.text((65, 662), "Cold start", font=body, fill="#355069")
     draw.text((645, 662), "Elapsed time", font=body, fill="#355069")
+    save(canvas, destination)
+
+
+def render_sustained_vision_trends(destination):
+    canvas = Image.new("RGB", (880, 865), "#eef3f8")
+    draw = ImageDraw.Draw(canvas)
+    title = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 43)
+    label = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 30)
+    body = ImageFont.truetype(str(FONT_DIR / "DejaVuSans.ttf"), 26)
+    draw.text((55, 39), "Sustained vision performance", font=title, fill="#10283d")
+    draw.text((55, 100), "Illustrative traces on a shared time axis", font=body, fill="#355069")
+    panel_data = (
+        ("Temperature (°C)", (42, 59, 71, 77, 78), 40, 80, None),
+        ("Reported clock (MHz)", (1200, 1200, 1100, 900, 900), 800, 1300, None),
+        ("Retained frames/s", (30, 30, 29.8, 29.1, 28.5), 28, 31, 29.5),
+        ("Inference p95 (ms)", (25, 29, 34, 43, 49), 20, 55, 40),
+    )
+    x_values = (148, 307, 466, 625, 784)
+    for index, (name, values, lower, upper, limit) in enumerate(panel_data):
+        y = 151 + 164 * index
+        draw.rounded_rectangle((55, y, 825, y + 149), radius=16, fill="#ffffff")
+        draw.text((80, y + 10), name, font=label, fill="#10283d")
+        for x in x_values:
+            draw.line((x, y + 54, x, y + 129), fill="#dceaf8", width=2)
+        draw.text((135, y + 54), str(upper), font=body, fill="#355069", anchor="rm")
+        draw.text((135, y + 128), str(lower), font=body, fill="#355069", anchor="rm")
+        points = [(x, y + 129 - round(75 * (value - lower) / (upper - lower)))
+                  for x, value in zip(x_values, values)]
+        if limit is not None:
+            limit_y = y + 129 - round(75 * (limit - lower) / (upper - lower))
+            for x in range(x_values[0], x_values[-1], 20):
+                draw.line((x, limit_y, x + 10, limit_y), fill="#a64935", width=2)
+            draw.text((796, y + 12), f"Limit {limit}", font=body, fill="#a64935", anchor="rt")
+        draw.line(points, fill="#236e9b", width=5, joint="curve")
+        for x, point_y in points:
+            draw.ellipse((x - 5, point_y - 5, x + 5, point_y + 5), fill="#236e9b")
+    for minute, x in zip((0, 10, 20, 30, 40), x_values):
+        draw.text((x, 819), str(minute), font=body, fill="#355069", anchor="mm")
+    draw.text((466, 847), "Elapsed time (min)", font=body, fill="#355069", anchor="mm")
     save(canvas, destination)
 
 
@@ -971,6 +1018,7 @@ def main(staging_directory, endpoint):
         (MEDIA_GRAPH_FIGURE, render_media_graph),
         (AB_OTA_FIGURE, render_ab_ota),
         (THERMAL_FIGURE, render_thermal_traces),
+        (SUSTAINED_VISION_FIGURE, render_sustained_vision_trends),
         (GATEWAY_FIGURE, render_gateway_topologies),
         (VISION_SOC_PATHS_FIGURE, render_vision_soc_paths),
         (CAMERA_INTERFACE_FIGURE, render_camera_interface_paths),
