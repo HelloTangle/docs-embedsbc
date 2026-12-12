@@ -43,6 +43,10 @@ Retain effective placement from the run. Mark input and output handling separate
 
 Treat this as a product-level protocol. Published MLPerf scores follow scenario-specific rules and should be compared only with matching run conditions. [MLCommons inference policies](https://github.com/mlcommons/inference_policies) · {doc}`/guides/linux/sbc-thermal-throttling`
 
+## Compare energy for the same accepted workload
+
+Keep the input set, accuracy floor, arrival schedule and deadlines fixed across backends. Measure at the same power boundary and match the energy window to the request cohort, including the stated handling of queued requests at the end. Report joules per accepted result alongside p95 input-to-result latency, late results, drops and timeouts. Use the {doc}`energy per inference procedure <measure-energy-per-inference>` to align sampling and report gross energy and any idle-subtracted estimate separately.
+
 ## Capture one row per request
 
 Download the {download}`request log CSV template <templates/npu-request-log.csv>`. Keep the model ID, firmware, runtime, precision, accuracy target, deadline and queue policy in a companion run record. Write one row per arrival, including requests dropped before execution. Use a single monotonic time base for the input-ready, deadline and result-ready timestamps.

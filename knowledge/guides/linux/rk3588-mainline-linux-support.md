@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-07"
+content_updated: "2026-12-12"
 ---
 
 # RK3588 Mainline Linux Support for GPU, Video, Camera, and NPU
@@ -57,6 +57,8 @@ v4l2-ctl --list-devices
 | An accelerator node exists, but inference stays on the CPU | Check the loaded delegate and delegated operators. Run the same model and representative inputs on both execution paths and compare outputs before measuring latency. |
 
 For a release decision, keep one row per workload with board revision, kernel, userspace build, input, actual execution path, acceptance threshold and result. For example, a video row can require a 10-bit HEVC sample at the target resolution with hardware decoding confirmed in the log. Treat playback, decoder selection and sustained performance as three separate observations.
+
+For a detailed media test, follow the {doc}`hardware decoding verification guide <verify-hardware-video-decoding>`. Start from the published codec and profile limits. Confirm the exact kernel, driver and userspace path, then inspect the decoder selected while a production clip is playing. Record whether frames were lost before decode, after decode, or at display. Repeat with the required camera and display outputs active. Keep separate rows for decoding and encoding, including the observed implementation for each. The Linux 7.0 decoder evidence in the matrix applies to H.264 and HEVC decode.
 
 ## When to start with the vendor BSP
 

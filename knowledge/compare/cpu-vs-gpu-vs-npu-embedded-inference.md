@@ -35,4 +35,6 @@ Execution runtimes can divide a model into subgraphs based on backend capabiliti
 
 Keep inputs, task quality targets and measurement boundaries common. Record different model artifacts or precision when a backend needs them. Compare both cold initialization and warmed-up p50 and p95 latency, completed results under load, missed deadlines, peak memory and energy per accepted result. For energy, state the measurement boundary and divide measured joules over the same window by accepted results. Keep power mode and thermal conditions with the results.
 
+When comparing energy, set the accuracy floor, deadlines and input rate first. Log joules per accepted result alongside the completion fraction and latency. A configuration that delivers fewer acceptable results can consume less power while spending more energy per useful result. Use the {doc}`energy per inference guide </guides/edge-ai/measure-energy-per-inference>` to measure both variants at the same boundary.
+
 Use the {doc}`NPU benchmarking procedure </guides/edge-ai/benchmark-an-npu>` for the run record and {doc}`the CPU fallback guide </guides/edge-ai/diagnose-cpu-fallback-edge-inference>` if the accelerated run is unexpectedly slow.

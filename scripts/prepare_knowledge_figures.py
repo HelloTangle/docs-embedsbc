@@ -13,6 +13,13 @@ import yaml
 from PIL import Image, ImageDraw, ImageFont
 
 PRODUCTION_FIGURES = (
+    ("guides/linux/verify-hardware-video-decoding/hardware-video-decode-path",
+     "Verify hardware decoding", "Follow the actual stream on the target image",
+     (("Parse the stream", "Record codec, profile and bit depth"),
+      ("Select a decoder", "Match the driver and userspace API"),
+      ("Verify device work", "Trace the decoder the application uses"),
+      ("Check frame delivery", "Count output and drops under load")),
+     "Check encoding as a separate path"),
     ("guides/linux/validate-recording-integrity-after-power-loss/recording-persistence-boundaries",
      "Verify retained footage", "Follow a segment across power loss",
      (("Encode frames", "Keep stream and frame identity"),
@@ -200,6 +207,7 @@ HMI_VISION_FIGURE = "knowledge/compare/am625-vs-am67a/hmi-vision-workflows.webp"
 PTP_FIGURE = "knowledge/guides/linux/linux-ptp-hardware-timestamping/ptp-clock-domains.webp"
 VIRTUAL_CHANNEL_FIGURE = "knowledge/guides/linux/csi2-virtual-channels/virtual-channel-routing.webp"
 NPU_BENCHMARK_FIGURE = "knowledge/guides/edge-ai/benchmark-an-npu/npu-benchmark-boundaries.webp"
+INFERENCE_ENERGY_FIGURE = "knowledge/guides/edge-ai/measure-energy-per-inference/inference-energy-window.webp"
 INFERENCE_BACKENDS_FIGURE = "knowledge/compare/cpu-vs-gpu-vs-npu-embedded-inference/inference-backend-paths.webp"
 CPU_FALLBACK_FIGURE = "knowledge/guides/edge-ai/diagnose-cpu-fallback-edge-inference/cpu-fallback-graph.webp"
 TOPS_FIGURE = "knowledge/guides/edge-ai/understanding-tops/tops-comparison-checks.webp"
@@ -463,6 +471,31 @@ def render_cpu_fallback_paths(destination):
         ("CPU-only reference", ("Input tensors", "CPU graph", "Model output"),
          "Compare output quality and completed latency."),
     ))
+
+
+def render_inference_energy_window(destination):
+    canvas = Image.new("RGB", (880, 590), "#eef3f8")
+    draw = ImageDraw.Draw(canvas)
+    title = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 43)
+    label = ImageFont.truetype(str(FONT_DIR / "DejaVuSans-Bold.ttf"), 29)
+    body = ImageFont.truetype(str(FONT_DIR / "DejaVuSans.ttf"), 27)
+    draw.text((55, 38), "Measure energy per result", font=title, fill="#10283d")
+    draw.text((55, 98), "Align the meter and request logs", font=body, fill="#355069")
+    draw.rounded_rectangle((55, 153, 825, 413), radius=18, fill="#ffffff")
+    draw.rectangle((361, 209, 790, 352), fill="#dceaf8")
+    draw.text((76, 171), "Power", font=label, fill="#10283d")
+    draw.text((580, 184), "Integrate this window", font=body, fill="#355069", anchor="mm")
+    draw.line((90, 352, 790, 352), fill="#a2b6cb", width=3)
+    draw.line((90, 311, 190, 311, 228, 267, 279, 251, 321, 278, 361, 239,
+               422, 258, 479, 228, 552, 250, 613, 229, 670, 248, 731, 267, 790, 311),
+              fill="#236e9b", width=5, joint="curve")
+    draw.line((707, 209, 707, 352), fill="#6c8aa4", width=2)
+    for x, name in ((134, "Idle"), (275, "Warm-up"), (526, "Admit requests"), (750, "Drain")):
+        draw.text((x, 381), name, font=body, fill="#355069", anchor="mm")
+    draw.rounded_rectangle((55, 433, 825, 508), radius=16, fill="#183953")
+    draw.text((440, 471), "Measured joules ÷ accepted results", font=label, fill="white", anchor="mm")
+    draw.text((440, 548), "Report late, dropped and timed-out requests", font=body, fill="#355069", anchor="mm")
+    save(canvas, destination)
 
 
 def render_comparison_paths(destination, title_text, paths):
@@ -1052,6 +1085,7 @@ def main(staging_directory, endpoint):
         (PTP_FIGURE, render_ptp_clock_path),
         (VIRTUAL_CHANNEL_FIGURE, render_virtual_channels),
         (NPU_BENCHMARK_FIGURE, render_npu_benchmark),
+        (INFERENCE_ENERGY_FIGURE, render_inference_energy_window),
         (INFERENCE_BACKENDS_FIGURE, render_inference_backend_paths),
         (CPU_FALLBACK_FIGURE, render_cpu_fallback_paths),
         (TOPS_FIGURE, render_tops_comparison),
