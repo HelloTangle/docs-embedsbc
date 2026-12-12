@@ -1,0 +1,4 @@
+comparison_id,run_id,path,board_revision,image_build,kernel,userspace_version,clip_sha256,coded_format,decoder,raw_output_format,sink,workload,window_start_us,window_end_us,decoded_frames,rendered_frames,confirmed_sink_drops,queued_at_start,queued_at_cutoff,outcome,evidence
+,,forced_hardware,,,,,,,,,,,,,,,,,,untested,
+,,forced_software,,,,,,,,,,,,,,,,,,untested,
+,,production_playback,,,,,,,,,,,,,,,,,,untested,

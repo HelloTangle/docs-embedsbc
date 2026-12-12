@@ -54,4 +54,11 @@ Use one window or the same frame cohort at every measurement point. Snapshot cum
 
 **Illustrative result:** Start with no queued frames. During a shared 60-second window, the decoder outputs all 1,800 expected frames. The sink reports 1,770 rendered and 12 dropped, and 18 frames remain queued at cutoff. The decoder-count check passes. Record 12 confirmed sink drops and 18 pending frames. If all 18 render during drain, they remain outside the original window's rendered count. Any gap that remains after accounting for queues and confirmed drops stays unclassified until the intermediate trace identifies it.
 
+(video-decode-run-record)=
+## Save a comparable board run
+
+Download the {download}`video decode run record <templates/video-decode-run.csv>`. Copy one row per path: forced hardware, forced software, and production playback. Give the rows a shared comparison ID if they use the same board, image and clip. Keep the board revision, image build, kernel, userspace version and clip SHA-256 with the logs. On Linux, `uname -r` records the running kernel and `sha256sum sample.h264` identifies the clip used in the examples above.
+
+Keep the forced runs on the same clip and sink settings. For the production run, retain the selected decoder, negotiated output and the windowed frame counts from the deployed sink. Leave counts blank when they are unobservable. Use a separate outcome for each path. The template starts with all rows marked `untested`.
+
 Use the {doc}`peripheral support matrix <build-embedded-linux-peripheral-support-matrix>` to track pass evidence by image and {doc}`validate-concurrent-camera-capture-encoding-inference` when the application also needs encoding. Verify encode through its own API and workload.
