@@ -9,6 +9,11 @@ Explore embedded SoCs by architecture, accelerators, memory, I/O, software suppo
 
 ## Recently added
 
+- {doc}`Rockchip RK3572 <rockchip/rk3572>` for camera, display and industrial embedded designs.
+- {doc}`AMD Ryzen AI Embedded X100 <amd/ryzen-ai-embedded-x100>` for x86 embedded compute and on-device inference.
+- {doc}`Amlogic A123X and C305X2 <amlogic/a123x-c305x2>` for industrial vision and low-power camera designs.
+- {doc}`Amlogic A311Y3 <amlogic/a311y3>` for multi-camera, multimedia and local inference.
+
 - {doc}`TI AM62A7 <ti/am62a7>` for embedded vision with an RGB-IR ISP and dedicated inference.
 - {doc}`NXP i.MX 8M Plus <nxp/imx8m-plus>` for Linux vision, imaging and on-device inference.
 - {doc}`NXP i.MX 93 <nxp/imx93>` for Linux control applications and Ethos-U65 edge inference.
@@ -49,6 +54,7 @@ See the {doc}`RK3588 vs. RK3576 selection guide </compare/rk3588-vs-rk3576>` for
 
 RK3588 <rockchip/rk3588>
 RK3576 <rockchip/rk3576>
+RK3572 <rockchip/rk3572>
 RV1126B <rockchip/rv1126b>
 ```
 
@@ -99,6 +105,23 @@ Dragonwing IQ10 <qualcomm/dragonwing-iq10>
 Genio 720 <mediatek/genio-720>
 Genio 520 <mediatek/genio-520>
 Genio Pro 5100 <mediatek/genio-pro-5100>
+```
+
+```{toctree}
+:caption: Amlogic
+:maxdepth: 1
+:hidden:
+
+A311Y3 (A9) <amlogic/a311y3>
+A123X and C305X2 <amlogic/a123x-c305x2>
+```
+
+```{toctree}
+:caption: AMD
+:maxdepth: 1
+:hidden:
+
+Ryzen AI Embedded X100 <amd/ryzen-ai-embedded-x100>
 ```
 
 ```{toctree}

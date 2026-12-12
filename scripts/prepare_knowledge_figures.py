@@ -13,6 +13,34 @@ import yaml
 from PIL import Image, ImageDraw, ImageFont
 
 PRODUCTION_FIGURES = (
+    ("processors/rockchip/rk3572/rk3572-video-routing",
+     "Map the RK3572 video path", "Trace each stage on the chosen image",
+     (("Camera routes", "Confirm CSI lane and sensor mapping"),
+      ("Image processing", "Measure simultaneous ISP output"),
+      ("Codec execution", "Verify the exact profile and decoder"),
+      ("Production load", "Count usable recording and display frames")),
+     "Qualify capture, decode and encode separately"),
+    ("processors/amd/ryzen-ai-embedded-x100/x100-embedded-deployment",
+     "Qualify an X100 deployment", "Keep chip, module and carrier distinct",
+     (("Processor SKU", "Record cores, power and thermal grade"),
+      ("Module and carrier", "Map memory and routed connectors"),
+      ("Software image", "Pin drivers and inference runtime"),
+      ("Production workload", "Measure accuracy, latency and system power")),
+     "Use the exact orderable configuration"),
+    ("processors/amlogic/a123x-c305x2/a123x-c305x2-camera-selection",
+     "Qualify a camera workload", "Use the required modes on either SoC",
+     (("Sensor input", "Confirm links, sensor modes and HDR"),
+      ("ISP output", "Check delivered images and timing"),
+      ("NPU assignment", "Measure work on the selected engine"),
+      ("Recording and wake", "Verify output, pre-roll and power")),
+     "Record concurrent modes and their limits"),
+    ("processors/amlogic/a311y3/a311y3-platform-qualification",
+     "Qualify the A311Y3 platform", "Test capture and inference together",
+     (("Camera inputs", "Map the sensor and CSI lane routes"),
+      ("Media and display", "Verify ISP, codec and display modes"),
+      ("Model placement", "Pin the artifact, compiler and runtime"),
+      ("Sustained workload", "Count retained frames and usable results")),
+     "Validate all required outputs on the same image"),
     ("guides/linux/verify-hardware-video-decoding/hardware-video-decode-path",
      "Verify hardware decoding", "Follow the actual stream on the target image",
      (("Parse the stream", "Record codec, profile and bit depth"),
@@ -235,10 +263,10 @@ GENIO_PROFILE = Path("knowledge/processors/mediatek/genio-pro-5100.md")
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 
 
-def save(image, path):
+def save(image, path, *, lossless=True, quality=80):
     image.thumbnail((1600, 1450), Image.Resampling.LANCZOS)
     path.parent.mkdir(parents=True, exist_ok=True)
-    image.save(path, lossless=True, method=6)
+    image.save(path, lossless=lossless, method=6, quality=quality)
     print(path, image.size, path.stat().st_size, flush=True)
 
 
@@ -1039,6 +1067,32 @@ def prepare_am62a7_figure(destination):
         save(Image.frombytes("RGB", (raster.width, raster.height), raster.samples), destination)
 
 
+def prepare_bcm2712_photo(destination):
+    url = ("https://www.raspberrypi.com/app/uploads/2023/09/"
+           "76f84f73-4b69-4eea-8bd3-6ab0dc0cd835.png")
+    with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=40) as response:
+        source = response.read()
+    with Image.open(BytesIO(source)) as photo:
+        if photo.format != "PNG" or photo.size != (3104, 2083):
+            raise ValueError("Unexpected source image for the BCM2712 package photograph")
+        save(photo.convert("RGB"), destination, lossless=False, quality=86)
+
+
+def prepare_pdf_excerpt(destination, url, page_number, marker, crop):
+    import pymupdf
+
+    with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=40) as response:
+        source = response.read()
+    with pymupdf.open(stream=source, filetype="pdf") as document:
+        page = document[page_number - 1]
+        bounds = pymupdf.Rect(crop)
+        if not page.rect.contains(bounds) or not page.search_for(marker):
+            raise ValueError(f"Unexpected figure layout on page {page_number} of {url}")
+        scale = min(1600 / bounds.width, 1450 / bounds.height)
+        raster = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), clip=bounds, colorspace=pymupdf.csRGB)
+        save(Image.frombytes("RGB", (raster.width, raster.height), raster.samples), destination)
+
+
 def r2_has_webp(endpoint, key):
     object_key = f"docs/{key}"
     command = [
@@ -1109,6 +1163,21 @@ def main(staging_directory, endpoint):
         (SOC_IO_FIGURE, render_soc_io_budget),
         (GATEWAY_MIGRATION_FIGURE, render_gateway_migration),
         (HMI_SELECTION_FIGURE, render_hmi_selection),
+        ("knowledge/processors/broadcom/bcm2712/official-package-photo.webp", prepare_bcm2712_photo),
+        ("knowledge/processors/rockchip/rk3572/official-block-diagram.webp", partial(
+            prepare_pdf_excerpt, url="https://rockchip.fr/RK3572%20datasheet%20V1.1.pdf",
+            page_number=18, marker="Fig. 1-1 Block Diagram", crop=(53, 248, 542, 677),
+        )),
+        ("knowledge/processors/amlogic/a311y3/a311y3-chip-block-diagram.webp", partial(
+            prepare_pdf_excerpt, url="https://www.boardcon.com/download/CM311Y3_Hardware_Manual_V2.pdf",
+            page_number=6, marker="1.3.1 A311Y3 Block Diagram", crop=(87, 298, 509, 584),
+        )),
+        ("knowledge/processors/amd/ryzen-ai-embedded-x100/official-apu-architecture.webp", partial(
+            prepare_pdf_excerpt,
+            url=("https://www.amd.com/content/dam/amd/en/documents/products/embedded/ryzen/"
+                 "ryzen-ai-embedded-x86-physical-ai-infographic.pdf"),
+            page_number=1, marker="AMD Infinity Fabric", crop=(98, 1517, 512, 1703),
+        )),
         *((f"knowledge/{key}.webp", partial(
             render_four_stage_figure, title_text=title, subtitle=subtitle, stages=stages, footer=footer,
         )) for key, title, subtitle, stages, footer in PRODUCTION_FIGURES),
