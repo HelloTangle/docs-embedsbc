@@ -39,9 +39,19 @@ gst-inspect-1.0 v4l2slh264dec
 gst-launch-1.0 -v filesrc location=sample.h264 ! h264parse ! v4l2slh264dec ! fakesink sync=false
 ~~~
 
+   If the image includes the GStreamer libav plugin, force a software baseline with the same clip, parser and unsynchronized sink. Save the negotiated formats in both runs because decoder output layouts may differ. [GStreamer libav H.264 decoder](https://gstreamer.freedesktop.org/documentation/libav/avdec_h264.html)
+
+~~~bash
+gst-launch-1.0 -v filesrc location=sample.h264 ! h264parse ! avdec_h264 ! fakesink sync=false
+~~~
+
 3. Run the production player or application with its actual sink and capture the pipeline or runtime logs. Confirm the selected decoder while buffers flow. For automatically assembled pipelines, save the graph after negotiation. Check for format conversion or copies after decode and distinguish decoder failures from display-side drops.
 4. Run at the intended playback rate with camera capture, display or recording enabled where required. An unsynchronized test sink can help isolate decode, but does not simulate playback timing. Keep a software baseline if available. A drop in CPU use can support the diagnosis when settings match, alongside decoder selection and device evidence.
 
-**Illustrative acceptance result:** A 30 fps clip supplies 1,800 expected frames over 60 seconds. The decoder produces all 1,800 but the display presents 1,770. The report records 30 display-path losses and a passed decoder-count check for that window. Inspection should continue downstream of decode.
+## Reconcile decoded, rendered and queued frames
+
+Use one window or the same frame cohort at every measurement point. Snapshot cumulative counters at both boundaries and account for frames already queued at the start. If possible, match frame IDs or presentation timestamps across the decoder output and sink. Record frames still queued at cutoff, then observe their outcomes in a separate drain interval. When available, distinguish sink-reported drops from losses at intermediate stages. A sink's rendered-buffer counter describes what the sink reports. Use display presentation feedback if the requirement is physical presentation. [GStreamer rendered and dropped frame counters](https://gstreamer.freedesktop.org/documentation/debugutilsbad/fpsdisplaysink.html)
+
+**Illustrative result:** Start with no queued frames. During a shared 60-second window, the decoder outputs all 1,800 expected frames. The sink reports 1,770 rendered and 12 dropped, and 18 frames remain queued at cutoff. The decoder-count check passes. Record 12 confirmed sink drops and 18 pending frames. If all 18 render during drain, they remain outside the original window's rendered count. Any gap that remains after accounting for queues and confirmed drops stays unclassified until the intermediate trace identifies it.
 
 Use the {doc}`peripheral support matrix <build-embedded-linux-peripheral-support-matrix>` to track pass evidence by image and {doc}`validate-concurrent-camera-capture-encoding-inference` when the application also needs encoding. Verify encode through its own API and workload.

@@ -34,6 +34,20 @@ Sample power with a meter appropriate to the boundary. Align meter time and requ
 3. Divide measured window energy by accepted results. If there are zero accepted results, the ratio is undefined. Report the failure and energy. For an incremental estimate, subtract the power of the comparable idle baseline multiplied by the same elapsed time before dividing. Report that estimate separately.
 4. Repeat runs and report result variation together with p95 latency, completion rate and any deadline misses. A backend that fails a required gate remains a failed candidate even if its energy ratio looks favorable.
 
-**Illustrative comparison:** During a 10 s window at the same board-input boundary, path A consumes 80 J and accepts 36 of 40 requests. Path B consumes 72 J and accepts 30 of 40. Gross energy is **2.22 J per accepted result** for A and **2.40 J** for B. At an idle baseline of 3 W, A's estimated incremental value is **1.39 J per accepted result**. These illustrative windows include all required observation time. Compare reports using the same energy definition and include the differing success rates.
+## Apply the acceptance gate before comparing energy
+
+In this illustrative run, define an accepted result as valid and returned by its deadline. Require at least **90% of admitted requests** to meet that gate. Both paths admit the same 40 requests in the first 9 s of a 10 s board-input measurement window. The remaining second covers all outstanding deadlines.
+
+| Result | Path A | Path B |
+| --- | --- | --- |
+| Gross energy | 80 J | 72 J |
+| Accepted requests | 36 of 40 (90%) | 30 of 40 (75%) |
+| Late / dropped / timed out | 2 / 1 / 1 | 4 / 3 / 3 |
+| Gross energy per accepted result | 2.22 J | 2.40 J |
+| Completion gate | Pass | Fail |
+
+At an idle baseline of 3 W, A's estimated incremental energy is **1.39 J per accepted result**. Report it separately from gross energy, and keep the completed-result p95 and miss counts with the gate result. This example demonstrates the completion decision. Other required accuracy, latency and power limits still apply.
+
+Download the {download}`energy run CSV <templates/inference-energy-run.csv>` and the {download}`NPU request log <templates/npu-request-log.csv>`. The energy sheet has one row per run. Replace the illustrative rows with your measurements, copy the same `run_id` to each corresponding request row, and use the request log's clock origin for the three window timestamps. Save the meter trace, clock-mapping evidence and request log under that run ID. Reconcile the counts from the request log before comparing backends.
 
 Use the {doc}`CPU, GPU and NPU comparison </compare/cpu-vs-gpu-vs-npu-embedded-inference>` to choose candidates. If the accelerated path spends significant time on the host, use {doc}`diagnose-cpu-fallback-edge-inference` to check assignment and boundary costs.
