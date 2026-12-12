@@ -1,0 +1,7 @@
+run_id,request_id,model_id,input_profile,precision,runtime_build,requested_backend,observed_backend,record_type,partition_or_stage,start_monotonic_ns,end_monotonic_ns,bytes_moved,outcome,evidence_path,notes
+,,,,,,,,baseline_request,,,,,,,
+,,,,,,,,placement_check,,,,,,,
+,,,,,,,,accelerator_span,,,,,,,
+,,,,,,,,cpu_graph_span,,,,,,,
+,,,,,,,,boundary_conversion,,,,,,,
+,,,,,,,,end_to_end_request,,,,,,,

@@ -200,6 +200,8 @@ HMI_VISION_FIGURE = "knowledge/compare/am625-vs-am67a/hmi-vision-workflows.webp"
 PTP_FIGURE = "knowledge/guides/linux/linux-ptp-hardware-timestamping/ptp-clock-domains.webp"
 VIRTUAL_CHANNEL_FIGURE = "knowledge/guides/linux/csi2-virtual-channels/virtual-channel-routing.webp"
 NPU_BENCHMARK_FIGURE = "knowledge/guides/edge-ai/benchmark-an-npu/npu-benchmark-boundaries.webp"
+INFERENCE_BACKENDS_FIGURE = "knowledge/compare/cpu-vs-gpu-vs-npu-embedded-inference/inference-backend-paths.webp"
+CPU_FALLBACK_FIGURE = "knowledge/guides/edge-ai/diagnose-cpu-fallback-edge-inference/cpu-fallback-graph.webp"
 TOPS_FIGURE = "knowledge/guides/edge-ai/understanding-tops/tops-comparison-checks.webp"
 EMMC_FIGURE = "knowledge/guides/storage/emmc-health-on-linux/emmc-health-check.webp"
 GENIO_COMPARISON_FIGURE = "knowledge/compare/genio-520-vs-720/genio-camera-paths.webp"
@@ -441,6 +443,26 @@ def render_sustained_vision_trends(destination):
         draw.text((x, 819), str(minute), font=body, fill="#355069", anchor="mm")
     draw.text((466, 847), "Elapsed time (min)", font=body, fill="#355069", anchor="mm")
     save(canvas, destination)
+
+
+def render_inference_backend_paths(destination):
+    render_comparison_paths(destination, "Three inference paths", (
+        ("CPU", ("Inputs ready", "CPU kernels", "Usable result"),
+         "Measure under the intended host workload."),
+        ("GPU", ("Input buffers", "GPU dispatch", "Wait for output"),
+         "Include dispatch, synchronization and any copies."),
+        ("NPU", ("Input tensors", "NPU subgraph", "Usable result"),
+         "Check graph coverage and host transitions."),
+    ))
+
+
+def render_cpu_fallback_paths(destination):
+    render_comparison_paths(destination, "Find CPU fallback in the graph", (
+        ("Accelerated run with fallback", ("Accelerator", "CPU partition", "Accelerator"),
+         "Trace both transitions and any conversions."),
+        ("CPU-only reference", ("Input tensors", "CPU graph", "Model output"),
+         "Compare output quality and completed latency."),
+    ))
 
 
 def render_comparison_paths(destination, title_text, paths):
@@ -1030,6 +1052,8 @@ def main(staging_directory, endpoint):
         (PTP_FIGURE, render_ptp_clock_path),
         (VIRTUAL_CHANNEL_FIGURE, render_virtual_channels),
         (NPU_BENCHMARK_FIGURE, render_npu_benchmark),
+        (INFERENCE_BACKENDS_FIGURE, render_inference_backend_paths),
+        (CPU_FALLBACK_FIGURE, render_cpu_fallback_paths),
         (TOPS_FIGURE, render_tops_comparison),
         (EMMC_FIGURE, render_emmc_health),
         (GENIO_COMPARISON_FIGURE, render_genio_camera_paths),

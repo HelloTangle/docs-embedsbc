@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-09"
+content_updated: "2026-12-12"
 soc_updated: "2026-11-30"
 soc_summary: MT8894 with three imaging pipelines, 53 TOPS published NPU performance, and up to 30 GB of LPDDR5X.
 soc_diagram_source: https://genio.mediatek.com/getContentAsset/4753125a-ac8f-453f-a1f1-acb6fe327b38/bb3b3afb-22bd-4001-bd3c-74091b9fe131/Genio-Pro-5100%28MT8894%29-Block-Diagram_261110-%28for-web%29.png?language=en
@@ -96,5 +96,9 @@ MediaTek targets robotics, edge AI, transportation and logistics. For multi-came
 | Benchmark scope | The linked LiteRT table identifies the model and reports prompt processing and generation separately. Keep the table link and access date when citing either rate. |
 | Reproduction inputs | The platform performance table omits quantization, prompt length, runtime build and power mode for the cited row. Confirm these from the exact artifact and test record before comparing results with a deployment run. |
 | Board software | Check the target board's BSP release notes for available images, peripherals and drivers. Record that release separately from AI Hub model support. |
+
+Use the model-specific LiteRT path in the IoT AI Hub v2.2 evidence. The Genio Pro 5100 LiteRT page reports both prompt and generation rates for Qwen3-8B, and reports vision-encoder time separately for listed vision-language models. The public table gives a runtime family and model results. Record the exact runtime package, firmware, model artifact, prompt and generation settings and any offload or placement evidence on the target board. The v2.2 label identifies the AI Hub release record. The BSP and runtime package versions must be pinned in the deployment record. [Genio Pro 5100 model-specific LiteRT results](https://genio.mediatek.com/doc/iot-aihub/ai_hub/model_zoo/litert_gai/litert_gai_geniopro5100.html)
+
+When profiling a target workload, use the {doc}`execution placement procedure </guides/edge-ai/diagnose-cpu-fallback-edge-inference>` to separate CPU graph work from input handling and report the relevant end-to-end boundary.
 
 A versioned benchmark record helps select what to reproduce on the shipping image. [AI Hub release record](https://genio.mediatek.com/doc/iot-aihub/ai_hub/releases/v2_2.html) · [Vendor performance benchmarks](https://genio.mediatek.com/doc/iot-aihub/ai_hub/benchmark.html)

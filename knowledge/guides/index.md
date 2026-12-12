@@ -44,6 +44,7 @@ linux/embedded-vision-acceptance-checklist
 edge-ai/what-is-an-npu
 edge-ai/understanding-tops
 edge-ai/benchmark-an-npu
+edge-ai/diagnose-cpu-fallback-edge-inference
 edge-ai/int8-quantization-for-npus
 ```
 

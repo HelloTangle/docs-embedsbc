@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-12"
 ---
 
 # How to Benchmark an NPU on Embedded Linux
@@ -27,6 +27,12 @@ Measure accelerator execution and the whole application request at clearly defin
 | Accelerator execution | Profiling method, operator placement and synchronization boundary | Delegated operators, fallback and timed backend region |
 | Request latency | Input source, batch size, queue depth and exact start and end points | Median and high percentiles, sample count and timeout or drop count |
 | Sustained throughput | Duration, workload mix, temperature and power mode | Accepted outputs per second and early versus steady-state behavior |
+
+## Establish a comparable CPU baseline
+
+Run the CPU-only path and the requested accelerator path on the same inputs, offered load and latency boundary. Record CPU thread settings, runtime and model artifacts. If the accelerator requires a converted model, verify task accuracy on both artifacts and record the difference.
+
+Retain effective placement from the run. Mark input and output handling separately from CPU operators inside the graph. For every run, report input-ready to usable-result latency directly, including queueing and completion where they fall inside that boundary. Use {doc}`diagnose-cpu-fallback-edge-inference` to record unexpected partitions or expensive transitions.
 
 ## Measure one request and sustained load separately
 

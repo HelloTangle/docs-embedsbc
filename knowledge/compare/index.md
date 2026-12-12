@@ -33,6 +33,7 @@ mqtt-vs-http-device-telemetry
 :caption: HMI & Edge Compute
 :maxdepth: 1
 
+cpu-vs-gpu-vs-npu-embedded-inference
 industrial-hmi-platform-selection
 am625-vs-am67a
 imx93-vs-imx95

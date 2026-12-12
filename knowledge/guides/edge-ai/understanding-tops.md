@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-12"
 ---
 
 # Understanding TOPS in Edge AI
@@ -27,6 +27,8 @@ Three checks make peak ratings easier to interpret. Measurements on the target e
 | Arithmetic precision | Use ratings with the same input and weight precision. INT8 and INT4 describe different arithmetic formats. | Record the precision used by the compiled model and compare accuracy on the same input set. |
 | Sparsity | Compare dense ratings with dense ratings. A sparse rating can express equivalent dense work for an eligible zero pattern. | Record the required pattern and whether the compiler and target actually use it. If only a sparse rating is published, leave the dense figure unspecified. |
 | Operation count | Check whether a multiply-accumulate (MAC) is counted as one operation or as a multiply plus an add. | Convert the counting convention only when the source documents it. |
+
+For planning, turn the peak rating into a short list of candidates, then define an application deadline, required completion rate and power budget. Compare the same task under the intended load using {doc}`the CPU, GPU and NPU selection guide </compare/cpu-vs-gpu-vs-npu-embedded-inference>`.
 
 For illustration, **3 trillion MAC/s equals 6 TOPS when each MAC counts as two operations**. A separate figure of 6 TOPS that assumes sparse operands still carries that condition. The arithmetic conversion says nothing about dense performance, latency or frames per second.
 
