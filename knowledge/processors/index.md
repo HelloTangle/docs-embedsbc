@@ -9,6 +9,9 @@ Explore embedded SoCs by architecture, accelerators, memory, I/O, software suppo
 
 ## Recently added
 
+- {doc}`TI AM68A <ti/am68a>` and {doc}`TI AM69A <ti/am69a>` for multi-camera capture and parallel inference.
+- {doc}`NXP i.MX 91 <nxp/imx91>` for Linux gateways with dual Ethernet and CAN FD.
+
 - {doc}`MediaTek Genio 420 <mediatek/genio-420>` for single-camera systems sharing a design with the 520 or 720.
 - {doc}`Genio 360 <mediatek/genio-360>` and {doc}`Genio 360P <mediatek/genio-360p>` for display, camera capture and local inference.
 
@@ -68,6 +71,7 @@ RV1126B <rockchip/rv1126b>
 
 i.MX 8M Plus <nxp/imx8m-plus>
 i.MX 93 <nxp/imx93>
+i.MX 91 <nxp/imx91>
 i.MX 94 <nxp/imx94>
 i.MX 95 <nxp/imx95>
 i.MX 952 <nxp/imx952>
@@ -146,6 +150,8 @@ Processor N100 <intel/n100>
 AM62x Sitara <ti/am62x>
 AM62A7 <ti/am62a7>
 AM67A <ti/am67a>
+AM68A <ti/am68a>
+AM69A <ti/am69a>
 ```
 
 ```{toctree}

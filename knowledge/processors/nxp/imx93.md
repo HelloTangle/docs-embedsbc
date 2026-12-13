@@ -37,6 +37,8 @@ These are family limits. Match the clock mode and the peripheral set to the exac
 
 ## Evaluate an Ethos-U65 workload end to end
 
+If inference shares the system with fieldbus control, use the {doc}`i.MX 91 vs. i.MX 93 gateway timing test </compare/imx91-vs-imx93>` to measure the response during a model reload.
+
 NXP documents a machine-learning path involving the Cortex-A, Cortex-M and Ethos-U. Application processing on Linux, operations delegated to the accelerator and any real-time tasks need explicit ownership. Confirm which Cortex-M resources the chosen NPU software uses before assigning them to another workload. [NXP i.MX Machine Learning User's Guide](https://www.nxp.com/docs/en/user-guide/UG10166.pdf#page=38)
 
 1. Start with a representative model and input set. Record quantization and conversion tools, the converted artifact and unsupported operators.

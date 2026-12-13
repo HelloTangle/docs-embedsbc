@@ -35,6 +35,7 @@ linux/validate-sustained-embedded-vision-performance
 linux/verify-hardware-video-decoding
 linux/diagnose-camera-dropped-frames
 linux/size-embedded-vision-buffers
+linux/ddr-bandwidth-embedded-vision
 linux/embedded-vision-acceptance-checklist
 ```
 
@@ -44,6 +45,7 @@ linux/embedded-vision-acceptance-checklist
 
 edge-ai/what-is-an-npu
 edge-ai/understanding-tops
+edge-ai/estimate-ram-edge-ai
 edge-ai/benchmark-an-npu
 edge-ai/measure-energy-per-inference
 edge-ai/diagnose-cpu-fallback-edge-inference
@@ -62,6 +64,7 @@ linux/staged-ota-rollouts-embedded-linux
 linux/linux-hardware-watchdog
 linux/sbc-thermal-throttling
 linux/embedded-soc-io-planning
+linux/pcie-bandwidth-embedded-ai
 storage/rock-5b-nvme-boot
 storage/emmc-health-on-linux
 storage/emmc-power-loss-recovery

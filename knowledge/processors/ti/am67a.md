@@ -15,6 +15,8 @@ TI's AM67A combines a quad-core Cortex-A53 application domain, Cortex-R5F real-t
 
 ## Specifications
 
+For four directly wired sensors, compare {doc}`receiver counts and aggregation options </compare/am67a-vs-am68a-vs-am69a>` before choosing a higher accelerator rating.
+
 | Subsystem | Published AM67A capability |
 | --- | --- |
 | Application CPU | Four 64-bit Cortex-A53 cores. Speed grade J reaches 1.25 GHz and grade K reaches 1.4 GHz |

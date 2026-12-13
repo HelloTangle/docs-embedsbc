@@ -42,6 +42,8 @@ The pixel count alone cannot establish six independent ISP contexts. Request a r
 
 ## Reusing a Genio 520 design
 
+At the listed 32-bit width, LPDDR4X-4266 gives a theoretical 17.06 GB/s and LPDDR5(X)-6400 gives 25.60 GB/s. Check whether the workload exceeds the smaller configuration's capacity during model loading or slows only when several engines share memory. Measure {doc}`peak RAM </guides/edge-ai/estimate-ram-edge-ai>` and {doc}`frame traffic </guides/linux/ddr-bandwidth-embedded-vision>` separately before changing the memory population.
+
 MediaTek describes the 420 as pin-compatible with the 520 and 720. The v26.0 Linux release groups 420 and 520 under MT8371. Record the full ordering code from the assembly list so a shared software target cannot obscure which part was tested. Verify power sequencing, memory initialization and camera tuning on each population option. [IoT Yocto v26.0 supported platforms](https://genio.mediatek.com/doc/iot-yocto/latest/sw/yocto/release-notes/iot-yocto-v26.0-release-note.html)
 
 For a carrier with more than one processor option, compare {doc}`Genio 420, 520 and 720 </compare/genio-420-vs-520-vs-720>`.

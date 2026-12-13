@@ -31,4 +31,6 @@ A faster interface gives little evidence about how quickly a device can acknowle
 
 ## Run both candidates against the same gate
 
+For NVMe, check the {doc}`negotiated PCIe path </guides/linux/pcie-bandwidth-embedded-ai>` while capture devices are active. For either medium, a 100 MB/s producer accumulates 25 MB during a 250 ms write stall. If writes then sustain 150 MB/s, the 50 MB/s surplus needs another 500 ms to drain the queue. Repeat long enough to see whether stalls recur before recovery completes.
+
 Use the same application workload, fill level, environmental conditions and recovery procedure where applicable. Keep the queue depth, record size and sync policy with the result. If your application needs every acknowledged record to survive a cut, record lost or corrupt acknowledgements explicitly. For eMMC wear indicators and the cross-device durability procedure, see {doc}`/guides/storage/emmc-health-on-linux` and {doc}`/guides/storage/emmc-power-loss-recovery`.

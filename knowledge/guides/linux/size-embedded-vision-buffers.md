@@ -25,6 +25,8 @@ A queue absorbs short bursts by holding work until the consumer catches up. If a
 
 ## Budget occupancy and memory together
 
+Six tightly packed 1080p NV12 buffers occupy about 17.8 MiB. Increasing the pool to twelve doubles that allocation. At a fixed frame rate with the same readers and writers, the steady transfer rate can stay constant. Include the pool in the {doc}`RAM estimate </guides/edge-ai/estimate-ram-edge-ai>` and count full-frame passes in the {doc}`DDR calculation <ddr-bandwidth-embedded-vision>`.
+
 In an illustrative constant-rate case, 30 frames/s arrive and the consumer completes 25 frames/s. The queue grows by 5 frames/s, so 20 free slots absorb about **4 seconds** before filling. A backlog of 20 frames ahead of an item at that fixed service rate implies roughly **0.8 s of waiting** before its own processing, assuming a FIFO without drops or priority changes.
 
 Use actual per-plane allocation sizes, including stride and padding, when estimating allocated memory. Track buffers held by the driver, queued in userspace and retained by devices. Shared references can keep storage pinned. Count shared backing allocations once, and count real copies separately. [Linux DMA buffer sharing](https://docs.kernel.org/driver-api/dma-buf.html)

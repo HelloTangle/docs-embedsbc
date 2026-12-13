@@ -1041,17 +1041,17 @@ def prepare_nxp_svg(destination, filename):
         save(Image.frombytes("RGB", (raster.width, raster.height), raster.samples), destination)
 
 
-def prepare_am62a7_figure(destination):
+def prepare_ti_diagram(destination, model, page_number):
     import pymupdf
 
-    url = "https://www.ti.com/lit/ds/symlink/am62a7.pdf"
+    url = f"https://www.ti.com/lit/ds/symlink/{model}.pdf"
     with urlopen(url, timeout=40) as response:
         source = response.read()
     with pymupdf.open(stream=source, filetype="pdf") as document:
-        page = document[4]
+        page = document[page_number - 1]
         captions = page.search_for("Figure 3-1. Functional Block Diagram")
         if not captions:
-            raise ValueError("The AM62Ax block diagram is not on the expected data sheet page")
+            raise ValueError(f"Missing {model} diagram on page {page_number}")
         drawings = [item["rect"] for item in page.get_drawings()]
         candidates = [
             rect for rect in drawings
@@ -1060,7 +1060,7 @@ def prepare_am62a7_figure(destination):
             and rect.y1 < captions[-1].y0
         ]
         if not candidates:
-            raise ValueError("Unable to identify the official AM62Ax diagram boundary")
+            raise ValueError(f"Unable to identify the {model} diagram boundary")
         bounds = max(candidates, key=lambda rect: rect.get_area()) + (-5, -5, 5, 5)
         scale = min(1600 / bounds.width, 1450 / bounds.height)
         raster = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), clip=bounds, colorspace=pymupdf.csRGB)
@@ -1117,6 +1117,27 @@ def main(staging_directory, endpoint):
     figures = (
         (NPU_FIGURE, render_npu_figure),
         (GENIO_FIGURE, partial(prepare_genio_figure, profile="genio-pro-5100.md")),
+        ("knowledge/compare/am67a-vs-am68a-vs-am69a/camera-routes.webp", partial(
+            render_comparison_paths, title_text="Four cameras, three layouts", paths=(
+                ("AM67A", ("4 cameras", "4 direct", "4 receivers"), "One camera per receiver if fully routed."),
+                ("AM68A", ("4 cameras", "2 pairs", "2 receivers"), "Each pair shares an aggregated link."),
+                ("AM69A", ("4 cameras", "2 + 1 + 1", "3 receivers"), "One pair shares a link in this example."),
+            ),
+        )),
+        ("knowledge/compare/imx91-vs-imx93/gateway-checks.webp", partial(
+            render_comparison_paths, title_text="Choose a gateway processor", paths=(
+                ("Linux forwarding", ("Two ports", "Load test", "i.MX 91"), "Check packet loss and response time."),
+                ("Separate control loop", ("I/O owner", "M33 task", "i.MX 93"), "Measure end-to-end timing under load."),
+                ("Local inference", ("Model", "Ethos-U65", "i.MX 93"), "Verify the ordering code and runtime."),
+            ),
+        )),
+        ("knowledge/compare/lpddr4x-vs-lpddr5-vs-lpddr5x/memory-width.webp", partial(
+            render_comparison_paths, title_text="Peak bandwidth at two widths", paths=(
+                ("LPDDR4X at 4266 MT/s", ("32 bits", "4 bytes", "17.06 GB/s"), "Four bytes move per transfer."),
+                ("LPDDR5 at 6400 MT/s", ("32 bits", "4 bytes", "25.60 GB/s"), "Same width, higher transfer rate."),
+                ("LPDDR5X at 8533 MT/s", ("16 bits", "2 bytes", "17.07 GB/s"), "Half the width offsets the higher rate."),
+            ),
+        )),
         ("knowledge/processors/mediatek/genio-420/official-block-diagram.webp",
          partial(prepare_genio_figure, profile="genio-420.md")),
         ("knowledge/processors/mediatek/genio-360/official-block-diagram.webp",
@@ -1176,7 +1197,33 @@ def main(staging_directory, endpoint):
         (CONCURRENT_VISION_FIGURE, render_concurrent_vision_measurement),
         (QUANTIZATION_FIGURE, render_quantization_validation),
         (POWER_LOSS_FIGURE, render_emmc_durability),
-        (AM62A7_FIGURE, prepare_am62a7_figure),
+        (AM62A7_FIGURE, partial(prepare_ti_diagram, model="am62a7", page_number=5)),
+        ("knowledge/processors/ti/am68a/official-block-diagram.webp",
+         partial(prepare_ti_diagram, model="am68a", page_number=4)),
+        ("knowledge/processors/ti/am69a/official-block-diagram.webp",
+         partial(prepare_ti_diagram, model="am69a", page_number=4)),
+        ("knowledge/processors/nxp/imx91/official-block-diagram.webp",
+         partial(prepare_nxp_svg, filename="i.MX91-BD.svg")),
+        ("knowledge/guides/linux/ddr-bandwidth-embedded-vision/frame-traffic.webp", partial(
+            render_comparison_paths, title_text="One 1080p30 NV12 stream", paths=(
+                ("Shared frame", ("One write", "Two reads", "280 MB/s"), "Capture, encoder and display at 30 fps."),
+                ("With a full copy", ("Two writes", "Three reads", "467 MB/s"), "The copy adds one read and one write."),
+            ),
+        )),
+        ("knowledge/guides/edge-ai/estimate-ram-edge-ai/memory-peaks.webp", partial(
+            render_comparison_paths, title_text="Which phase needs more RAM?", paths=(
+                ("Model load", ("580 MiB", "+ 240 MiB", "820 MiB"), "Base allocation plus conversion scratch."),
+                ("Live inference", ("580 MiB", "+ 200 MiB", "780 MiB"), "Scratch released before capture starts."),
+                ("Overlapping phases", ("820 MiB", "+ 200 MiB", "1020 MiB"), "Capture begins while scratch is still live."),
+            ),
+        )),
+        ("knowledge/guides/linux/pcie-bandwidth-embedded-ai/pcie-link-budget.webp", partial(
+            render_comparison_paths, title_text="Find the shared PCIe limit", paths=(
+                ("Camera A to host", ("720 MB/s", "Gen3 x1", "Switch"), "Each stream fits its own link on paper."),
+                ("Camera B to host", ("720 MB/s", "Gen3 x1", "Switch"), "Both streams travel in the same direction."),
+                ("Switch to host", ("1440 MB/s", "Gen3 x1", "985 MB/s"), "The uplink cannot carry both streams."),
+            ),
+        )),
         (TI_VISION_COMPARISON_FIGURE, render_ti_vision_comparison),
         (IMX8MP_COMPARISON_FIGURE, render_imx8mp_comparison),
         (BOOT_CHAIN_FIGURE, render_boot_chain),
