@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-12"
+content_updated: "2026-12-13"
 ---
 
 # RK3588 Mainline Linux Support for GPU, Video, Camera, and NPU
@@ -45,9 +45,30 @@ tr -d '\000' </proc/device-tree/model; printf '\n'
 ls -l /dev/dri /dev/accel /dev/media* /dev/video* 2>/dev/null
 eglinfo -B
 vulkaninfo --summary
+gst-inspect-1.0 --version
 gst-inspect-1.0 v4l2codecs
 v4l2-ctl --list-devices
 ```
+
+### How to interpret the output
+
+| Check | Evidence to keep | What still needs a test |
+| --- | --- | --- |
+| GPU | From the application context, record the active renderer and Mesa version. Check for Mali-G610 on the intended API. | A device listed by Vulkan may differ from the device the application selected. |
+| HEVC | For the GStreamer stateless path, look for `v4l2slh265dec` in the running pipeline and confirm decoded buffers reach the sink. | Check the required bit depth and resolution, then count drops during sustained playback. |
+| Camera | Save the enabled sensor links, capture format and frame sequence. | A raw Bayer frame proves transport. Verify a tuned color output separately. |
+| NPU | Save the runtime's graph partition report and CPU fallback list. | Compare output accuracy and total latency with the same input set. |
+
+For a reproducible HEVC check, place a known HEVC elementary stream at `sample.h265` and run the following on a GStreamer image with the stateless decoder installed.
+
+~~~sh
+gst-inspect-1.0 v4l2slh265dec
+gst-launch-1.0 -v filesrc location=sample.h265 ! h265parse ! v4l2slh265dec ! fakesink
+~~~
+
+The explicit decoder isolates the decode path from display and automatic selection. Check for negotiated raw video caps, completed decoding and end of stream. Repeat in the deployed application and compare the selected element. Linux 7.0 and GStreamer 1.28 are documented integration milestones. Record backports and the exact builds used. [GStreamer HEVC element](https://gstreamer.freedesktop.org/documentation/v4l2codecs/v4l2slh265dec.html) · [Decoder integration notes](https://www.collabora.com/news-and-blog/news-and-events/rk3588-and-rk3576-video-decoders-support-merged-in-the-upstream-linux-kernel.html)
+
+### Troubleshoot a mismatch
 
 | Observation | Next check |
 | --- | --- |
@@ -58,7 +79,7 @@ v4l2-ctl --list-devices
 
 For a release decision, keep one row per workload with board revision, kernel, userspace build, input, actual execution path, acceptance threshold and result. For example, a video row can require a 10-bit HEVC sample at the target resolution with hardware decoding confirmed in the log. Treat playback, decoder selection and sustained performance as three separate observations.
 
-For a detailed media test, follow the {doc}`hardware decoding verification guide <verify-hardware-video-decoding>`. Start from the published codec and profile limits. Confirm the exact kernel, driver and userspace path, then inspect the decoder selected while a production clip is playing. Record whether frames were lost before decode, after decode, or at display. Repeat with the required camera and display outputs active. Keep separate rows for decoding and encoding, including the observed implementation for each. The Linux 7.0 decoder evidence in the matrix applies to H.264 and HEVC decode.
+Use the {doc}`hardware decoding verification guide <verify-hardware-video-decoding>` to isolate losses before decode, after decode and at display. Qualify encoding separately.
 
 ## When to start with the vendor BSP
 

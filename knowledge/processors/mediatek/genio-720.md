@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-09"
+content_updated: "2026-12-13"
 soc_updated: "2026-11-30"
 soc_summary: Cortex-A78 and Cortex-A55, dual ISPs, and a 9-TOPS NPU for embedded IoT.
 ---
@@ -12,6 +12,8 @@ soc_summary: Cortex-A78 and Cortex-A55, dual ISPs, and a 9-TOPS NPU for embedded
 ```
 
 The Genio 720 (MT8391) is a 6 nm embedded IoT SoC with eight Arm CPU cores, a Mali GPU and an eighth-generation MediaTek NPU. MediaTek specifies **9 TOPS for the NPU** and **up to 10 TOPS for the platform**. Two ISPs distinguish the 720 from the pin-compatible 520 when both camera streams need image processing.
+
+**Can it record both cameras at full ISP resolution?** MediaTek lists dual 16 MP30 imaging and 4K30 H.264/H.265 encoding separately. Confirm the encoder session count and the resolution of each recorded stream before choosing the camera mode. [MT8391 imaging and video specifications](https://genio.mediatek.com/genio-720)
 
 ## Specifications
 
@@ -49,9 +51,7 @@ Genio 720 functional blocks and interfaces. Source: [MediaTek Genio 720 product 
 
 When specifying a common carrier for the {doc}`420, 520 and 720 </compare/genio-420-vs-520-vs-720>`, reserve independent sensor control, reset and clock routes for the dual-camera assembly. Verify that either sensor can restart while the other continues to stream. All three chips list two four-lane CSI inputs, but the 720 has the dual 16 MP30 ISP mode.
 
-Verify how the requested sensor inputs map to the two ISPs, which tuning and formats are supported, and what the intended software image exposes as separate outputs. Measure delivered frame rate and frame loss with both streams and the production workload active.
-
-Use the {doc}`dual-camera selection and validation guide </compare/genio-520-vs-720>` for the combined comparison.
+For two processed outputs, use the {doc}`520 vs. 720 camera routing guide </compare/genio-520-vs-720>` to check each sensor path.
 
 ## Manufacturer-stated target applications
 
@@ -68,6 +68,12 @@ MediaTek lists industrial automation and inspection, smart retail, home devices,
 [MediaTek product specifications](https://genio.mediatek.com/genio-720) · [IoT Yocto v26.0 release notes](https://genio.mediatek.com/doc/iot-yocto/latest/sw/yocto/release-notes/iot-yocto-v26.0-release-note.html)
 
 Use the {doc}`camera interface comparison </compare/mipi-csi-2-vs-usb-vs-gige-cameras>` if the carrier will also use USB or Ethernet acquisition, and the {doc}`vision acceptance checklist </guides/linux/embedded-vision-acceptance-checklist>` for concurrent runs.
+
+### Worked example for two 1080p30 recordings
+
+Suppose both ISPs deliver 1920 × 1080 NV12 at 30 fps after scaling. Two streams carry 124.42 million active pixels per second. One capture write and one encoder read per frame require about **373.25 MB/s** before padding, preview and inference. This estimate covers the scaled surfaces only.
+
+For a ten-minute run at exactly 30 fps, expect 18,000 distinct frames per camera. Decode each saved file and compare the frame IDs with the corresponding input log. A total of 36,000 frames across two files can still hide duplicate frames or a stream mix-up. Run the {doc}`concurrent workload test </guides/linux/validate-concurrent-camera-capture-encoding-inference>` with both encoders active and record the actual {doc}`memory traffic </guides/linux/ddr-bandwidth-embedded-vision>`.
 
 ## Check recovery on both camera paths
 

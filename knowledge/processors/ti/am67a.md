@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-09"
+content_updated: "2026-12-13"
 soc_updated: "2026-11-30"
 soc_summary: Industrial vision SoC with dual TI inference accelerators, four CSI-2 receivers and shared high-speed I/O.
 ---
@@ -12,6 +12,18 @@ soc_summary: Industrial vision SoC with dual TI inference accelerators, four CSI
 ~~~
 
 TI's AM67A combines a quad-core Cortex-A53 application domain, Cortex-R5F real-time cores, dedicated imaging and depth-processing hardware, and two deep-learning accelerators. The AM67A94 and AM67A74 share the vision and inference blocks. Select the AM67A94 if the application also requires the on-chip 3D GPU.
+
+## AM67A94 vs. AM67A74 vs. AM6754
+
+| Block | AM67A94 | AM67A74 | AM6754 |
+| --- | --- | --- | --- |
+| C7x and MMA deep-learning accelerators | Two | Two | Unavailable |
+| VPAC and DMPAC | Available | Available | Unavailable |
+| Hardware video codec | Available | Available | Available |
+| 3D GPU | Available | Unavailable | Available |
+| 32-bit LPDDR4 with inline ECC | Up to 8 GB | Up to 8 GB | Up to 8 GB |
+
+[TI device comparison, Table 4-1 and footnotes](https://www.ti.com/lit/ds/symlink/am67a.pdf#page=8)
 
 ## Specifications
 
@@ -42,21 +54,7 @@ For four directly wired sensors, compare {doc}`receiver counts and aggregation o
 AM67x family functional block diagram. Source: [Texas Instruments SPRSPA3B, Figure 3-1, page 6](https://www.ti.com/lit/ds/symlink/am67a.pdf#page=6).
 ~~~
 
-[TI AM67x functional block diagram, Figure 3-1, page 6](https://www.ti.com/lit/ds/symlink/am67a.pdf#page=6)
-
 TI's diagram covers the AM67x family. Use the device comparison table to determine which blocks are present on a particular ordering code. In particular, the J722S superset and individual production devices can expose different features.
-
-## AM67A94 vs. AM67A74 vs. AM6754
-
-| Block | AM67A94 | AM67A74 | AM6754 |
-| --- | --- | --- | --- |
-| C7x and MMA deep-learning accelerators | Two | Two | Unavailable |
-| VPAC and DMPAC | Available | Available | Unavailable |
-| Hardware video codec | Available | Available | Available |
-| 3D GPU | Available | Unavailable | Available |
-| 32-bit LPDDR4 with inline ECC | Up to 8 GB | Up to 8 GB | Up to 8 GB |
-
-[TI device comparison, Table 4-1 and footnotes](https://www.ti.com/lit/ds/symlink/am67a.pdf#page=8)
 
 ## Camera, inference and I/O design checks
 
@@ -72,22 +70,19 @@ TI lists industrial and building automation, smart vision cameras, surveillance,
 
 For a TI family focused on HMI and gateways, see {doc}`TI AM62x <am62x>`.
 
+(screen-the-ordering-code-against-the-workload)=
+
 ## Qualify sustained recording by receiver and codec session
 
 | Gate | Supplier evidence | Target-board verification |
 | --- | --- | --- |
-| Route sensor inputs | The datasheet lists four CSI-2 receivers with up to four lanes each. | Confirm which receivers the carrier exposes and verify the required modes, lane count and sensor drivers. |
-| Produce ISP outputs | The datasheet identifies VPAC3L with ISP. TI's Linux Edge AI guide documents capture configuration that can feed an ISP path when required. | Record capture node, ISP tuning, processed format and frames delivered on each active route. |
-| Schedule encode and decode | Linux SDK 11.00.00 documents a 4K60-equivalent codec load and a combined encode/decode instance ceiling constrained by contiguous memory availability. | Qualify the exact session mix and bitrate together with ISP, inference and recording. Measure retained frame rate through thermal stabilization. |
+| Route sensor inputs | Four CSI-2 receivers with up to four lanes each. | Map each routed receiver to the sensor driver, negotiated mode and capture node. |
+| Produce ISP outputs | VPAC3L and ISP on the A94 and A74. | Record tuning, processed format, rate and drops for each stream before and after enabling inference. |
+| Schedule encode and decode | SDK 11.00.00 documents a 4K60-equivalent codec load and a combined session limit subject to contiguous memory. | Log bitrate, retained frames and missed inference deadlines through thermal stabilization. |
+| Verify shared I/O | Package, pin mux and the two SerDes assignments. | Save the SDK release and device tree. Repeat recording with the required network and storage links active. |
+
+For example, four 1080p60 streams equal one 4K60 stream in active pixels per second. Separate codec sessions also need their own buffers and scheduling. Confirm the session mix with the application running.
 
 Use the {doc}`sustained vision performance guide </guides/linux/validate-sustained-embedded-vision-performance>` for the combined run and the {doc}`recording power-loss guide </guides/linux/validate-recording-integrity-after-power-loss>` for footage recovery. [TI AM67x datasheet](https://www.ti.com/lit/ds/symlink/am67a.pdf) · [TI Linux Edge AI camera configuration](https://software-dl.ti.com/jacinto7/esd/processor-sdk-linux-am67a/latest/exports/edgeai-docs/common/configuration_file.html) · [TI AM67A Linux SDK 11.00.00 codec documentation](https://software-dl.ti.com/jacinto7/esd/processor-sdk-linux-am67a/11_00_00/exports/docs/linux/Foundational_Components_Multimedia_wave5.html)
-
-## Screen the ordering code against the workload
-
-| Hard requirement | Evidence for the exact orderable device |
-| --- | --- |
-| Concurrent cameras | Map each CSI input to its raw capture node and, where required, its ISP output. Retain per-stream format, actual rate and drops in capture-only and all-paths-active runs. |
-| Inference and media | Use the accelerator and memory limits from the ordered part. With all required cameras active, log inference deadlines and encoder output counts separately. |
-| Physical I/O and deployment | Match package and pin mux to the carrier, and record the precise SDK release and device tree. |
 
 Keep the published mode limits and the concurrent results in separate rows of the {doc}`vision acceptance worksheet </guides/linux/embedded-vision-acceptance-checklist>`. For alternatives organized around system priorities, see the {doc}`display-versus-vision comparison </compare/am625-vs-am67a>` and the {doc}`camera pipeline comparison </compare/am62a7-vs-am67a>`.

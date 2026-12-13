@@ -1,19 +1,24 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-13"
 soc_updated: "2026-11-28"
 soc_summary: IQ-8275 industrial edge platform with 20 or 40 dense TOPS, Adreno 623, and Qualcomm Linux or Ubuntu evaluation options.
 ---
 
-# Qualcomm Dragonwing IQ8 Series
+# Qualcomm Dragonwing IQ8 Series — IQ-8275 (QCS8275)
 
 ```{eval-rst}
 .. meta::
-   :description: Qualcomm Dragonwing IQ8 and IQ-8275 specifications, 20 and 40 dense TOPS variants, high-speed interfaces, camera and video, and Linux support.
+   :description: Compare Dragonwing IQ-8275 (QCS8275) AC and AA variants by dense TOPS, PMIC count, camera and PCIe routing, and Linux support.
 ```
 
-Qualcomm Dragonwing IQ8 covers industrial edge processors such as IQ-8275, also documented as QCS8275. The IQ-8275 combines a Kryo CPU, Adreno graphics, a Hexagon tensor processor, and dedicated media blocks. Vendor documentation offers 20 and 40 dense TOPS configurations. The hardware configuration and operating image determine which capabilities are available.
+**IQ-8275 and QCS8275 identify the same Dragonwing IQ8 processor.** The suffix determines the published AI ceiling. Moving from the 20 to the 40 TOPS configuration also changes the power design.
 
-**Scope.** This profile covers IQ-8275.
+| QCS8275 suffix | Peak dense AI rating | Required PMICs |
+| --- | ---: | ---: |
+| -AC | 20 TOPS | 2 |
+| -AA | 40 TOPS | 4 |
+
+The data sheet maps suffixes to compute ratings. The product page maps those ratings to power-management IC counts. Check the complete ordering code against the schematic and bill of materials before reusing a layout. [QCS8275 device description](https://docs.qualcomm.com/bundle/publicresource/topics/80-73475-1/) · [IQ-8275 power configurations](https://www.qualcomm.com/internet-of-things/products/iq8-series/iq-8275)
 
 ## IQ-8275 specifications
 
@@ -21,8 +26,6 @@ Qualcomm Dragonwing IQ8 covers industrial edge processors such as IQ-8275, also 
 | --- | --- |
 | CPU | Eight-core Qualcomm Kryo Gen 6 |
 | GPU | Qualcomm Adreno 623 |
-| AI compute | The QCS8275 data sheet lists 20 TOPS for the AC variant and 40 TOPS for the AA variant. Qualcomm's series page describes the peak as dense |
-| Power design | Qualcomm's product page lists two PMICs for the 20 TOPS configuration and four for 40 TOPS |
 | Memory | The QCS8275 data sheet describes four independent LPDDR5 channels up to 3200 MHz |
 | Media | Qualcomm's platform brief lists dedicated camera, video decode and encode blocks. Check the specific codec, format, and stream combination |
 | Expansion | The platform brief includes CSI, USB, PCIe Gen 4, and Ethernet with TSN support. Check the carrier's port count and switching |
@@ -55,19 +58,15 @@ These examples are for IQ-8275 within the IQ8 family.
 
 [Official application source](https://www.qualcomm.com/internet-of-things/products/iq8-series/iq-8275)
 
-## Integration checks
+## How should you choose the 20 or 40 TOPS variant?
 
-Assign each required camera, storage and expansion function to the corresponding controller. Review the chosen PMIC configuration and validate the concurrent capture and encode modes against the intended software.
+For an illustrative 30 ms latency budget, suppose preprocessing and output handling consume 18 ms on a serial path. The accelerator has 12 ms left. Measure that stage on both variants at equal accuracy, then compare end-to-end p95 latency after thermal stabilization. If time is lost in CPU fallback or image copies, inspect those stages before committing to the four-PMIC design.
+
+See {doc}`Dragonwing IQ9 </processors/qualcomm/dragonwing-iq9>` and {doc}`Understanding TOPS </guides/edge-ai/understanding-tops>`.
 
 ## Linux and validation
 
 Qualcomm provides Linux and Ubuntu evaluation paths. Qualcomm Linux 1.7 listed IQ-8275 as beta for that release. Support level is release-specific. Use the current release notes and check the exact camera, graphics, multimedia, and inference components required by your application. On a custom carrier, confirm the board support files and test image recovery before moving to application benchmarks. [Qualcomm Linux 1.7 release notes](https://docs.qualcomm.com/doc/80-70023-300/) · [Ubuntu on Qualcomm IoT platforms](https://www.qualcomm.com/developer/software/ubuntu-on-qualcomm-iot-platforms)
-
-### How should you choose the 20 or 40 TOPS variant?
-
-Measure the same exported model against the latency target on both candidate configurations, including pre-processing and post-processing. Record package temperature, cooling, and system input power. Confirm an evaluation result transfers to the production SKU before locking the power design.
-
-See {doc}`Dragonwing IQ9 </processors/qualcomm/dragonwing-iq9>` for the related IQ-9075 platform. For comparing silicon peaks, see {doc}`Understanding TOPS </guides/edge-ai/understanding-tops>`.
 
 ## Confirm that the carrier exposes every required interface
 
