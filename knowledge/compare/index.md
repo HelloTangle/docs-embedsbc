@@ -16,6 +16,8 @@ camera-soc-vs-general-purpose-soc
 am62a7-vs-am67a
 imx95-vs-imx952
 genio-520-vs-720
+rk3572-vs-rk3576
+a311y3-vs-rk3588
 camera-reconnect-stream-vs-pipeline
 ```
 
@@ -35,6 +37,7 @@ mqtt-vs-http-device-telemetry
 
 cpu-vs-gpu-vs-npu-embedded-inference
 industrial-hmi-platform-selection
+genio-420-vs-520-vs-720
 am625-vs-am67a
 imx93-vs-imx95
 rk3588-vs-rk3576

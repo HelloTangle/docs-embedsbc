@@ -47,6 +47,8 @@ Genio 720 functional blocks and interfaces. Source: [MediaTek Genio 720 product 
 
 ## Genio 720 vs. Genio 520
 
+When specifying a common carrier for the {doc}`420, 520 and 720 </compare/genio-420-vs-520-vs-720>`, reserve independent sensor control, reset and clock routes for the dual-camera assembly. Verify that either sensor can restart while the other continues to stream. All three chips list two four-lane CSI inputs, but the 720 has the dual 16 MP30 ISP mode.
+
 Verify how the requested sensor inputs map to the two ISPs, which tuning and formats are supported, and what the intended software image exposes as separate outputs. Measure delivered frame rate and frame loss with both streams and the production workload active.
 
 Use the {doc}`dual-camera selection and validation guide </compare/genio-520-vs-720>` for the combined comparison.

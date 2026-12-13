@@ -259,7 +259,7 @@ CAN_FD_FIGURE = "knowledge/guides/linux/can-fd-socketcan/can-fd-bench-bus.webp"
 SOC_IO_FIGURE = "knowledge/guides/linux/embedded-soc-io-planning/gateway-io-budget.webp"
 GATEWAY_MIGRATION_FIGURE = "knowledge/compare/industrial-gateway-platform-migration/gateway-migration-paths.webp"
 HMI_SELECTION_FIGURE = "knowledge/compare/industrial-hmi-platform-selection/hmi-control-paths.webp"
-GENIO_PROFILE = Path("knowledge/processors/mediatek/genio-pro-5100.md")
+GENIO_PROFILES = Path("knowledge/processors/mediatek")
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 
 
@@ -997,8 +997,8 @@ def render_four_stage_figure(destination, title_text, subtitle, stages, footer):
     save(canvas, destination)
 
 
-def prepare_genio_figure(destination):
-    _, front_matter, _ = GENIO_PROFILE.read_text(encoding="utf-8").split("---", 2)
+def prepare_genio_figure(destination, profile):
+    _, front_matter, _ = (GENIO_PROFILES / profile).read_text(encoding="utf-8").split("---", 2)
     source = yaml.safe_load(front_matter)["soc_diagram_source"]
     url = urlsplit(source)
     if url.scheme != "https" or url.netloc != "genio.mediatek.com":
@@ -1116,7 +1116,30 @@ def r2_has_webp(endpoint, key):
 def main(staging_directory, endpoint):
     figures = (
         (NPU_FIGURE, render_npu_figure),
-        (GENIO_FIGURE, prepare_genio_figure),
+        (GENIO_FIGURE, partial(prepare_genio_figure, profile="genio-pro-5100.md")),
+        ("knowledge/processors/mediatek/genio-420/official-block-diagram.webp",
+         partial(prepare_genio_figure, profile="genio-420.md")),
+        ("knowledge/processors/mediatek/genio-360/official-block-diagram.webp",
+         partial(prepare_genio_figure, profile="genio-360.md")),
+        ("knowledge/compare/genio-420-vs-520-vs-720/genio-selection.webp", partial(
+            render_comparison_paths, title_text="Genio camera selection", paths=(
+                ("Genio 420", ("One sensor", "16 MP30", "6.2 TOPS"), "Measure latency with the display active."),
+                ("Genio 520", ("One sensor", "16 MP30", "9 TOPS"), "Retest the same model and input size."),
+                ("Genio 720", ("Two sensors", "2 x 16 MP30", "9 TOPS"), "Check both ISP outputs under load."),
+            ),
+        )),
+        ("knowledge/compare/rk3572-vs-rk3576/recording-modes.webp", partial(
+            render_comparison_paths, title_text="Check the recording target", paths=(
+                ("RK3572 encoder ceiling", ("4K input", "Up to 40 fps", "25 ms"), "Frame interval at 40 fps."),
+                ("RK3576 encoder ceiling", ("4K input", "Up to 60 fps", "16.7 ms"), "Frame interval at 60 fps."),
+            ),
+        )),
+        ("knowledge/compare/a311y3-vs-rk3588/vision-load.webp", partial(
+            render_comparison_paths, title_text="Two ways to miss a deadline", paths=(
+                ("Camera path", ("Capture", "ISP output", "Recording"), "Count missing frames in the saved file."),
+                ("Inference path", ("Frame ID", "Model", "Result ID"), "Measure capture-to-result age per stream."),
+            ),
+        )),
         (BSP_FIGURE, render_bsp_figure),
         (DEVICE_TREE_FIGURE, render_device_tree_figure),
         (IMX_COMPARISON_FIGURE, render_imx_comparison_figure),

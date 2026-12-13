@@ -34,6 +34,8 @@ For illustration, **3 trillion MAC/s equals 6 TOPS when each MAC counts as two o
 
 ## Measure the workload you will deploy
 
+Consider a model with 2 billion operations and 100 MB of external memory traffic per inference. At a sustained 10 GB/s available to that model, memory alone limits throughput to 100 inferences/s, equivalent to 0.2 TOPS of useful work. This illustrative upper bound assumes decimal units and consistent operation counting. Quantizing the weights can reduce traffic, but intermediate activations may still dominate. Measure bytes transferred and accuracy after conversion.
+
 Memory traffic, operator support, fallback to the CPU, model precision, and sustained clocks can all change application performance.
 
 1. Fix the model version, input shape, batch size, and accuracy target. Record the quantization method and runtime version.

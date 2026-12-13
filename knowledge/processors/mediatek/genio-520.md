@@ -47,6 +47,8 @@ Genio 520 functional blocks and interfaces. Source: [MediaTek Genio 520 product 
 
 ## Genio 720 vs. Genio 520
 
+For a single 16 MP30 camera, include the {doc}`Genio 420 <genio-420>` in the first test. Keep sensor mode, model precision and display timing fixed. If both builds meet the deadline, compare assembled cost and power at that operating point. Recheck memory training and device identification for the MT8371LV variant. See the {doc}`three-way carrier comparison </compare/genio-420-vs-520-vs-720>`.
+
 The single ISP sets the scope of the published processed-camera path. If the design also needs an independent raw stream, confirm that the receiver, device tree and capture stack expose it in the chosen image. Log negotiated formats, per-stream frame counts and processed output when both requests run together.
 
 Use the {doc}`dual-camera selection and validation guide </compare/genio-520-vs-720>` for the combined comparison.

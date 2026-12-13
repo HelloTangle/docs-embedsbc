@@ -53,6 +53,8 @@ TOPS is an arithmetic rate under stated counting, precision and sparsity conditi
 
 ## What should you check before deploying an NPU model?
 
+Inspect the boundaries between accelerator and CPU execution. A single unsupported operation between two accelerated sections can force an intermediate tensor through system memory twice. For example, a 640 × 360 × 64 tensor occupies 14.75 MB at INT8 and 58.98 MB at FP32. Check the actual layout, conversion and buffer ownership in the runtime trace. Use the {doc}`CPU fallback procedure <diagnose-cpu-fallback-edge-inference>` to locate the first transfer.
+
 | Order | What to verify | Evidence to keep |
 | --- | --- | --- |
 | 1. Export | The exported model produces equivalent outputs with the production input shape and preprocessing. | Model revision and reference outputs. |

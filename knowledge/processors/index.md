@@ -9,6 +9,9 @@ Explore embedded SoCs by architecture, accelerators, memory, I/O, software suppo
 
 ## Recently added
 
+- {doc}`MediaTek Genio 420 <mediatek/genio-420>` for single-camera systems sharing a design with the 520 or 720.
+- {doc}`Genio 360 <mediatek/genio-360>` and {doc}`Genio 360P <mediatek/genio-360p>` for display, camera capture and local inference.
+
 - {doc}`Rockchip RK3572 <rockchip/rk3572>` for camera, display and industrial embedded designs.
 - {doc}`AMD Ryzen AI Embedded X100 <amd/ryzen-ai-embedded-x100>` for x86 embedded compute and on-device inference.
 - {doc}`Amlogic A123X and C305X2 <amlogic/a123x-c305x2>` for industrial vision and low-power camera designs.
@@ -104,6 +107,9 @@ Dragonwing IQ10 <qualcomm/dragonwing-iq10>
 
 Genio 720 <mediatek/genio-720>
 Genio 520 <mediatek/genio-520>
+Genio 420 <mediatek/genio-420>
+Genio 360P <mediatek/genio-360p>
+Genio 360 <mediatek/genio-360>
 Genio Pro 5100 <mediatek/genio-pro-5100>
 ```
 
