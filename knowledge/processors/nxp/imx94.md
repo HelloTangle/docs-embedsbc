@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-09"
+content_updated: "2026-12-14"
 soc_updated: "2026-12-01"
 soc_summary: Preproduction NXP processor family with an integrated three-port TSN switch and Cortex-M real-time domains.
 ---
@@ -8,7 +8,7 @@ soc_summary: Preproduction NXP processor family with an integrated three-port TS
 
 ```{eval-rst}
 .. meta::
-   :description: NXP i.MX 94 specifications, official block diagram, TSN port muxing, Cortex-M real-time domains and preproduction validation.
+   :description: NXP i.MX 94 SoM selection for industrial gateways. Map TSN, host Ethernet and EtherCAT ports to module pins and verify real-time ownership.
 ```
 
 The NXP i.MX 94 is an applications processor family for industrial networking, real-time control and automotive connectivity. It combines Cortex-A55 application cores, Cortex-M7 and Cortex-M33 processors and a three-port Ethernet switch with time-sensitive networking (TSN) support. **NXP lists the family as preproduction.** The figures below describe the public family configuration. Verify the orderable part, package, silicon revision and software before using them in a production design. [NXP i.MX 94 product page](https://www.nxp.com/products/i.MX94)
@@ -38,6 +38,18 @@ i.MX 94 family block diagram. Source: [NXP product documentation](https://www.nx
 ## Map the Ethernet ports before choosing a carrier
 
 Start with the connectors your design needs and assign each one a role. A switched port forwards frames through the switch fabric. A native MAC is a host endpoint. EtherCAT subdevice ports serve a different fieldbus role and share resources with the TSN switch on this family. For a gateway with two switched uplinks, a management endpoint and EtherCAT, request the multiplexing matrix for the selected package and map each required connector to its controller, PHY and pins. Confirm that the proposed combination is supported at the same time.
+
+### Can an i.MX 94 SoM expose every required Ethernet port?
+
+Count independent routes on the system on module (SoM) and carrier. Use the following rows as requests to verify against the [family interface description](https://www.nxp.com/products/i.MX94) and the selected package. The combination is hypothetical.
+
+| Requested role | Module evidence | Carrier and software evidence |
+| --- | --- | --- |
+| Two switched links | Two distinct switch port IDs, mux assignments and PHY locations | Two connector routes. Traffic entering one port increments the expected egress counters on the other. |
+| Host management | A separate host MAC route or a documented management path through the switch | Identify the Linux interface and verify management traffic reaches the intended host endpoint. |
+| EtherCAT subdevice | List which switch signals the selected mode reuses. | Trace each required PHY and check that all mandatory network paths remain available in that mode. |
+
+If selecting EtherCAT removes one of the two required switch routes, reject that pin assignment before laying out the carrier. Repeat the check when the preproduction pinout or firmware changes.
 
 NXP describes industrial control and automotive edge connectivity as target applications. For a scheduled traffic design, qualify the specific TSN functions required by the network, such as time synchronization or scheduled transmission, on the selected release and topology. Measure synchronization error and worst observed forwarding latency under competing traffic. Record the traffic mix, timestamping method and test duration with the result. [NXP launch announcement](https://www.nxp.com/company/about-nxp/newsroom/NW-NXP-NEW-IMX94-APPLICATIONS-PROCESSORS)
 

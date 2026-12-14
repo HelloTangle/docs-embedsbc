@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-14"
 ---
 
 # MIPI CSI-2 Basics for Embedded Linux Cameras
@@ -32,9 +32,23 @@ A virtual channel identifies a stream sharing a physical link. For example, an a
 
 ## Budget the lane rate for the actual sensor mode
 
-For an uncompressed stream, use **width × height × frames per second × transmitted bits per pixel** as the active image payload. A 3840 × 2160 RAW10 stream at 60 fps carries about **4.98 Gb/s** of active image data. Split evenly, that is about **2.49 Gb/s per lane on two D-PHY data lanes**, or **1.24 Gb/s per lane on four**. This calculation excludes packet overhead and ignores how the sensor schedules transmission within the frame.
+For a 3840 × 2160 RAW10 camera at 60 fps, start with **width × height × frames per second × transmitted bits per pixel**. The active image alone requires 2,488.32 Mb/s per lane on two D-PHY data lanes. A receiver rated at 2,500 Mb/s per lane has only 11.68 Mb/s per lane left for everything else.
 
-At a 2.5 Gb/s receiver limit per lane, the two-lane case leaves only **11.68 Mb/s per lane** above the active-payload estimate. Use the sensor's documented mode and actual link frequency to evaluate whether it fits. On D-PHY, a 1.25 GHz link frequency corresponds to a 2.5 Gb/s data rate per lane because data transfers on both clock edges. Check the ISP's pixel rate and memory write traffic separately. Output packing in memory can differ from the transmitted bit depth. [Linux link frequency guidance](https://docs.kernel.org/driver-api/media/tx-rx.html)
+### Include overhead in the lane budget
+
+Use the transmitter's emitted byte or packet count for the selected mode. For this mode, suppose the combined per-line overhead is 8 bytes and the combined per-frame metadata budget is 256 bytes. These are hypothetical budget inputs and should be replaced with counts for the actual mode.
+
+| Budget item | Calculation | Rate |
+| --- | --- | --- |
+| Active image | 3840 × 2160 × 60 × 10 bits | 4,976.64 Mb/s |
+| Illustrative line overhead | 8 × 2160 × 60 × 8 bits | 8.29 Mb/s |
+| Illustrative frame metadata | 256 × 60 × 8 bits | 0.12 Mb/s |
+| Average per lane over two lanes | Sum divided by two | 2,492.53 Mb/s |
+| Average per lane over four lanes | Sum divided by four | 1,246.26 Mb/s |
+
+**Two lanes leave about 7.47 Mb/s per lane** after the assumed overhead. That is an average over the frame. If the transmitter has only 95% of the frame interval available for these packets, it needs at least 2,492.53 / 0.95 ≈ **2,624 Mb/s per lane** during transmission. That exceeds this receiver's limit. A four-lane alternative requires a supported sensor mode and four wired lanes.
+
+Check the actual transmitter timing and receiver limit. For conventional clock-lane D-PHY, a 1.25 GHz link frequency corresponds to 2.5 Gb/s per data lane. The ISP pixel rate and memory write bandwidth need separate checks because RAW10 can be unpacked in memory. [Linux link frequency guidance](https://docs.kernel.org/driver-api/media/tx-rx.html)
 
 ## Trace a missing frame on Linux
 
@@ -49,24 +63,6 @@ v4l2-ctl -d /dev/video0 --list-formats-ext
 1. **Sensor missing from the graph.** Check I²C binding, power, reset, reference clock and the device tree endpoint.
 2. **Sensor present, no frames.** Confirm the active links and pad formats. Match the configured mode, PHY type and lane map at both ends, then check the kernel log and any receiver counters.
 3. **Raw capture works, processed output is missing.** Check the ISP route, supported format and required tuning data. After basic capture works, measure the target frame rate with the other cameras and workloads active.
+4. **Frames drop only at the target rate.** Compare a supported lower-rate mode with the target mode. Record frame sequence gaps and receiver error counters over equal intervals. If raw capture stays clean, repeat with ISP output and recording enabled one at a time to isolate downstream pressure.
 
-For device-tree diagnostics, see {doc}`device-tree-basics`.
-
-For a worked topology example, see {doc}`v4l2-media-graph`.
-
-For multiple cameras on one physical link, see {doc}`csi2-virtual-channels`.
-
-## Include overhead in the lane budget
-
-Use the transmitter's emitted byte or packet count for the selected mode. For an illustrative 3840 × 2160 RAW10 stream at 60 fps, suppose the combined per-line overhead is 8 bytes and the combined per-frame metadata budget is 256 bytes. These are hypothetical budget inputs and should be replaced with counts for the actual mode.
-
-| Budget item | Calculation | Rate |
-| --- | --- | --- |
-| Active image | 3840 × 2160 × 60 × 10 bits | 4,976.64 Mb/s |
-| Illustrative line overhead | 8 × 2160 × 60 × 8 bits | 8.29 Mb/s |
-| Illustrative frame metadata | 256 × 60 × 8 bits | 0.12 Mb/s |
-| Average per lane over two lanes | Sum divided by two | 2,492.53 Mb/s |
-
-That leaves about 7.47 Mb/s per lane at 2.5 Gb/s before any additional traffic or idle time. Check burst timing and the negotiated lane rate as well as this average. For multiple streams, verify source identity with {doc}`csi2-virtual-channels` and compare aligned events using {doc}`camera-timestamp-skew`.
-
-Translate the configured link modes into an [embedded vision acceptance checklist](embedded-vision-acceptance-checklist.md) for raw capture, processing and concurrent operation.
+Use {doc}`device-tree-basics` for a missing sensor and {doc}`v4l2-media-graph` for routing. For multiple streams, verify source identity with {doc}`csi2-virtual-channels` and compare aligned events using {doc}`camera-timestamp-skew`. Record the combined test in the {doc}`embedded-vision-acceptance-checklist`.

@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-14"
 ---
 
 # What Is an NPU? A Guide to Neural Processing Units in Embedded Systems
@@ -10,6 +10,16 @@ content_updated: "2026-12-05"
 ~~~
 
 An **NPU (neural processing unit)** is a specialized accelerator for the tensor operations used by neural networks. In an embedded SoC, a compatible runtime can assign part or all of a model to the NPU while the CPU coordinates the application. The useful question is whether the target model runs at the required accuracy, latency and power on the available software stack. [Intel processor guide](https://download.intel.com/newsroom/2025/tech-101/tech101-Processor-Guidebook.pdf) · [ONNX Runtime architecture](https://onnxruntime.ai/docs/reference/high-level-design.html)
+
+## CPU, GPU and NPU roles
+
+| Compute engine | Typical role in an embedded workload | Test before choosing |
+| --- | --- | --- |
+| CPU | Application control, preprocessing, postprocessing and operators without accelerator coverage | End-to-end latency with production thread settings and concurrent work |
+| GPU | Graphics and parallel compute, including inference through a supported backend | Kernel support, memory use and contention when graphics and inference run together |
+| NPU | Supported tensor subgraphs using a dedicated inference backend | Compiled graph coverage, boundary overhead, accuracy and power at the required throughput |
+
+The same model can use more than one engine. A single unsupported operator can split two larger accelerator partitions. Use a runtime profile to check the time and copies attributable to that split. An operator count alone says little about which partition dominates latency. [ONNX Runtime troubleshooting](https://onnxruntime.ai/docs/performance/tune-performance/troubleshooting.html)
 
 ## How an NPU runs a model
 
@@ -26,16 +36,6 @@ A simplified build and run sequence for an accelerator with graph partitioning. 
 
 [ONNX Runtime architecture](https://onnxruntime.ai/docs/reference/high-level-design.html) · [ONNX Runtime quantization](https://onnxruntime.ai/docs/performance/quantization.html) · [ONNX Runtime performance troubleshooting](https://onnxruntime.ai/docs/performance/tune-performance/troubleshooting.html)
 
-## CPU, GPU and NPU roles
-
-| Compute engine | Typical role in an embedded workload | Test before choosing |
-| --- | --- | --- |
-| CPU | Application control, preprocessing, postprocessing and operators without accelerator coverage | End-to-end latency with production thread settings and concurrent work |
-| GPU | Graphics and parallel compute, including inference through a supported backend | Kernel support, memory use and contention when graphics and inference run together |
-| NPU | Supported tensor subgraphs using a dedicated inference backend | Compiled graph coverage, boundary overhead, accuracy and power at the required throughput |
-
-The same model can use more than one engine. A single unsupported operator can split two larger accelerator partitions. Use a runtime profile to check the time and copies attributable to that split. An operator count alone says little about which partition dominates latency. [ONNX Runtime troubleshooting](https://onnxruntime.ai/docs/performance/tune-performance/troubleshooting.html)
-
 ## What to measure on a real workload
 
 | Question | Measurement to record |
@@ -45,7 +45,23 @@ The same model can use more than one engine. A single unsupported operator can s
 | Will it meet the application deadline? | Report median and p95 inference latency and capture-to-output latency separately, with the same batch, input shape and concurrency |
 | Will it hold up in production? | Record sustained throughput, temperature, memory use and power at the intended operating point |
 
-**Worked example.** A 30 fps camera produces a new frame about every 33.3 ms. Assume a sequential path takes 9 ms for capture and preprocessing, 18 ms for the model, and 10 ms for fallback and postprocessing. The complete path takes 37 ms, so that sequential pipeline cannot sustain one result per frame. If stages overlap, measure steady-state throughput and end-to-end latency separately. These numbers illustrate the calculation and are not device measurements.
+### Can an 18 ms NPU workload keep up with a 30 fps camera?
+
+Assume one frame is processed at a time, with no overlapping stages. A 30 fps source supplies a frame every **33.33 ms**. The following times illustrate one frame and are hypothetical.
+
+| Stage in execution order | Time | Elapsed |
+| --- | ---: | ---: |
+| Capture, resize and prepare input | 9 ms | 9 ms |
+| First NPU partition | 12 ms | 21 ms |
+| Synchronize and convert the intermediate tensor for the CPU | 2 ms | 23 ms |
+| Execute an unsupported operator on the CPU | 4 ms | 27 ms |
+| Prepare the tensor for the second NPU partition | 1 ms | 28 ms |
+| Second NPU partition | 6 ms | 34 ms |
+| Decode detections and deliver the result | 3 ms | 37 ms |
+
+The NPU runs for **18 ms**, but this serial path can deliver only **1,000 / 37 ≈ 27 results/s**. With every frame queued, the backlog grows by about three frames per second. The CPU fallback and its two boundaries account for 7 ms. Ordinary CPU preprocessing and detection decoding are separate costs.
+
+Check the runtime trace for the operator and its input type. If a supported implementation replaces the 7 ms segment in 2 ms with all other timings unchanged, the total falls to 32 ms. Recheck accuracy and measure the new tail latency. With overlapping stages, count completed results and dropped frames over time and measure each frame's capture-to-result delay independently.
 
 ## How to read the NPU number in a data sheet
 

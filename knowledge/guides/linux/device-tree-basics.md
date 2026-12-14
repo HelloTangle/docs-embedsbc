@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-14"
 ---
 
 # Device Tree Basics for Embedded Linux
@@ -32,9 +32,42 @@ The path from source files to the live Linux tree. Check the deployed DTB and th
 
 Firmware may apply changes before passing the tree to Linux. Linux also supports in-kernel overlays on systems that implement that path. Consult the bootloader and BSP documentation for the supported mechanism. [Linux overlay notes](https://docs.kernel.org/devicetree/overlay-notes.html)
 
+## Enable an I2C sensor in the board DTS
+
+Assume the included DTSI already defines an I²C controller and a disabled temperature sensor at the seven-bit address `0x48`. Both nodes have labels. The excerpts show only the availability change. The existing bus configuration, sensor `compatible` and supply references are omitted.
+
+**Before** — relevant lines in the included description
+
+```dts
+&i2c2 {
+    status = "disabled";
+
+    board_temp: temperature-sensor@48 {
+        reg = <0x48>;
+        status = "disabled";
+    };
+};
+```
+
+**After** — overrides in the board DTS after the include
+
+```dts
+&i2c2 {
+    status = "okay";
+};
+
+&board_temp {
+    status = "okay";
+};
+```
+
+Enabling only the child leaves its parent bus disabled. If the bus already serves other devices, check its existing configuration before changing it. The label `i2c2` is a source reference and does not guarantee Linux bus number 2.
+
+Find the exact `compatible` in the kernel's `Documentation/devicetree/bindings/` directory. Read that schema and its referenced schemas for required supplies, interrupts and other properties. If the child is absent from the include, define it once under the correct bus with those properties. A label override requires an existing label. [Linux I²C device declaration](https://docs.kernel.org/i2c/instantiating-devices.html)
+
 ## Diagnose a peripheral that Linux does not enumerate
 
-Suppose an I²C temperature sensor is fitted on a new carrier and the driver never appears. Start by confirming the running image identifies the expected board. Next, inspect the live node and check the parent bus, its pin configuration, the sensor address, compatible string and power supply. On I²C, check the schematic or component settings for the address straps. If Linux creates the device but the driver fails to bind, read the kernel log for probe errors or deferred dependencies and confirm the configured driver.
+After building and deploying the board DTB, check the tree that Linux received. Confirm the board model and inspect the parent and child status before changing driver settings.
 
 ```sh
 tr -d '\000' < /proc/device-tree/model; printf '\n'
@@ -59,12 +92,7 @@ else
 fi
 ```
 
-| What you observe | What to check next |
-| --- | --- |
-| Sensor node absent or disabled in `running.dts` | Check the selected DTB, overlay application and parent bus status. |
-| Live node present, sysfs client absent | Confirm the logical bus, adapter registration and the child's address. |
-| Sysfs client present, driver link absent | Check the compatible string and kernel configuration. Read the probe log for a failed or deferred dependency. |
-| Driver link present | Read a measurement using the driver's normal interface. Binding establishes that the driver attached. A plausible reading is the next check. |
+If the client exists, run `readlink -f "$dev/of_node"` when that link is present. Compare the resolved path with the sensor in `running.dts` to rule out a different device at the same address behind a multiplexer.
 
 ## Validate source and hardware separately
 
@@ -78,8 +106,10 @@ For the illustrative sensor above, the board source enables a node at `0x48`. Th
 
 | Inspection | Example observation | Next step |
 | --- | --- | --- |
+| Sensor absent or disabled | The source enables both nodes but the live parent is disabled. | Trace the selected DTB and any overlay that changes the controller. |
+| Live node enabled, client missing | The script prints `No I2C client at /sys/bus/i2c/devices/2-0048`. | Check adapter registration and the logical bus number, including any multiplexer. |
 | Live tree differs from the intended source | The node in `running.dts` contains `reg = <0x49>`, while the intended source has `reg = <0x48>`. | Confirm the loaded DTB and active overlays. Recheck the live address after deploying the corrected image. |
 | Linux instantiated the expected client | The earlier script prints `I2C client exists without a bound driver` for `2-0048`. | Read probe logs, confirm the matching driver is built or available as a module, and check supply or clock dependencies. |
 | The driver is bound | The `driver` link resolves to a driver directory. | Compare the first sensor reading with a known input before accepting the change. |
 
-If the I²C client exposes an `of_node` link, resolve it to confirm which firmware node created it. This ties Linux's logical bus identity back to the live tree. See the {doc}`boot-chain guide <embedded-linux-boot-chain>` to trace DTB selection earlier in the startup path.
+See the {doc}`boot-chain guide <embedded-linux-boot-chain>` to trace DTB selection earlier in the startup path.

@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-14"
 soc_updated: "2026-11-30"
 soc_summary: Cortex-A55 Linux compute, real-time Cortex-M cores, and an eIQ Neutron NPU for industrial vision and control.
 ---
@@ -8,7 +8,7 @@ soc_summary: Cortex-A55 Linux compute, real-time Cortex-M cores, and an eIQ Neut
 
 ```{eval-rst}
 .. meta::
-   :description: NXP i.MX 95 specifications, package-dependent PCIe and Ethernet, eIQ Neutron inference, and Linux BSP notes.
+   :description: NXP i.MX 95 specifications and SoM selection for camera workloads. Check package limits, memory speed, PCIe, Ethernet and Linux BSP support.
 ```
 
 The i.MX 95 applications processor family combines a Cortex-A55 cluster, separate Cortex-M7 and Cortex-M33 processors, an eIQ Neutron NPU, and an EdgeLock Secure Enclave. It fits designs that put Linux user-space applications, a camera or inference pipeline, and real-time functions on the same platform. The orderable part number and package determine which blocks and operating limits apply.
@@ -73,19 +73,20 @@ NXP documents the i.MX Yocto BSP and its release-specific support. Track BSP, de
 
 NXP's documented NPU path quantizes supported operators to signed or unsigned 8-bit and uses the Neutron converter for deployment. Check operator coverage and image availability before committing to an existing model. Record accuracy and end-to-end latency with the camera and post-processing active. [NXP i.MX 95 development documentation](https://www.nxp.com/products/i.MX95)
 
-## Selection checks
+(selection-checks)=
+(select-the-package-alongside-the-workload)=
+## How to choose an i.MX 95 SoM for two cameras and a display
 
-- Confirm the exact ordering code, feature enables, safety scope, and required memory operating point.
-- Validate camera capture, inference, display output, and Ethernet simultaneously using the actual peripheral and memory configuration.
+An i.MX 95 system on module (SoM) fixes the processor package, fitted memory and signals available at its connectors. Start with a concrete requirement, such as two independent camera streams, a local preview and a network uplink. Trace all three on the same hardware revision.
 
-For camera and high-speed I/O trade-offs, see {doc}`/compare/imx95-vs-imx952`. For interpretation of accelerator ratings, see {doc}`Understanding TOPS </guides/edge-ai/understanding-tops>`.
-
-## Select the package alongside the workload
-
-| Requirement | First screening check | Evidence before release |
+| Decision | Evidence to request | When to rule out the configuration |
 | --- | --- | --- |
-| High-speed network or storage | Use the full ordering code to verify network and PCIe options, then mark every populated lane and port. | Carrier schematic, negotiated links and simultaneous traffic test. |
-| Two camera inputs and display | Mark CSI receivers, the display path and all shared PHY assignments on the same package record. | Two identifiable streams and the required display mode active under load. |
-| Real-time task or model acceleration | Assign peripheral ownership and pin the firmware and runtime for the selected part and image. | Timing and recovery evidence for the real-time task, plus model placement and accuracy. |
+| Processor and memory | Full ordering code, DRAM type, bus width and operating rate from the running image | The bandwidth estimate depends on a memory rate unavailable on the fitted package or board. |
+| Module connectors | Mark both CSI lane groups, clocks, display signals and Ethernet route on the pinout. Identify any on-module PHY. | A required lane group terminates on the module or two functions need conflicting pin assignments. |
+| Carrier and software | Match connector pins to camera endpoints, panel and network PHY. Check the active device tree and supported ISP routes. | The cameras only work one at a time or the required display mode disables a capture path. |
+
+For example, if the connector exposes just one CSI input, two independent direct connections fail the routing check. A shared link needs a separate {doc}`virtual-channel assessment </guides/linux/csi2-virtual-channels>`. Test with distinguishable camera inputs and record frame drops, display mode and network throughput together. If inference is required, log placement and latency during that same run.
+
+Compare {doc}`/compare/imx95-vs-imx952` for high-speed I/O options and {doc}`Understanding TOPS </guides/edge-ai/understanding-tops>` for accelerator ratings.
 
 For another subsystem where display and deterministic I/O interact, see the {doc}`cockpit integration archive </processors/samsung/exynos-auto-v920>`. [Industrial data sheet](https://www.nxp.com/docs/en/data-sheet/IMX95IEC.pdf)

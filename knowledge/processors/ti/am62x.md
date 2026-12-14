@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-14"
 soc_updated: "2026-11-29"
 soc_summary: Sitara AM62x for HMI and industrial control, with Cortex-A53, Cortex-M4F, PRU, and part-dependent graphics.
 ---
@@ -8,7 +8,7 @@ soc_summary: Sitara AM62x for HMI and industrial control, with Cortex-A53, Corte
 
 ```{eval-rst}
 .. meta::
-   :description: TI AM62x selection guide covering AM625 and AM623 variants, Cortex-A53 and Cortex-M4F, PRU, DDR, display and camera interfaces, and Processor SDK Linux.
+   :description: TI AM62x SoM selection and specifications. Compare AM625 and AM623 graphics, trace display signals to the panel and verify Linux support.
 ```
 
 The TI AM62x Sitara family combines Cortex-A53 application processing with a Cortex-M4F MCU and programmable real-time I/O. Its fit depends on the exact SKU: AM625 devices in TI's common datasheet include 3D graphics, while AM623 and AM620-Q1 devices in the same comparison do not include that graphics engine.
@@ -105,6 +105,18 @@ For a graphical HMI, begin with the exact AM625 ordering code and confirm displa
 | Power and reset | Verify rail voltages, ramp limits and the full power-up and power-down waveforms for the chosen operating mode. Capture rails and reset together on the prototype. | Sections 6.5 and 6.12.2 |
 
 [TI AM62x datasheet, SPRSP58C](https://www.ti.com/lit/ds/sprsp58c/sprsp58c.pdf) · [TI schematic design and review checklist, SPRAD21J](https://www.ti.com/lit/ug/sprad21j/sprad21j.pdf) · [TI SysConfig](https://www.ti.com/tool/SYSCONFIG)
+
+## How to choose an AM62x SoM for a display
+
+AM62x names the processor family. AM625 and AM623 identify different devices within it. A system on module (SoM) adds a specific memory configuration and connector pinout. For an HMI, check **how the application renders** and **how pixels reach the panel** separately.
+
+| Design question | What to verify | Example decision |
+| --- | --- | --- |
+| Does the UI require hardware 3D acceleration? | Match the fitted part to the GPU row in the [device comparison](https://www.ti.com/lit/ds/sprsp58c/sprsp58c.pdf) and check the active Linux renderer. | Exclude AM623 if the integrated 3D GPU is mandatory. For AM625, verify that the application actually uses it. |
+| Does the module expose the panel interface? | Compare the package pin map with the module connector for OLDI or parallel DPI, including any onboard bridge. | A DPI-only connector cannot directly drive an OLDI panel. Evaluate a bridge or revise the module choice. |
+| Can the carrier sustain the target mode? | Check lane or data mapping, pixel clock, power sequence and backlight control. | Test cold boot, blanking and resume at the target timing while the control interfaces are active. |
+
+For a software-rendered UI, measure frame intervals and CPU headroom under load before excluding a device on graphics grounds. A working boot logo only demonstrates the initial display path.
 
 ## Software support
 
