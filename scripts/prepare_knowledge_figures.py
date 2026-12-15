@@ -1,5 +1,6 @@
 """Prepare missing knowledge figures for the release workflow."""
 
+import hashlib
 import json
 import sys
 from functools import partial
@@ -1078,15 +1079,42 @@ def prepare_bcm2712_photo(destination):
         save(photo.convert("RGB"), destination, lossless=False, quality=86)
 
 
-def prepare_pdf_excerpt(destination, url, page_number, marker, crop):
+# Some product briefs have outlined text. Verify the reviewed PDF before cropping.
+ALLWINNER_BRIEFS = {
+    "a733": (
+        "https://raw.githubusercontent.com/DeciHD/allwinner_docs/main/a733/A733_Brief_V0.92.pdf",
+        4, (23, 78, 585, 740),
+        "c52c4974023547257ef87dd2f3e4b96e8d02e7395dd58a5654862f6836a34f82",
+    ),
+    "a523": (
+        "https://raw.githubusercontent.com/DeciHD/allwinner_docs/main/a523_a527_t527/A523_Brief_V1.2.pdf",
+        3, (29, 210, 569, 766),
+        "f2db096816c3fb4cf5b3a7b1f51a43be1c8bc44165e7d4efc0a37de6cc53e0b1",
+    ),
+    "t113": (
+        "https://raw.githubusercontent.com/DeciHD/allwinner_docs/main/t113_d1_f133_h133_r528/T113-S3_Brief.pdf",
+        3, (53, 56, 535, 453),
+        "a1fdaca76712ae17673a81a008dc0ea7b4af540053ac9e9b41371a9625b6e183",
+    ),
+    "t527": (
+        "https://raw.githubusercontent.com/DeciHD/allwinner_docs/main/a523_a527_t527/T527_Brief_V0.90.pdf",
+        3, (29, 210, 569, 766),
+        "e7debddc6f30ec18e990eefebe43ee6e7899e1b66ccbd7b00be7b59a05334293",
+    ),
+}
+
+
+def prepare_pdf_excerpt(destination, url, page_number, marker, crop, *, sha256=None):
     import pymupdf
 
     with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=40) as response:
         source = response.read()
+    if sha256 and hashlib.sha256(source).hexdigest() != sha256:
+        raise ValueError(f"Source PDF changed, review block diagram before publishing: {url}")
     with pymupdf.open(stream=source, filetype="pdf") as document:
         page = document[page_number - 1]
         bounds = pymupdf.Rect(crop)
-        if not page.rect.contains(bounds) or not page.search_for(marker):
+        if not page.rect.contains(bounds) or (not sha256 and not page.search_for(marker)):
             raise ValueError(f"Unexpected figure layout on page {page_number} of {url}")
         scale = min(1600 / bounds.width, 1450 / bounds.height)
         raster = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), clip=bounds, colorspace=pymupdf.csRGB)
@@ -1115,6 +1143,9 @@ def r2_has_webp(endpoint, key):
 
 def main(staging_directory, endpoint):
     figures = (
+        *((f"knowledge/processors/allwinner/{model}/official-block-diagram.webp",
+           partial(prepare_pdf_excerpt, url=url, page_number=page, marker=None, crop=crop, sha256=digest))
+          for model, (url, page, crop, digest) in ALLWINNER_BRIEFS.items()),
         (NPU_FIGURE, render_npu_figure),
         (GENIO_FIGURE, partial(prepare_genio_figure, profile="genio-pro-5100.md")),
         ("knowledge/compare/am67a-vs-am68a-vs-am69a/camera-routes.webp", partial(
