@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-15"
 soc_updated: "2026-12-02"
 soc_summary: Cortex-A53 and Cortex-M7 processing, dual imaging pipelines and NPU acceleration for Linux vision devices.
 ---
@@ -52,3 +52,15 @@ See {doc}`/guides/linux/mipi-csi-2-basics` for lane-rate sizing and {doc}`/guide
 | Concurrent UI | Repeat with production display and application activity. Compare loss, queue growth and power with the baseline. |
 
 Use the {doc}`buffer handoff checklist </guides/linux/v4l2-dmabuf-zero-copy>` to locate conversion and copy evidence.
+
+## What should an i.MX 8M Plus SoM expose for vision?
+
+Before selecting a system on module, trace the sensor data lanes, clock, control bus and reset signal to the carrier. Repeat for the display and mark any shared pins. A module that exports the data lanes but keeps the sensor control bus on an inaccessible connector still needs a design change.
+
+| Stage | Evidence for one candidate assembly |
+| --- | --- |
+| Module selection | Full processor code, module revision, exposed camera and display signals, fitted DRAM and supported image. |
+| Carrier review | Connector map, sensor power sequence and the origin of the sensor reference clock. |
+| Prototype | Both the intended camera mode and display mode active during inference. Record frame loss and latency together. |
+
+Use the {doc}`SoM and SBC cost comparison </compare/som-vs-sbc>` after excluding assemblies that cannot route the required signals.

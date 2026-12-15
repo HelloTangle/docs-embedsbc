@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-09"
+content_updated: "2026-12-15"
 ---
 
 # How to Build a Peripheral Support Matrix for an Embedded Linux Release
@@ -32,3 +32,13 @@ Record board revision, connector or endpoint, controller, feature and required m
 For a generic PCIe storage path, enumeration is the detection gate, writing and reading under the required negotiated link is the function gate, and sustained writes during camera capture form the concurrent gate. The evidence might show full writes at idle and a queue that grows during capture. Record the function gate as passed and the concurrent gate as failed. Retest both on the next image.
 
 Download the {download}`peripheral support matrix CSV <templates/peripheral-support-matrix.csv>`. Add a separate row for each gate, exact mode and image. If an upgrade changes a shared dependency, repeat the affected concurrent tests even when all devices still enumerate. Use the {doc}`mainline and vendor BSP comparison </compare/mainline-linux-vs-vendor-bsp>` for stack selection and the {doc}`BSP upgrade regression guide <validate-embedded-linux-kernel-bsp-upgrade>` for rollout and rollback evidence.
+
+## Split cold boot and resume into separate rows
+
+For an illustrative serial port, record the same peer, message and line settings in both rows. A cold-boot pass can conceal a resume failure if both tests share one status.
+
+| Test condition | Example observation | Matrix decision |
+| --- | --- | --- |
+| Cold boot, first transfer | All 64 bytes arrive in order. | Pass for this condition only. |
+| Resume, first transfer | Device still enumerates but the peer receives zero bytes. | Detection passes. Function fails. Attach the {doc}`pin ownership comparison <debug-linux-pinmux-pinctrl>`. |
+| Revised image | Cold boot passes again. Resume has yet to run. | Keep resume pending and leave upgrade acceptance open. |

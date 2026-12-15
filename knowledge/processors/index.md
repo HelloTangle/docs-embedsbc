@@ -9,6 +9,9 @@ Explore embedded SoCs by architecture, accelerators, memory, I/O, software suppo
 
 ## Recently added
 
+- Allwinner display and media processors: {doc}`A523 <allwinner/a523>` for camera preview and panel integration, and {doc}`H618 <allwinner/h618>` for video playback.
+- Allwinner industrial processors: {doc}`T527 <allwinner/t527>` for multi-camera inference and {doc}`T113 <allwinner/t113>` for memory-constrained control panels.
+
 - {doc}`TI AM68A <ti/am68a>` and {doc}`TI AM69A <ti/am69a>` for multi-camera capture and parallel inference.
 - {doc}`NXP i.MX 91 <nxp/imx91>` for Linux gateways with dual Ethernet and CAN FD.
 
@@ -168,6 +171,10 @@ Exynos Auto V920 <samsung/exynos-auto-v920>
 :hidden:
 
 A733 <allwinner/a733>
+A523 <allwinner/a523>
+T527 <allwinner/t527>
+T113 <allwinner/t113>
+H618 <allwinner/h618>
 ```
 
 ```{toctree}

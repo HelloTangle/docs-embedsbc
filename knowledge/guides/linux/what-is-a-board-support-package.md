@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-07"
+content_updated: "2026-12-15"
 ---
 
 # What Is a Board Support Package (BSP) for Embedded Linux?
@@ -76,3 +76,15 @@ On a smaller project, one person may own multiple rows. Keep the owner and accep
 Use the {doc}`production acceptance checklist <embedded-linux-production-acceptance>` to carry those artifact versions into the final release decision.
 
 When replacing a working kernel or BSP, use the {doc}`side-by-side regression record <validate-embedded-linux-kernel-bsp-upgrade>` to capture changes and compare results on the same board.
+
+## Who maintains a custom carrier BSP?
+
+When a prototype moves from a development carrier to a production board, list every changed connection. For example, moving a serial transceiver enable signal to a different pad can affect the bootloader, kernel pin state and application startup sequence.
+
+| Handoff | Deliverable | Acceptance check |
+| --- | --- | --- |
+| Module to carrier | Supported module revision, firmware set and connector map | Boot the production carrier from a cold start. |
+| Carrier to Linux | Board DTB, overlay list and driver configuration | Trace the {doc}`actual pin assignment <debug-linux-pinmux-pinctrl>` during a transfer. |
+| Linux to release engineering | Reproducible image and recovery procedure | Restore a blank replacement unit and repeat the peripheral test. |
+
+Include the engineering time for these handoffs in the {doc}`SoM versus SBC estimate </compare/som-vs-sbc>`.

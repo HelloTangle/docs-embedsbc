@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-15"
 ---
 
 # Embedded SoC I/O Planning for Industrial Gateways
@@ -50,3 +50,7 @@ If the workload also drives a panel and runs local inference, use the {doc}`indu
 | NVMe and dual Ethernet | Independent routes in this design | Retain them and recheck the complete allocation | NVMe link width and both active Ethernet ports meet the original requirements under combined load. |
 
 This is a hypothetical reroute. Confirm that the proposed controller has a real, independent route and that the extra traffic fits its upstream bandwidth and power budget. Copy the table into the design record with actual lane names, connector numbers, the matching device tree and the measured result for each row.
+
+## Separate a missing route from a pin conflict
+
+If a required signal terminates on the module, changing Linux pin settings cannot bring it to the carrier. Compare the {doc}`module and SBC options </compare/som-vs-sbc>` before redesigning the board. If the route is complete but a control signal disappears after another driver loads, compare the {doc}`pinmux owner <debug-linux-pinmux-pinctrl>` before and after that driver starts. Record both consumers and the affected pad in the lane worksheet.

@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-13"
+content_updated: "2026-12-15"
 ---
 
 # NXP i.MX 91 vs. i.MX 93 for Industrial Gateways
@@ -56,3 +56,15 @@ Consider an illustrative requirement to respond to a fieldbus event within 2 ms 
 For inference, confirm how the accelerator runtime uses the M33 and shared memory before allocating control firmware. Run control and inference together and repeat the timing test during a model reload. [NXP machine learning software guide](https://www.nxp.com/docs/en/user-guide/UG10166.pdf#page=38)
 
 Use the {doc}`i.MX 91 packet-rate example </processors/nxp/imx91>`, {doc}`i.MX 93 workload checks </processors/nxp/imx93>` and {doc}`Linux scheduling latency guide </guides/linux/measure-embedded-linux-scheduling-latency>` to prepare a repeatable comparison.
+
+## Can two modules share the same gateway carrier?
+
+Check the module connector separately from the processor package. For example, suppose a carrier uses one pin to enable a serial transceiver. If the second module reserves that pin for boot configuration, a matching connector footprint cannot establish compatibility.
+
+| Compare on both module revisions | Evidence before reuse |
+| --- | --- |
+| Reset and early boot | Pin direction, pull state, supply domain and transceiver state before Linux starts. |
+| Normal operation | Controller ownership and a complete request and response under forwarding load. |
+| Resume | First valid transaction and the enable signal after wake-up. |
+
+For a port that works only after cold boot, compare the {doc}`active pin states </guides/linux/debug-linux-pinmux-pinctrl>`. Include any new carrier revision in the {doc}`SoM cost estimate <som-vs-sbc>`.

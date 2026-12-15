@@ -37,6 +37,7 @@ mqtt-vs-http-device-telemetry
 :caption: HMI & Edge Compute
 :maxdepth: 1
 
+som-vs-sbc
 cpu-vs-gpu-vs-npu-embedded-inference
 lpddr4x-vs-lpddr5-vs-lpddr5x
 industrial-hmi-platform-selection

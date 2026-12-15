@@ -1,0 +1,7 @@
+Module A revision,Module B revision,Carrier revision,Contact or net,State,Module A requirement,Module B requirement,Carrier behavior,Source and page,Test evidence,Decision
+,,,Power and reset,Cold start,,,,,,Open
+,,,Boot selection,Strap sampling,,,,,,Open
+,,,Signal direction,Normal operation,,,,,,Open
+,,,Shared lane,Concurrent load,,,,,,Open
+,,,Wake signal,Suspend and resume,,,,,,Open
+,,,Recovery interface,Recovery boot,,,,,,Open

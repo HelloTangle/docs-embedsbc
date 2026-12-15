@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-14"
+content_updated: "2026-12-15"
 ---
 
 # Device Tree Basics for Embedded Linux
@@ -113,3 +113,9 @@ For the illustrative sensor above, the board source enables a node at `0x48`. Th
 | The driver is bound | The `driver` link resolves to a driver directory. | Compare the first sensor reading with a known input before accepting the change. |
 
 See the {doc}`boot-chain guide <embedded-linux-boot-chain>` to trace DTB selection earlier in the startup path.
+
+When two sensors share an address on separate mux channels, follow the {doc}`I2C bus and driver checks <i2c-device-not-detected>` to verify which physical sensor supplied a reading.
+
+## What if the driver binds but the connector is silent?
+
+A bound controller can still use the wrong pad group. Check the live controller's `pinctrl-names` and its matching state references. If the signal works at boot and fails after resume, inspect the active configuration at both points using the {doc}`Linux pinctrl diagnostic procedure <debug-linux-pinmux-pinctrl>`. Keep the logical bus number and the physical pad identifier in separate fields.

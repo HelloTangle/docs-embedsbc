@@ -12,7 +12,10 @@ Learn the engineering concepts that affect embedded platform selection and deplo
 :maxdepth: 1
 
 linux/what-is-a-board-support-package
+linux/som-carrier-board-compatibility
 linux/device-tree-basics
+linux/debug-linux-pinmux-pinctrl
+linux/i2c-device-not-detected
 linux/embedded-linux-boot-chain
 linux/rk3588-mainline-linux-support
 linux/build-embedded-linux-peripheral-support-matrix
