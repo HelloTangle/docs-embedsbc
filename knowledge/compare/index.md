@@ -27,6 +27,7 @@ camera-reconnect-stream-vs-pipeline
 :maxdepth: 1
 
 integrated-vs-external-ethernet-switch
+t527-vs-t536
 imx91-vs-imx93
 imx94-vs-imx95
 industrial-gateway-platform-migration
@@ -38,6 +39,7 @@ mqtt-vs-http-device-telemetry
 :maxdepth: 1
 
 som-vs-sbc
+a523-vs-a733
 cpu-vs-gpu-vs-npu-embedded-inference
 lpddr4x-vs-lpddr5-vs-lpddr5x
 industrial-hmi-platform-selection
@@ -52,6 +54,7 @@ rk3588-vs-rk3576
 :maxdepth: 1
 
 mainline-linux-vs-vendor-bsp
+t113-vs-d1
 imx8m-plus-vs-imx93
 emmc-vs-nvme-embedded-linux
 ```

@@ -1081,6 +1081,26 @@ def prepare_bcm2712_photo(destination):
 
 # Some product briefs have outlined text. Verify the reviewed PDF before cropping.
 ALLWINNER_BRIEFS = {
+    "t536": (
+        "https://raw.githubusercontent.com/DeciHD/allwinner_docs/main/t536/T536_Brief_V1.00_cleaned.pdf",
+        4, (20,88,562,646),
+        "56798292ca597142a5902adf7269b4867d9b690fe2630c55daa0409776e02e64",
+    ),
+    "d1": (
+        "https://www.allwinnertech.com/uploads/pdf/2021070515231402.pdf",
+        3, (21,133,575,558),
+        "9f905cc903094f7e582c44fa12d5a176455cf2bdaf6f97e7bedda54955e34564",
+    ),
+    "v853": (
+        "https://raw.githubusercontent.com/DeciHD/allwinner_docs/main/v853_v851/V853%20Brief_EN_V1.4.pdf",
+        3, (23,83,571,646),
+        "94439a0406e9bfc0974574c402a81d5584c7dc4cf0b984b0cf6ddad65481d84b",
+    ),
+    "v851s": (
+        "https://raw.githubusercontent.com/DeciHD/allwinner_docs/main/v853_v851/V851S_Brief_EN_V1.0.pdf",
+        3, (23,83,571,646),
+        "c59dbd1c779785db1b6e195e7327a50326fd37352a9c764c9c14a9dce54cb87c",
+    ),
     "a733": (
         "https://raw.githubusercontent.com/DeciHD/allwinner_docs/main/a733/A733_Brief_V0.92.pdf",
         4, (23, 78, 585, 740),

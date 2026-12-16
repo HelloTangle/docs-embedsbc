@@ -7,10 +7,19 @@
 
 Explore embedded SoCs by architecture, accelerators, memory, I/O, software support, and manufacturer-stated applications. Each profile identifies its device scope and links to the underlying documentation.
 
+## Allwinner processors by application
+
+| Design | Processor profiles | Compare or verify |
+| --- | --- | --- |
+| Display and local inference | {doc}`A523 <allwinner/a523>`, {doc}`A733 <allwinner/a733>` | {doc}`Panel and accelerator choices </compare/a523-vs-a733>` |
+| Industrial control | {doc}`T527 <allwinner/t527>`, {doc}`T536 <allwinner/t536>` | {doc}`Fieldbus and MCU requirements </compare/t527-vs-t536>` |
+| Linux panels | {doc}`T113 <allwinner/t113>`, {doc}`D1 <allwinner/d1>` | {doc}`Arm and RISC-V migration </compare/t113-vs-d1>` |
+| Camera recording | {doc}`V853 <allwinner/v853>`, {doc}`V851S <allwinner/v851s>` | {doc}`Capture buffer sizing </guides/linux/size-embedded-vision-buffers>` |
+| HDMI playback | {doc}`H618 <allwinner/h618>` | {doc}`Verify hardware decoding </guides/linux/verify-hardware-video-decoding>` |
+
 ## Recently added
 
-- Allwinner display and media processors: {doc}`A523 <allwinner/a523>` for camera preview and panel integration, and {doc}`H618 <allwinner/h618>` for video playback.
-- Allwinner industrial processors: {doc}`T527 <allwinner/t527>` for multi-camera inference and {doc}`T113 <allwinner/t113>` for memory-constrained control panels.
+- Allwinner {doc}`T536 <allwinner/t536>` for industrial control, {doc}`D1 <allwinner/d1>` for RISC-V applications and {doc}`V853 <allwinner/v853>` and {doc}`V851S <allwinner/v851s>` for embedded cameras.
 
 - {doc}`TI AM68A <ti/am68a>` and {doc}`TI AM69A <ti/am69a>` for multi-camera capture and parallel inference.
 - {doc}`NXP i.MX 91 <nxp/imx91>` for Linux gateways with dual Ethernet and CAN FD.
@@ -172,8 +181,12 @@ Exynos Auto V920 <samsung/exynos-auto-v920>
 
 A733 <allwinner/a733>
 A523 <allwinner/a523>
+T536 <allwinner/t536>
 T527 <allwinner/t527>
 T113 <allwinner/t113>
+D1 <allwinner/d1>
+V853 <allwinner/v853>
+V851S <allwinner/v851s>
 H618 <allwinner/h618>
 ```
 
