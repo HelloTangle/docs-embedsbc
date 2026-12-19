@@ -28,6 +28,8 @@ camera-reconnect-stream-vs-pipeline
 :maxdepth: 1
 
 integrated-vs-external-ethernet-switch
+uart-vs-rs232-vs-rs485
+t527-vs-rk3568
 am62x-vs-am64x
 rk3566-vs-rk3568
 t527-vs-t536
@@ -42,6 +44,8 @@ mqtt-vs-http-device-telemetry
 :maxdepth: 1
 
 som-vs-sbc
+mipi-dsi-vs-lvds-vs-edp
+a523-vs-rk3566
 a523-vs-a733
 a733-vs-rk3576
 am62x-vs-am62p

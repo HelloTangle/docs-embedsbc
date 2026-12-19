@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-13"
+content_updated: "2026-12-19"
 ---
 
 # How to Estimate RAM Requirements for Edge AI
@@ -41,6 +41,12 @@ The first three rows total 580 MiB. Starting inference before the loader frees i
 A 640 × 360 × 64 feature map occupies 14.06 MiB at INT8. A residual connection may keep it alive until a later merge. If the next operation produces another equal-sized tensor while the first is retained, budget 28.13 MiB for that pair. Use the compiler's peak arena report when available. Adding every layer output overcounts reused storage.
 
 For multiple streams, compare a shared serialized execution context with independent contexts. Record the change in peak memory and the oldest frame age. Sharing weights can save RAM while per-stream workspaces still grow. Check the {doc}`vision buffer budget </guides/linux/size-embedded-vision-buffers>` for driver-held frames.
+
+## Does the display overlap model startup?
+
+Suppose the 48 MiB streaming allocation above excludes the UI. Three additional 1920 × 1080 XRGB8888 buffers cost **23.73 MiB** at a 7680-byte stride. If the UI appears before the loader releases its workspace, the original 1020 MiB peak rises to **1043.73 MiB**, exceeding 1 GiB even before reservations.
+
+If camera and inference start only after the 240 MiB loader workspace is released, the two illustrative phases become 843.73 MiB during loading and 803.73 MiB during streaming with the UI active. Confirm the release in a trace. If a preview imports an existing capture buffer, count its storage once and track how long the display holds it. Use the {doc}`display bandwidth calculation </guides/linux/calculate-display-bandwidth>` for repeated reads.
 
 ## Verify the estimate on Linux
 

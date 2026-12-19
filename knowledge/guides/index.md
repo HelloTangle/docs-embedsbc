@@ -15,6 +15,7 @@ linux/what-is-a-board-support-package
 linux/som-carrier-board-compatibility
 linux/device-tree-basics
 linux/debug-linux-pinmux-pinctrl
+linux/troubleshoot-black-screen
 linux/i2c-device-not-detected
 linux/embedded-linux-boot-chain
 linux/rk3588-mainline-linux-support
@@ -67,6 +68,7 @@ linux/staged-ota-rollouts-embedded-linux
 linux/linux-hardware-watchdog
 linux/sbc-thermal-throttling
 linux/embedded-soc-io-planning
+linux/calculate-display-bandwidth
 linux/pcie-bandwidth-embedded-ai
 storage/rock-5b-nvme-boot
 storage/emmc-health-on-linux

@@ -54,6 +54,12 @@ Suppose each screen needs a base layer and the camera view also needs an overlay
 
 On Linux, capture the active connector, controller and plane assignments with the production compositor running. Compare them before and after the camera starts. If available, use `modetest -c -p` to inspect resources, then confirm the live allocation with driver state or compositor diagnostics. A list of supported modes alone cannot prove concurrent use.
 
+## Budget the fourth plane
+
+Consider three tightly packed XRGB8888 base layers at 60 Hz. A 1920 × 1080 dashboard and two 1280 × 720 displays require about **940.032 MB/s** of active reads. A fourth plane carrying a 1280 × 720 NV12 preview adds **82.944 MB/s** if fetched on every refresh. The combined estimate is **1022.976 MB/s** before composition writes and other clients.
+
+Confirm the allocated plane supports the selected format, crop and scaling. If the compositor falls back to rendering video into a base layer, count its additional memory passes using the {doc}`display bandwidth worksheet </guides/linux/calculate-display-bandwidth>`.
+
 ## Software and acceptance
 
 Use the [AM62P Processor SDK](https://www.ti.com/tool/PROCESSOR-SDK-AM62P) release documentation to check graphics, display and codec support. Keep the application image, panel timings and board revision with the test record. Cold boot with every display attached, exercise video and UI transitions together, then repeat after resume. Log blank intervals and missed frame deadlines per screen.

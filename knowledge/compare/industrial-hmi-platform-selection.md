@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-19"
 ---
 
 # Industrial HMI Platform Selection: Display, Control and Inference
@@ -17,6 +17,19 @@ An industrial HMI can run its display, fieldbus and light model on the applicati
 
 Record the display path and model execution path on the same carrier and software image.
 ~~~
+
+## Choose the panel route before comparing CPUs
+
+~~~{raw} html
+<figure class="selection-map">
+  <div><span>Fixed panel</span><strong>Match the receiver</strong><span>Check DSI mode, LVDS mapping or eDP training</span></div>
+  <div><span>Two connectors</span><strong>Count distinct views</strong><span>Map images to controllers and physical links</span></div>
+  <div><span>Live overlay</span><strong>Allocate planes</strong><span>Check scaling and fallback composition</span></div>
+  <figcaption>Use the panel drawing, the display controller limits and the production UI together.</figcaption>
+</figure>
+~~~
+
+Start with the {doc}`display interface comparison </compare/mipi-dsi-vs-lvds-vs-edp>`. If a bridge is required, include its initialization and resume behavior in the test. For a terminal combining two panels with logging, use the {doc}`T527 and RK3568 workload example </compare/t527-vs-rk3568>`. If a serial port connects to a field device, confirm the {doc}`UART and line transceiver combination </compare/uart-vs-rs232-vs-rs485>` before ordering the cable.
 
 ## Compare two implementation approaches
 
