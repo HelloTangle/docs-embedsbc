@@ -6,10 +6,60 @@ content_updated: "2026-12-19"
 
 ~~~{eval-rst}
 .. meta::
-   :description: Calculate pixel clock, active video payload, DSI lane rate and framebuffer reads for 1080p60. Check blanking, line time and a second display.
+   :description: Use the display bandwidth calculator to check pixel clock, DSI lane rate, line time and framebuffer reads for custom display timings.
 ~~~
 
 For progressive scan, **pixel clock = horizontal total × vertical total × refresh rate**. Use active pixels to estimate visible payload, total timing to check the pixel clock, and the actual memory format to estimate framebuffer reads. These three quantities can differ even on one screen.
+
+## Display bandwidth calculator
+
+Enter total pixels per line and total lines per frame **including blanking**. The DSI check assumes uncompressed video with one active row delivered within each line period. Choose the transmitted pixel format and the stored framebuffer format separately.
+
+~~~{raw} html
+<form id="display-budget" hidden>
+  <div class="db-head">
+    <strong>Display timing</strong>
+    <div><button type="button" data-mode="hd">720p60</button>
+    <button type="reset">Reset to 1080p60</button></div>
+  </div>
+  <fieldset>
+    <legend>Progressive scan</legend>
+    <div class="db-grid">
+      <label>Active width (px)<input name="width" type="number" min="1" value="1920" required></label>
+      <label>Active height (lines)<input name="height" type="number" min="1" value="1080" required></label>
+      <label>Refresh (Hz)<input name="hz" type="number" min="0.001" step="any" value="60" required></label>
+      <label>Horizontal total (px)<input name="ht" type="number" min="1" value="2200" required></label>
+      <label>Vertical total (lines)<input name="vt" type="number" min="1" value="1125" required></label>
+      <label>Stored format<select name="bytes">
+        <option value="4">XRGB8888</option><option value="3">RGB888</option><option value="2">RGB565</option>
+      </select></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>DSI over D-PHY</legend>
+    <div class="db-grid">
+      <label>Wire format<select name="bits">
+        <option value="24">RGB888</option><option value="18">RGB666 packed</option><option value="24">RGB666 loose</option><option value="16">RGB565</option>
+      </select></label>
+      <label>Data lanes<select name="lanes"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+      <label>Rate per lane (Mb/s)<input name="rate" type="number" min="0.001" step="any" value="900" required></label>
+    </div>
+  </fieldset>
+  <div class="db-results" aria-live="polite" aria-atomic="true">
+    <dl class="db-grid">
+      <div><dt>Pixel clock</dt><dd data-value="clock"></dd></div>
+      <div><dt>Active payload</dt><dd data-value="payload"></dd></div>
+      <div><dt>Scanout reads</dt><dd data-value="memory"></dd></div>
+      <div><dt>Average per lane</dt><dd data-value="average"></dd></div>
+      <div><dt>Raster rate per lane</dt><dd data-value="raster"></dd></div>
+      <div><dt>One framebuffer</dt><dd data-value="frame"></dd></div>
+    </dl>
+    <p class="db-status"></p>
+  </div>
+</form>
+~~~
+
+Try **750 Mb/s** per lane at the default timing. Compare the line-time warning with Step 2. Positive time remaining still needs to cover packets and PHY transitions. Memory estimates assume a tightly packed, linear framebuffer with one read per refresh.
 
 ~~~{raw} html
 <figure class="selection-map">

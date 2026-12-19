@@ -49,6 +49,8 @@ a523-vs-rk3566
 a523-vs-a733
 a733-vs-rk3576
 am62x-vs-am62p
+rk3506-vs-t113-s3
+h616-vs-h618
 cpu-vs-gpu-vs-npu-embedded-inference
 lpddr4x-vs-lpddr5-vs-lpddr5x
 industrial-hmi-platform-selection

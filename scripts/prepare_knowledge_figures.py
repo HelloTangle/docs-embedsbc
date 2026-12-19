@@ -1068,6 +1068,16 @@ def prepare_ti_diagram(destination, model, page_number):
         save(Image.frombytes("RGB", (raster.width, raster.height), raster.samples), destination)
 
 
+def prepare_r128_diagram(destination):
+    url = "https://docs.aw-ol.com/r128/assets/post/README/R128%E6%A1%86%E5%9B%BE25.png"
+    with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=40) as response:
+        source = response.read()
+    with Image.open(BytesIO(source)) as diagram:
+        if diagram.format != "PNG" or diagram.size != (1574, 1095):
+            raise ValueError("Unexpected R128 architecture diagram")
+        save(diagram.convert("RGB"), destination)
+
+
 def prepare_bcm2712_photo(destination):
     url = ("https://www.raspberrypi.com/app/uploads/2023/09/"
            "76f84f73-4b69-4eea-8bd3-6ab0dc0cd835.png")
@@ -1163,6 +1173,15 @@ def r2_has_webp(endpoint, key):
 
 def main(staging_directory, endpoint):
     figures = (
+        ("knowledge/processors/allwinner/r128/official-block-diagram.webp", prepare_r128_diagram),
+        ("knowledge/processors/allwinner/h616/official-block-diagram.webp", partial(
+            prepare_pdf_excerpt, url="https://pcminipro.ru/wp-content/uploads/2022/01/H616_Datasheet_V1.0_cleaned.pdf",
+            page_number=19, marker="H616 System Block Diagram", crop=(117, 139, 470, 450),
+        )),
+        ("knowledge/processors/rockchip/rk3506/official-block-diagram.webp", partial(
+            prepare_pdf_excerpt, url="https://rockchip.fr/RK3506G1%20datasheet%20V1.5.pdf",
+            page_number=14, marker="Fig.1-1 RK3506G1 Block Diagram", crop=(53, 49, 543, 474),
+        )),
         ("knowledge/processors/ti/am62p/official-block-diagram.webp", partial(
             prepare_pdf_excerpt, url="https://www.ti.com/lit/ds/symlink/am62p.pdf",
             page_number=5, marker="Figure 3-1. Functional Block Diagram", crop=(68, 170, 543, 714),

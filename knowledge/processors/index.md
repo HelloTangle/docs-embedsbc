@@ -15,9 +15,14 @@ Explore embedded SoCs by architecture, accelerators, memory, I/O, software suppo
 | Industrial control | {doc}`T527 <allwinner/t527>`, {doc}`T536 <allwinner/t536>` | {doc}`Fieldbus and MCU requirements </compare/t527-vs-t536>` |
 | Linux panels | {doc}`T113 <allwinner/t113>`, {doc}`D1 <allwinner/d1>` | {doc}`Arm and RISC-V migration </compare/t113-vs-d1>` |
 | Camera recording | {doc}`V853 <allwinner/v853>`, {doc}`V851S <allwinner/v851s>` | {doc}`Capture buffer sizing </guides/linux/size-embedded-vision-buffers>` |
-| HDMI playback | {doc}`H618 <allwinner/h618>` | {doc}`Verify hardware decoding </guides/linux/verify-hardware-video-decoding>` |
+| Industrial dual displays | {doc}`T507 <allwinner/t507>` | {doc}`Panel interfaces </compare/mipi-dsi-vs-lvds-vs-edp>` |
+| HDMI playback | {doc}`H616 <allwinner/h616>`, {doc}`H618 <allwinner/h618>` | {doc}`Codec and output limits </compare/h616-vs-h618>` |
+| Wireless audio | {doc}`R128 <allwinner/r128>` | Check analog outputs and PSRAM by variant. |
 
 ## Recently added
+
+- {doc}`Rockchip RK3506 <rockchip/rk3506>` for industrial panels and dual RMII. Compare {doc}`RK3506 and T113-S3 </compare/rk3506-vs-t113-s3>`.
+- Allwinner {doc}`T507 <allwinner/t507>` for camera terminals, {doc}`H616 <allwinner/h616>` for playback and {doc}`R128 <allwinner/r128>` for wireless audio.
 
 - {doc}`TI AM62P <ti/am62p>` for multi-screen HMI and {doc}`TI AM64x <ti/am64x>` for industrial communication and real-time control.
 - {doc}`Rockchip RK3566 <rockchip/rk3566>` for mirrored displays and {doc}`RK3568 <rockchip/rk3568>` for storage and network gateways.
@@ -78,6 +83,7 @@ RK3588 <rockchip/rk3588>
 RK3576 <rockchip/rk3576>
 RK3568 <rockchip/rk3568>
 RK3566 <rockchip/rk3566>
+RK3506 <rockchip/rk3506>
 RK3572 <rockchip/rk3572>
 RV1126B <rockchip/rv1126b>
 ```
@@ -192,11 +198,14 @@ A733 <allwinner/a733>
 A523 <allwinner/a523>
 T536 <allwinner/t536>
 T527 <allwinner/t527>
+T507 <allwinner/t507>
 T113 <allwinner/t113>
 D1 <allwinner/d1>
 V853 <allwinner/v853>
 V851S <allwinner/v851s>
 H618 <allwinner/h618>
+H616 <allwinner/h616>
+R128 <allwinner/r128>
 ```
 
 ```{toctree}

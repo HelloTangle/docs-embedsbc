@@ -22,6 +22,9 @@ html_theme_options = {
 
 
 def configure_knowledge_page(app, pagename, templatename, context, doctree):
+    if pagename == 'guides/linux/calculate-display-bandwidth':
+        app.add_css_file('display-bandwidth.css')
+        app.add_js_file('display-bandwidth.js', defer='defer')
     if pagename.startswith('processors/'):
         app.add_js_file('processor-navigation.js', defer='defer')
 
