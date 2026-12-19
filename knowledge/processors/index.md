@@ -19,6 +19,10 @@ Explore embedded SoCs by architecture, accelerators, memory, I/O, software suppo
 
 ## Recently added
 
+- {doc}`TI AM62P <ti/am62p>` for multi-screen HMI and {doc}`TI AM64x <ti/am64x>` for industrial communication and real-time control.
+- {doc}`Rockchip RK3566 <rockchip/rk3566>` for mirrored displays and {doc}`RK3568 <rockchip/rk3568>` for storage and network gateways.
+- {doc}`NXP i.MX 8M Mini <nxp/imx8mmini>` for Linux panels with variant-specific video acceleration.
+
 - Allwinner {doc}`T536 <allwinner/t536>` for industrial control, {doc}`D1 <allwinner/d1>` for RISC-V applications and {doc}`V853 <allwinner/v853>` and {doc}`V851S <allwinner/v851s>` for embedded cameras.
 
 - {doc}`TI AM68A <ti/am68a>` and {doc}`TI AM69A <ti/am69a>` for multi-camera capture and parallel inference.
@@ -72,6 +76,8 @@ See the {doc}`RK3588 vs. RK3576 selection guide </compare/rk3588-vs-rk3576>` for
 
 RK3588 <rockchip/rk3588>
 RK3576 <rockchip/rk3576>
+RK3568 <rockchip/rk3568>
+RK3566 <rockchip/rk3566>
 RK3572 <rockchip/rk3572>
 RV1126B <rockchip/rv1126b>
 ```
@@ -82,6 +88,7 @@ RV1126B <rockchip/rv1126b>
 :hidden:
 
 i.MX 8M Plus <nxp/imx8m-plus>
+i.MX 8M Mini <nxp/imx8mmini>
 i.MX 93 <nxp/imx93>
 i.MX 91 <nxp/imx91>
 i.MX 94 <nxp/imx94>
@@ -160,6 +167,8 @@ Processor N100 <intel/n100>
 :hidden:
 
 AM62x Sitara <ti/am62x>
+AM62P <ti/am62p>
+AM64x <ti/am64x>
 AM62A7 <ti/am62a7>
 AM67A <ti/am67a>
 AM68A <ti/am68a>

@@ -1,0 +1,48 @@
+.bd-article .selection-map {
+  margin: 1.5rem 0;
+  font-size: .94rem;
+  line-height: 1.45;
+}
+.selection-map > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  align-items: stretch;
+  gap: 1.65rem;
+  margin-bottom: .65rem;
+}
+.selection-map > div > * {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: .65rem .8rem;
+  border: 1px solid #8195ac70;
+  border-radius: .45rem;
+}
+.selection-map > div > strong {
+  background: #15ab9715;
+  border-color: #23988d;
+}
+.selection-map > div > :not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  left: 100%;
+  width: 1.65rem;
+  text-align: center;
+  color: var(--pst-color-text-base);
+}
+.selection-map figcaption {
+  font-size: .9em;
+  margin-top: .9rem;
+}
+@media (max-width: 720px) {
+  .selection-map > div {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    margin-bottom: 1.4rem;
+  }
+  .selection-map > div > :not(:last-child)::after {
+    content: "↓";
+    top: 100%;
+    left: calc(50% - .825rem);
+  }
+}

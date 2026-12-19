@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-14"
+content_updated: "2026-12-19"
 soc_updated: "2026-11-29"
 soc_summary: Sitara AM62x for HMI and industrial control, with Cortex-A53, Cortex-M4F, PRU, and part-dependent graphics.
 ---
@@ -117,6 +117,19 @@ AM62x names the processor family. AM625 and AM623 identify different devices wit
 | Can the carrier sustain the target mode? | Check lane or data mapping, pixel clock, power sequence and backlight control. | Test cold boot, blanking and resume at the target timing while the control interfaces are active. |
 
 For a software-rendered UI, measure frame intervals and CPU headroom under load before excluding a device on graphics grounds. A working boot logo only demonstrates the initial display path.
+
+## When to move beyond AM62x
+
+| Requirement | Next design check |
+| --- | --- |
+| Another independent screen | Map each screen and overlay to the {doc}`AM62P display pipelines <am62p>`. Verify GPU availability separately from video decoding. |
+| Industrial Ethernet with a control deadline | Check the {doc}`AM64x feature code <am64x>`, required protocol firmware and pin assignments before counting available ports. |
+
+Keep the same panel and control workload during evaluation. If adding a display changes the worst observed control delay, capture both measurements in the same run.
+
+### Separate display stalls from control delays
+
+Toggle a test input while switching between two full-screen views. Capture the input edge, physical output and first visible UI change separately. If only the UI lags, check plane allocation and rendering in {doc}`AM62x vs. AM62P </compare/am62x-vs-am62p>`. If the physical output misses its deadline with the display disabled, trace interrupt ownership and task scheduling using {doc}`AM62x vs. AM64x </compare/am62x-vs-am64x>`.
 
 ## Software support
 

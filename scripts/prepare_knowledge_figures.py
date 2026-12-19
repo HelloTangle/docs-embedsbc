@@ -1163,6 +1163,26 @@ def r2_has_webp(endpoint, key):
 
 def main(staging_directory, endpoint):
     figures = (
+        ("knowledge/processors/ti/am62p/official-block-diagram.webp", partial(
+            prepare_pdf_excerpt, url="https://www.ti.com/lit/ds/symlink/am62p.pdf",
+            page_number=5, marker="Figure 3-1. Functional Block Diagram", crop=(68, 170, 543, 714),
+        )),
+        ("knowledge/processors/ti/am64x/official-block-diagram.webp", partial(
+            prepare_pdf_excerpt, url="https://www.ti.com/lit/ds/symlink/am6442.pdf",
+            page_number=6, marker="Figure 3-1. Functional Block Diagram", crop=(49, 171, 562, 652),
+        )),
+        ("knowledge/processors/rockchip/rk3566/official-block-diagram.webp", partial(
+            prepare_pdf_excerpt, url="https://www.rocktech.com.hk/wp-content/uploads/sbc-datasheet/Rockchip%20RK3566%20Datasheet%20V1.1-20210305.pdf",
+            page_number=19, marker="Fig.1-1 Block Diagram", crop=(57, 94, 556, 483),
+        )),
+        ("knowledge/processors/rockchip/rk3568/official-block-diagram.webp", partial(
+            prepare_pdf_excerpt, url="https://rockchip.fr/RK3568%20datasheet%20V2.4.pdf",
+            page_number=20, marker="Fig.1-1 Block Diagram", crop=(57, 94, 556, 483),
+        )),
+        ("knowledge/processors/nxp/imx8mmini/official-block-diagram.webp", partial(
+            prepare_pdf_excerpt, url="https://cache.nxp.com/docs/en/data-sheet/IMX8MMCEC.pdf",
+            page_number=5, marker="Figure 1. i.MX 8M Mini system block diagram", crop=(61, 118, 551, 637),
+        )),
         *((f"knowledge/processors/allwinner/{model}/official-block-diagram.webp",
            partial(prepare_pdf_excerpt, url=url, page_number=page, marker=None, crop=crop, sha256=digest))
           for model, (url, page, crop, digest) in ALLWINNER_BRIEFS.items()),

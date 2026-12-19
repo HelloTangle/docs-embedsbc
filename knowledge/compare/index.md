@@ -13,6 +13,7 @@ Find a comparison by the decision you need to make, from choosing a camera inter
 
 mipi-csi-2-vs-usb-vs-gige-cameras
 camera-soc-vs-general-purpose-soc
+v853-vs-v851s
 am62a7-vs-am67a
 am67a-vs-am68a-vs-am69a
 imx95-vs-imx952
@@ -27,6 +28,8 @@ camera-reconnect-stream-vs-pipeline
 :maxdepth: 1
 
 integrated-vs-external-ethernet-switch
+am62x-vs-am64x
+rk3566-vs-rk3568
 t527-vs-t536
 imx91-vs-imx93
 imx94-vs-imx95
@@ -40,6 +43,8 @@ mqtt-vs-http-device-telemetry
 
 som-vs-sbc
 a523-vs-a733
+a733-vs-rk3576
+am62x-vs-am62p
 cpu-vs-gpu-vs-npu-embedded-inference
 lpddr4x-vs-lpddr5-vs-lpddr5x
 industrial-hmi-platform-selection
@@ -47,6 +52,7 @@ genio-420-vs-520-vs-720
 am625-vs-am67a
 imx93-vs-imx95
 rk3588-vs-rk3576
+rk3568-vs-rk3576
 ```
 
 ```{toctree}

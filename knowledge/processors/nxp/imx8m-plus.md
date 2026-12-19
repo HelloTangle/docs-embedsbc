@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-15"
+content_updated: "2026-12-17"
 soc_updated: "2026-12-02"
 soc_summary: Cortex-A53 and Cortex-M7 processing, dual imaging pipelines and NPU acceleration for Linux vision devices.
 ---
@@ -33,6 +33,12 @@ NXP official family block diagram showing a quad-core configuration. The diagram
 | Networking and expansion | Two Gigabit Ethernet interfaces with one supporting TSN, plus PCIe Gen 3, USB and CAN FD options |
 
 Check the part-specific data sheet and BSP for the intended speed grade, enabled blocks, interface combinations and concurrent use. [NXP consumer data sheet introduction](https://docs.nxp.com/bundle/IMX8MPCEC/page/topics/imx_8m_plus_introduction.html)
+
+## Moving from i.MX 8M Mini
+
+Identify the {doc}`Mini or Mini Lite variant <imx8mmini>` and the current decoder before setting a performance baseline. Record whether the camera already supplies processed pixels or an external processor handles raw conversion. Moving that work to the Plus ISP changes the tuning and validation required.
+
+Replay the same scenes through both paths and compare color, exposure settling and model accuracy. If the original application used Cortex-M4 firmware, review its peripheral ownership and rebuild for the target M7 environment before measuring control timing.
 
 ## Qualify the vision path on the shipping image
 

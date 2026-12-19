@@ -13,6 +13,7 @@ from site_config import *
 extensions = [*extensions, 'knowledge_assets']
 html_copy_source = False
 html_static_path = [*html_static_path, '_static']
+html_css_files = [*html_css_files, 'selection-map.css']
 html_theme_options = {
     **html_theme_options,
     'show_nav_level': 0,
