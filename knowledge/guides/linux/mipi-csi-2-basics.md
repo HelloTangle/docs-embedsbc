@@ -19,6 +19,8 @@ MIPI CSI-2 carries image data from a camera sensor or bridge to a receiver. CSI-
 The path from a sensor mode to a captured frame. Depending on the SoC and the selected output, raw capture can bypass the ISP.
 ```
 
+Still deciding how to connect an external camera? Compare {doc}`CSI-2, USB and GigE </compare/mipi-csi-2-vs-usb-vs-gige-cameras>` for cable routing, synchronization and host load. The calculator below assumes a D-PHY link.
+
 (camera-budget)=
 ## Camera bandwidth calculator
 

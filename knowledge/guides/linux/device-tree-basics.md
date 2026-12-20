@@ -1,15 +1,17 @@
 ---
-content_updated: "2026-12-15"
+content_updated: "2026-12-20"
 ---
 
-# Device Tree Basics for Embedded Linux
+# Linux Device Tree Basics for DTS, DTSI and DTB Files
 
 ```{eval-rst}
 .. meta::
-   :description: Learn how DTS, DTB, bindings and overlays fit together, and how to diagnose a missing peripheral on an embedded Linux board.
+   :description: Trace a Linux device tree from board DTS and shared DTSI files to the compiled DTB. Check why an enabled I2C sensor is missing from the running system.
 ```
 
-A Device Tree describes the hardware that Linux should expect on a board. It tells the kernel which devices exist and how they are wired, including addresses, interrupts, clocks, resets and power supplies. The same SoC can appear in several products, each with a different tree describing its board-level connections. A binding defines how a device or bus is represented. A compatible driver and a working electrical connection are also needed. [Devicetree Specification](https://devicetree-specification.readthedocs.io/en/stable/devicetree-basics.html) · [Linux and the Devicetree](https://docs.kernel.org/devicetree/usage-model.html)
+A **Linux device tree** describes hardware and its connections so the kernel can find devices and match them with drivers. A **DTS** file describes the board, **DTSI** files supply shared definitions, and the build produces a binary **DTB** that firmware can pass to Linux.
+
+If a change to the DTS has no effect, check which DTB booted. Firmware may select another board revision or apply an overlay before Linux sees the tree. The sensor example below follows one change from source to the driver. [Devicetree Specification](https://devicetree-specification.readthedocs.io/en/stable/devicetree-basics.html) · [Linux and the Devicetree](https://docs.kernel.org/devicetree/usage-model.html)
 
 ```{figure} https://cdn.embedsbc.com/docs/knowledge/guides/linux/device-tree-basics/dts-to-live-tree.webp
 :alt: Board DTS and SoC include files compile into a DTB. Boot firmware selects the DTB and may apply fixups or overlays. Linux uses the resulting tree to enumerate devices and match drivers.
@@ -67,7 +69,16 @@ Find the exact `compatible` in the kernel's `Documentation/devicetree/bindings/`
 
 ## Diagnose a peripheral that Linux does not enumerate
 
-After building and deploying the board DTB, check the tree that Linux received. Confirm the board model and inspect the parent and child status before changing driver settings.
+First, inspect the **compiled DTB** from the build directory. Replace `path/to/board.dtb` with the file intended for this board. Use a fresh working directory for the output.
+
+```sh
+dtc -I dtb -O dts -o built.dts path/to/board.dtb
+grep -n -A 8 'temperature-sensor@48 {' built.dts
+```
+
+Follow the enclosing bus node in `built.dts`. Multiple buses can have a device at `0x48`, and a source label such as `board_temp` may disappear during compilation. Record the full node path and the status of both the bus and the child.
+
+Next, inspect the **live tree** on the target. Find the same path in `running.dts`. If the compiled node is disabled, check source overrides and the build target first. If it is enabled in the binary but disabled in the live tree, check the boot entry, deployed file and overlays before rebuilding the driver.
 
 ```sh
 tr -d '\000' < /proc/device-tree/model; printf '\n'

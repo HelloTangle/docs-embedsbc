@@ -1,8 +1,8 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-20"
 ---
 
-# NXP i.MX 93 vs. i.MX 95 for Edge Devices
+# NXP i.MX 93 vs. i.MX 95 for Camera and Control Systems
 
 ~~~{eval-rst}
 .. meta::
@@ -18,6 +18,8 @@ The i.MX 93 and i.MX 95 both run Linux on Cortex-A55 cores and include Cortex-M 
 
 Example workloads for sizing the two families. Confirm enabled features and routing for the exact orderable device.
 ~~~
+
+If forwarding traffic between field ports drives the choice, start with {doc}`i.MX 93 vs. i.MX 94 <imx93-vs-imx94>`. For a design that needs a high-speed host uplink, check the {doc}`i.MX 94 vs. i.MX 95 gateway port budget <imx94-vs-imx95>`.
 
 ## Compare by workload
 

@@ -1,0 +1,84 @@
+#processor-filter {
+  padding: 1rem;
+  background: var(--pst-color-surface);
+  border: 1px solid var(--pst-color-border);
+  border-radius: .65rem;
+}
+
+#processor-filter label {
+  font-weight: 600;
+}
+
+#processor-filter > div {
+  display: flex;
+  gap: .6rem;
+  margin-top: .4rem;
+}
+
+#processor-filter input,
+#processor-filter button {
+  padding: .5rem .7rem;
+  color: var(--pst-color-text-base);
+  background: var(--pst-color-background);
+  border: 1px solid var(--pst-color-text-muted);
+  border-radius: .4rem;
+}
+
+#processor-filter input {
+  flex: 1;
+  min-width: 0;
+}
+
+#processor-filter button:disabled {
+  opacity: .6;
+}
+
+#processor-filter p {
+  margin: .5rem 0 0;
+  font-size: .9rem;
+}
+
+#find-a-processor .toctree-wrapper {
+  padding: .85rem 0;
+  border-bottom: 1px solid var(--pst-color-border);
+}
+
+#find-a-processor .toctree-wrapper .caption {
+  margin: 0;
+  font-weight: 600;
+}
+
+#find-a-processor .toctree-wrapper ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#find-a-processor .toctree-wrapper li {
+  margin: 0;
+}
+
+#find-a-processor .toctree-wrapper a {
+  display: inline-block;
+  padding: .3rem .6rem;
+  border: 1px solid var(--pst-color-border);
+  border-radius: .4rem;
+  text-decoration: none;
+}
+
+#find-a-processor .toctree-wrapper a:is(:hover, :focus-visible) {
+  border-color: currentColor;
+  text-decoration: underline;
+}
+
+@media (min-width: 600px) {
+  #find-a-processor .toctree-wrapper:not([hidden]) {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    align-items: baseline;
+    gap: 1rem;
+  }
+}

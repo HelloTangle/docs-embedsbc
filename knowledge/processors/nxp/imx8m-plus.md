@@ -1,14 +1,14 @@
 ---
-content_updated: "2026-12-17"
+content_updated: "2026-12-20"
 soc_updated: "2026-12-02"
 soc_summary: Cortex-A53 and Cortex-M7 processing, dual imaging pipelines and NPU acceleration for Linux vision devices.
 ---
 
-# NXP i.MX 8M Plus SoC
+# NXP i.MX 8M Plus SoC and Dual-Camera SoM Selection
 
 ~~~{eval-rst}
 .. meta::
-   :description: NXP i.MX 8M Plus specifications, official block diagram, dual-ISP vision path and Linux NPU validation.
+   :description: Check i.MX 8M Plus SoM camera routing, dual ISP support and NPU operation. Use the block diagram and a two-sensor test to qualify the carrier.
 ~~~
 
 NXP's i.MX 8M Plus combines Cortex-A53 application processors, a Cortex-M7, imaging and video blocks, and an NPU on applicable parts. NXP positions the family for smart-home, building, city and industrial designs. Confirm variant, package and speed grade before using family-level figures in a design. [NXP i.MX 8M Plus](https://www.nxp.com/products/i.MX8MPLUS)
@@ -68,5 +68,9 @@ Before selecting a system on module, trace the sensor data lanes, clock, control
 | Module selection | Full processor code, module revision, exposed camera and display signals, fitted DRAM and supported image. |
 | Carrier review | Connector map, sensor power sequence and the origin of the sensor reference clock. |
 | Prototype | Both the intended camera mode and display mode active during inference. Record frame loss and latency together. |
+
+**Can the carrier address both cameras independently?** Two identical sensors with the same fixed I²C address need separate buses or a means of isolating the devices, such as a bus multiplexer. Draw the control paths alongside the two CSI connections. With automatic exposure disabled, change exposure on sensor A only, then reverse the test. Verify the change on the expected stream using frame metadata or a fixed scene. Repeat after a cold start to catch a reset or channel selection problem.
+
+If both streams change together, trace the {doc}`I²C adapter and mux channel </guides/linux/i2c-device-not-detected>` for each sensor. Once the controls are independent, check {doc}`simultaneous capture and memory bandwidth </guides/linux/dual-camera-bandwidth>`.
 
 Use the {doc}`SoM and SBC cost comparison </compare/som-vs-sbc>` after excluding assemblies that cannot route the required signals.

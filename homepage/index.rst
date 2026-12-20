@@ -56,6 +56,19 @@ Featured SoCs
 
    <p class="docs-home-compare-link"><a href="compare/index.html">View platform comparisons <span aria-hidden="true">→</span></a></p>
 
+Engineering calculators
+-----------------------
+
+.. raw:: html
+
+   <nav class="docs-home-tools" aria-label="Engineering calculators">
+     <a href="guides/linux/mipi-csi-2-basics.html#camera-budget">CSI-2 lane rate</a>
+     <a href="guides/linux/size-embedded-vision-buffers.html#frame-budget">Frame buffer size</a>
+     <a href="guides/linux/ddr-bandwidth-embedded-vision.html#ddr-budget">DDR bandwidth</a>
+     <a href="guides/linux/calculate-display-bandwidth.html#display-calculator">Display bandwidth</a>
+     <a href="compare/modbus-rtu-vs-tcp.html#modbus-scan">Modbus scan time</a>
+   </nav>
+
 Latest Tech Insights
 --------------------
 

@@ -1,0 +1,7 @@
+Processor order code,SoM revision,Carrier revision,BSP and DTB,Required role,Connector,Module pins,Controller or switch port,PHY or transceiver,Shared function,Owner,Acceptance test,Limit,Observed result,Evidence reference,Status
+,,,,Field port A,,,,,,,Record ingress sequence and negotiated speed,,,,Open
+,,,,Field port B,,,,,,,Measure egress delay under competing traffic,,,,Open
+,,,,Management,,,,,,,Reach host with both field links active,,,,Open
+,,,,EtherCAT subdevice,,,,,,,Verify switch mux and remaining port assignments,,,,Open
+,,,,Real-time control,,,,,,,Measure response with Linux and network load,,,,Open
+,,,,Recovery,,,,,,,Record first valid sample after reconnect,,,,Open

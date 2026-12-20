@@ -37,6 +37,7 @@ am62x-vs-am64x
 rk3566-vs-rk3568
 t527-vs-t536
 imx91-vs-imx93
+imx93-vs-imx94
 imx94-vs-imx95
 industrial-gateway-platform-migration
 mqtt-vs-http-device-telemetry

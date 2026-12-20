@@ -381,3 +381,25 @@ html[data-theme="dark"] #embedsbc-docs:has(.docs-home-hero) {
     grid-auto-columns: 85%;
   }
 }
+
+.docs-home-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .75rem;
+}
+
+.docs-home-tools a {
+  padding: .8rem 1rem;
+  background: var(--docs-home-surface);
+  border: 1px solid var(--docs-home-border);
+  border-radius: .6rem;
+  color: var(--docs-home-accent);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.docs-home-tools a:hover {
+  border-color: currentColor;
+  text-decoration: underline;
+}

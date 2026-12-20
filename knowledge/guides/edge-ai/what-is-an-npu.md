@@ -1,15 +1,17 @@
 ---
-content_updated: "2026-12-14"
+content_updated: "2026-12-20"
 ---
 
-# What Is an NPU? A Guide to Neural Processing Units in Embedded Systems
+# What Is an NPU? How Neural Processing Units Work
 
 ~~~{eval-rst}
 .. meta::
-   :description: Learn how NPUs run inference, how CPU fallback and quantization affect latency, and what to measure when selecting an embedded SoC.
+   :description: An NPU accelerates neural network inference. See how it works with a CPU and GPU, and why 18 ms of NPU time can still miss a 30 fps camera target.
 ~~~
 
-An **NPU (neural processing unit)** is a specialized accelerator for the tensor operations used by neural networks. In an embedded SoC, a compatible runtime can assign part or all of a model to the NPU while the CPU coordinates the application. The useful question is whether the target model runs at the required accuracy, latency and power on the available software stack. [Intel processor guide](https://download.intel.com/newsroom/2025/tech-101/tech101-Processor-Guidebook.pdf) · [ONNX Runtime architecture](https://onnxruntime.ai/docs/reference/high-level-design.html)
+An **NPU (neural processing unit)** is a processor designed to speed up the calculations in a neural network. In an embedded camera, it can run a trained model to locate objects in a frame. Using a trained model to make a prediction is called **inference**.
+
+For example, the CPU can prepare an image, the NPU can compute object scores and box coordinates, and the CPU can discard duplicate detections. A GPU might draw the boxes on a display. The exact division depends on the model and the software. An application must use a runtime that can send work to the NPU. [ONNX Runtime architecture](https://onnxruntime.ai/docs/reference/high-level-design.html)
 
 ## CPU, GPU and NPU roles
 
@@ -20,6 +22,8 @@ An **NPU (neural processing unit)** is a specialized accelerator for the tensor 
 | NPU | Supported tensor subgraphs using a dedicated inference backend | Compiled graph coverage, boundary overhead, accuracy and power at the required throughput |
 
 The same model can use more than one engine. A single unsupported operator can split two larger accelerator partitions. Use a runtime profile to check the time and copies attributable to that split. An operator count alone says little about which partition dominates latency. [ONNX Runtime troubleshooting](https://onnxruntime.ai/docs/performance/tune-performance/troubleshooting.html)
+
+**Do you need an NPU?** Run the same inputs on the CPU first. If it meets the accuracy, response time and power targets while the rest of the application runs, you have a baseline to keep. If it misses a target, time the slow stage. Accelerating inference helps little when most of the delay comes from waiting for a camera buffer. See {doc}`CPU vs. GPU vs. NPU </compare/cpu-vs-gpu-vs-npu-embedded-inference>` for a comparison procedure.
 
 ## How an NPU runs a model
 

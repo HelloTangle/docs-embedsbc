@@ -1,10 +1,10 @@
 ---
-content_updated: "2026-12-14"
+content_updated: "2026-12-20"
 soc_updated: "2026-11-30"
 soc_summary: Cortex-A55 Linux compute, real-time Cortex-M cores, and an eIQ Neutron NPU for industrial vision and control.
 ---
 
-# NXP i.MX 95 SoC
+# NXP i.MX 95 SoC Specifications and SoM Camera Routing
 
 ```{eval-rst}
 .. meta::
@@ -86,6 +86,10 @@ An i.MX 95 system on module (SoM) fixes the processor package, fitted memory and
 | Carrier and software | Match connector pins to camera endpoints, panel and network PHY. Check the active device tree and supported ISP routes. | The cameras only work one at a time or the required display mode disables a capture path. |
 
 For example, if the connector exposes just one CSI input, two independent direct connections fail the routing check. A shared link needs a separate {doc}`virtual-channel assessment </guides/linux/csi2-virtual-channels>`. Test with distinguishable camera inputs and record frame drops, display mode and network throughput together. If inference is required, log placement and latency during that same run.
+
+**Example bandwidth check.** Two 1920 × 1080 RAW10 streams at 30 fps carry 2 × 1920 × 1080 × 10 × 30 = **1.24416 Gb/s** of active pixels. With one two-lane link per sensor, that averages **311.04 Mb/s per lane**. Combining both on one two-lane output doubles the average to **622.08 Mb/s per lane**. Add packet overhead and account for the available transmit time in the {doc}`dual-camera bandwidth calculation </guides/linux/dual-camera-bandwidth>`. These numbers assume tightly packed pixels and say nothing about the supported ISP modes.
+
+For a gateway, identify which traffic terminates on the processor and which must cross between ports. Use the {doc}`i.MX 94 vs. i.MX 95 gateway comparison </compare/imx94-vs-imx95>` for that decision.
 
 Compare {doc}`/compare/imx95-vs-imx952` for high-speed I/O options and {doc}`Understanding TOPS </guides/edge-ai/understanding-tops>` for accelerator ratings.
 

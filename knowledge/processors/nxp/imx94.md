@@ -1,10 +1,10 @@
 ---
-content_updated: "2026-12-14"
+content_updated: "2026-12-20"
 soc_updated: "2026-12-01"
 soc_summary: Preproduction NXP processor family with an integrated three-port TSN switch and Cortex-M real-time domains.
 ---
 
-# NXP i.MX 94 SoC
+# NXP i.MX 94 SoM Selection, TSN Switch and EtherCAT
 
 ```{eval-rst}
 .. meta::
@@ -37,11 +37,15 @@ i.MX 94 family block diagram. Source: [NXP product documentation](https://www.nx
 
 ## Map the Ethernet ports before choosing a carrier
 
-Start with the connectors your design needs and assign each one a role. A switched port forwards frames through the switch fabric. A native MAC is a host endpoint. EtherCAT subdevice ports serve a different fieldbus role and share resources with the TSN switch on this family. For a gateway with two switched uplinks, a management endpoint and EtherCAT, request the multiplexing matrix for the selected package and map each required connector to its controller, PHY and pins. Confirm that the proposed combination is supported at the same time.
+For an i.MX 94 system on module (SoM), ask for the pinout in the **intended operating mode**. Suppose two field cables must forward traffic and a third cable carries maintenance requests. Trace the field pair to two switch ports. For maintenance, establish whether the connector uses a separate host MAC or reaches the CPU through the switch. Those designs need different isolation tests.
+
+Use the {download}`SoM port worksheet </compare/templates/imx-som-port-review.csv>` to mark each path. If both field cables only carry messages to or from the application, compare {doc}`i.MX 93 and i.MX 94 </compare/imx93-vs-imx94>` before reserving switch pins.
+
+Now add an EtherCAT subdevice connection. Its pins can overlap the TSN switch resources. Request the multiplexing matrix for the selected package and check both field routes again with EtherCAT enabled.
 
 ### Can an i.MX 94 SoM expose every required Ethernet port?
 
-Count independent routes on the system on module (SoM) and carrier. Use the following rows as requests to verify against the [family interface description](https://www.nxp.com/products/i.MX94) and the selected package. The combination is hypothetical.
+Count independent routes on the module and carrier. Use the following rows as requests to verify against the [family interface description](https://www.nxp.com/products/i.MX94) and the selected package. The combination is hypothetical.
 
 | Requested role | Module evidence | Carrier and software evidence |
 | --- | --- | --- |

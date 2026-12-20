@@ -39,6 +39,10 @@ def configure_knowledge_page(app, pagename, templatename, context, doctree):
     if pagename in CALCULATORS:
         app.add_css_file('engineering-calculators.css')
         app.add_js_file(CALCULATORS[pagename], defer='defer')
+    if pagename == 'processors/index':
+        app.add_css_file('processor-directory.css')
+        app.add_js_file('processor-directory.js', defer='defer')
+
     if pagename.startswith('processors/'):
         app.add_js_file('processor-navigation.js', defer='defer')
 

@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-20"
 soc_updated: "2026-11-30"
 soc_summary: Automotive cockpit SoC with Cortex-A78AE application cores, Xclipse graphics and a separate safety island.
 ---
@@ -42,11 +42,22 @@ Samsung's public product material groups the design into application compute, gr
 
 ## Cockpit integration checks
 
+~~~{raw} html
+<figure class="selection-map">
+  <div><span>Up to 12 cameras</span><strong>Image processing</strong><span>Check HDR mode and aggregate frame rate</span></div>
+  <div><span>Graphics and video</span><strong>Up to six displays</strong><span>Check simultaneous modes and refresh rates</span></div>
+  <div><span>Monitoring requirement</span><strong>Safety island</strong><span>Verify covered faults and response timing</span></div>
+  <figcaption>Editorial map of separate qualification tasks. The published camera and display limits require a separate concurrency check.</figcaption>
+</figure>
+~~~
+
 | Design decision | What to verify |
 | --- | --- |
 | Multiple displays | Record resolution, refresh, pixel format and content-protection requirements per screen. Test the combination with graphics compositing and video active |
 | In-cabin vision | Qualify sensor modes, ISP exposure merging and model latency together. The published camera count alone does not determine simultaneous camera throughput |
 | Diagnostics and recovery | Establish the safety island's responsibilities, software dependencies and expected response to failures. Evaluate the safety requirements at system level |
+
+For a three-screen operator panel, first list the **independent images**. A mirrored status panel and a separate control screen require two distinct images, even if three cables leave the processor board. Use the {doc}`AM62x vs. AM62P display comparison </compare/am62x-vs-am62p>` for industrial HMI requirements. Automotive qualification and cockpit diagnostics require their own evidence.
 
 ## Manufacturer-stated applications and availability
 
