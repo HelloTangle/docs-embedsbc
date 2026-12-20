@@ -1,12 +1,12 @@
 ---
-content_updated: "2026-12-13"
+content_updated: "2026-12-20"
 ---
 
-# PCIe Bandwidth for Embedded AI Systems
+# PCIe Bandwidth Calculator and Linux Link Checks
 
 ~~~{eval-rst}
 .. meta::
-   :description: Calculate PCIe Gen1–Gen5 bandwidth per direction, check negotiated link speed and width on Linux, and size a shared uplink for cameras and accelerators.
+   :description: Calculate PCIe Gen1 to Gen5 bandwidth for each direction. Verify speed and lane width on Linux and test whether a shared uplink can carry camera or NVMe traffic.
 ~~~
 
 A PCIe Gen3 ×1 link carries at most **984.6 MB/s in each direction** after line encoding and before packet overhead. To size a system, trace each transfer to the host, add traffic moving in the same direction on each shared segment, then compare the busiest segment with measured payload throughput.
@@ -18,6 +18,65 @@ A PCIe Gen3 ×1 link carries at most **984.6 MB/s in each direction** after line
 
 Example switch topology. The 985 MB/s figure is a rounded encoding limit. Payload throughput is lower.
 ~~~
+
+(pcie-budget)=
+## PCIe bandwidth calculator
+
+Enter the **negotiated** generation and width of one link. Add all payloads that cross it toward the host in one field and all payloads going away from the host in the other. The two directions operate concurrently. Use decimal MB/s.
+
+~~~{raw} html
+<form id="pcie-link" class="engineering-budget" hidden>
+  <div class="db-head">
+    <strong>One PCIe link</strong>
+    <div>
+      <button type="button" data-example="capture">Two cameras</button>
+      <button type="button" data-example="record">NVMe recording</button>
+    </div>
+  </div>
+  <fieldset>
+    <legend>Negotiated link</legend>
+    <div class="db-grid">
+      <label>PCIe generation
+        <select name="generation">
+          <option value="1">Gen1 · 2.5 GT/s</option>
+          <option value="2">Gen2 · 5 GT/s</option>
+          <option value="3" selected>Gen3 · 8 GT/s</option>
+          <option value="4">Gen4 · 16 GT/s</option>
+          <option value="5">Gen5 · 32 GT/s</option>
+        </select>
+      </label>
+      <label>Link width
+        <select name="lanes">
+          <option value="1">×1</option>
+          <option value="2">×2</option>
+          <option value="4">×4</option>
+          <option value="8">×8</option>
+          <option value="16">×16</option>
+        </select>
+      </label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Payload per direction</legend>
+    <div class="db-grid">
+      <label>To host (MB/s)<input name="up" type="number" min="0" step="any" value="1440" required></label>
+      <label>From host (MB/s)<input name="down" type="number" min="0" step="any" value="0" required></label>
+    </div>
+  </fieldset>
+  <div class="db-results" aria-live="polite" aria-atomic="true">
+    <dl class="db-grid">
+      <div><dt>Ceiling per direction</dt><dd data-value="limit"></dd></div>
+      <div><dt>To host</dt><dd data-value="up"></dd></div>
+      <div><dt>From host</dt><dd data-value="down"></dd></div>
+    </dl>
+    <p class="db-status"></p>
+  </div>
+</form>
+~~~
+
+The percentages show the share of the encoding ceiling required by each payload. At 100% there is no room for protocol overhead. A lower value still needs a throughput test. For a switch, run this check on every endpoint link and again on the shared uplink.
+
+The camera preset sends two 720 MB/s streams to the host. The recording preset writes 373.248 MB/s from the host to an SSD, equivalent to two unpadded 1080p60 NV12 streams. See the {doc}`recording example </compare/rk3588-vs-rk3588s>` for the effect of a different pixel format.
 
 ## Convert GT/s to GB/s
 
@@ -34,6 +93,8 @@ For Gen1 through Gen5, calculate one-way GB/s as `GT/s per lane × negotiated la
 A full-duplex link has separate budgets in each direction. For DMA reads, account for small requests in one direction and the larger completion payloads in the other. The achievable rate depends on payload size, outstanding requests and completion latency. [PCI Express performance and packet overhead](https://docs.amd.com/api/khub/documents/4uw~7uS2eK5x7lKbNdxWlw/content#page=3)
 
 ## Find the narrowest link on Linux
+
+If a PCIe SSD is missing entirely, start with the {doc}`NVMe detection guide </guides/storage/nvme-not-detected-linux>`. A missing endpoint has no negotiated width to measure.
 
 Run these read-only commands with the workload active. Replace the sample PCI address with the endpoint shown by the first command.
 

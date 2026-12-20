@@ -15,6 +15,7 @@ Learn the engineering concepts that affect embedded platform selection and deplo
 | How much RAM does the capture pool occupy? | {ref}`Frame buffer size <frame-budget>` | Negotiated stride and driver allocation |
 | Can memory serve all the readers and writers? | {ref}`DDR bandwidth <ddr-budget>` | Controller counters under concurrent load |
 | Can the panel finish a line on time? | {ref}`Display bandwidth <display-calculator>` | Panel timing and transmit rate |
+| Can one PCIe uplink carry the traffic? | {ref}`PCIe bandwidth <pcie-budget>` | Negotiated generation, width and payload in each direction |
 | Can every device be polled before the next scan? | {ref}`Modbus RTU scan time <modbus-scan>` | Serial settings, response delays and timeouts |
 
 Follow the {doc}`dual 1080p60 example <linux/dual-camera-bandwidth>` to size one camera system from the sensor link to the display.
@@ -83,6 +84,7 @@ linux/sbc-thermal-throttling
 linux/embedded-soc-io-planning
 linux/calculate-display-bandwidth
 linux/pcie-bandwidth-embedded-ai
+storage/nvme-not-detected-linux
 storage/rock-5b-nvme-boot
 storage/emmc-health-on-linux
 storage/emmc-power-loss-recovery

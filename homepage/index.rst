@@ -66,6 +66,7 @@ Engineering calculators
      <a href="guides/linux/size-embedded-vision-buffers.html#frame-budget">Frame buffer size</a>
      <a href="guides/linux/ddr-bandwidth-embedded-vision.html#ddr-budget">DDR bandwidth</a>
      <a href="guides/linux/calculate-display-bandwidth.html#display-calculator">Display bandwidth</a>
+     <a href="guides/linux/pcie-bandwidth-embedded-ai.html#pcie-budget">PCIe bandwidth</a>
      <a href="compare/modbus-rtu-vs-tcp.html#modbus-scan">Modbus scan time</a>
    </nav>
 

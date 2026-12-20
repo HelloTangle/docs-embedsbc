@@ -26,6 +26,7 @@ Look up a model for specifications and diagrams, or [choose by application](#cho
 :maxdepth: 1
 
 RK3588 <rockchip/rk3588>
+RK3588S <rockchip/rk3588s>
 RK3576 <rockchip/rk3576>
 RK3568 <rockchip/rk3568>
 RK3566 <rockchip/rk3566>
@@ -159,6 +160,8 @@ Key Stone K3 <spacemit/k3>
 | Operator panel | {doc}`RK3506 vs. T113-S3 </compare/rk3506-vs-t113-s3>` | Trace the panel and both Ethernet paths to the carrier. |
 | Multi-camera inference | {doc}`AM67A vs. AM68A vs. AM69A </compare/am67a-vs-am68a-vs-am69a>` | Count simultaneous ISP outputs and model inputs. |
 | Camera and display | {doc}`Genio 520 vs. 720 </compare/genio-520-vs-720>` | Check sensor mode, preview and encoding together. |
+| Recording to NVMe | {doc}`RK3588 vs. RK3588S </compare/rk3588-vs-rk3588s>` | Can a single Gen2 lane sustain the stored pixel format? |
+
 | Multimedia and expansion | {doc}`RK3588 vs. RK3576 </compare/rk3588-vs-rk3576>` | Map the display, storage and PCIe routes. |
 
 For a different workload, browse {doc}`all platform comparisons </compare/index>`.
@@ -176,6 +179,8 @@ For a different workload, browse {doc}`all platform comparisons </compare/index>
 | Wireless audio | {doc}`R128 <allwinner/r128>` | Check analog outputs and PSRAM by variant. |
 
 ## Recently added
+
+- {doc}`Rockchip RK3588S <rockchip/rk3588s>` for compact camera and display systems. Check the two shared PHYs before routing NVMe and USB.
 
 - {doc}`Rockchip RK3506 <rockchip/rk3506>` for industrial panels and dual RMII.
 - Allwinner {doc}`T507 <allwinner/t507>` for camera terminals, {doc}`H616 <allwinner/h616>` for playback and {doc}`R128 <allwinner/r128>` for wireless audio.

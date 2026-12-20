@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-15"
+content_updated: "2026-12-20"
 ---
 
 # Embedded SoC I/O Planning for Industrial Gateways
@@ -32,6 +32,8 @@ This example needs NVMe for event storage, native SATA for a maintenance drive, 
 [Linux PCI resources](https://docs.kernel.org/PCI/sysfs-pci.html)
 
 ## Resolve conflicts before validating throughput
+
+Consider two combo PHYs. One supports PCIe or SATA. The other supports PCIe, SATA or USB 3. If the design requires both an NVMe SSD and a SATA disk, neither PHY remains available for USB. Trace a separate USB path or change the storage design. A PCIe switch adds downstream PCIe ports but leaves a shared {ref}`upstream bandwidth limit <pcie-budget>`.
 
 Suppose the proposed carrier routes one configurable lane to either SATA or USB. That allocation fails the simultaneous-use requirement. Check available alternate routes or revise the storage arrangement, then verify the chosen combination on the schematic and the shipping device tree. If a separate bridge is considered, budget its upstream bandwidth, power and recovery behavior.
 

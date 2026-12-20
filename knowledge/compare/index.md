@@ -61,6 +61,7 @@ industrial-hmi-platform-selection
 genio-420-vs-520-vs-720
 am625-vs-am67a
 imx93-vs-imx95
+rk3588-vs-rk3588s
 rk3588-vs-rk3576
 rk3568-vs-rk3576
 ```

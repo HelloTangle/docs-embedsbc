@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-20"
 ---
 
 # ROCK 5B NVMe Boot with SPI Firmware and Recovery
@@ -30,6 +30,8 @@ ROCK 5B boot sequence and evidence checkpoints. Based on [Radxa's NVMe installat
 | Linux mounts the root filesystem | `findmnt` reports `/` on an NVMe partition or a block mapping backed by NVMe. |
 
 ## 1. Boot from microSD and verify the SSD
+
+If the SSD is missing from `lsblk`, check {doc}`PCIe enumeration and NVMe namespaces <nvme-not-detected-linux>` before changing SPI firmware. Save the drive serial number so you can identify the same device after a reboot.
 
 Confirm the board marking and hardware revision. Use the matching Radxa OS image, a compatible PCIe NVMe SSD in the M-key slot and a power supply appropriate for the board. With the board powered off, seat the SSD. Boot the microSD image and collect the baseline.
 

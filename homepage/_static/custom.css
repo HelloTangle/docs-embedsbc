@@ -384,7 +384,7 @@ html[data-theme="dark"] #embedsbc-docs:has(.docs-home-hero) {
 
 .docs-home-tools {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .75rem;
 }
 
@@ -402,4 +402,13 @@ html[data-theme="dark"] #embedsbc-docs:has(.docs-home-hero) {
 .docs-home-tools a:hover {
   border-color: currentColor;
   text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .docs-home-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .docs-home-tools a { display: grid; align-items: center; padding-inline: .5rem; }
+}
+
+@media (max-width: 360px) {
+  .docs-home-tools { grid-template-columns: 1fr; }
 }

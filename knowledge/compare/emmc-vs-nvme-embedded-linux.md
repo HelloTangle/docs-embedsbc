@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-06"
+content_updated: "2026-12-20"
 ---
 
 # eMMC vs. NVMe for Embedded Linux Storage
@@ -30,6 +30,8 @@ Qualify the complete path from firmware and Linux to the filesystem and storage 
 A faster interface gives little evidence about how quickly a device can acknowledge a durable write. Filesystem synchronization and block-device cache handling are separate layers. [Linux write-back cache control](https://docs.kernel.org/block/writeback_cache_control.html) · [NVM Express specifications](https://nvmexpress.org/specifications/)
 
 ## Run both candidates against the same gate
+
+If Linux boots from eMMC and the SSD appears to be missing, check the {doc}`NVMe controller, namespace and mounted root </guides/storage/nvme-not-detected-linux>` first. Confirm the test directory with `findmnt -T /path/to/recordings` before timing writes. A missing mount can silently send the workload to the root filesystem.
 
 For NVMe, check the {doc}`negotiated PCIe path </guides/linux/pcie-bandwidth-embedded-ai>` while capture devices are active. For either medium, a 100 MB/s producer accumulates 25 MB during a 250 ms write stall. If writes then sustain 150 MB/s, the 50 MB/s surplus needs another 500 ms to drain the queue. Repeat long enough to see whether stalls recur before recovery completes.
 
