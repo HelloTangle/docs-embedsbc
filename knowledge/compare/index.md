@@ -29,6 +29,9 @@ camera-reconnect-stream-vs-pipeline
 
 integrated-vs-external-ethernet-switch
 uart-vs-rs232-vs-rs485
+can-vs-rs485
+can-vs-can-fd
+modbus-rtu-vs-tcp
 t527-vs-rk3568
 am62x-vs-am64x
 rk3566-vs-rk3568

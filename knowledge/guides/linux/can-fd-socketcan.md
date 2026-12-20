@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-20"
 ---
 
 # CAN FD on Embedded Linux: A SocketCAN Bring-Up Guide
@@ -19,6 +19,8 @@ Two-node bench topology. Each end of the CAN pair is terminated. Provide the com
 ~~~
 
 ## Check the signal path before sending frames
+
+Inventory every attached controller and diagnostic adapter first. Keep an unverified Classical CAN segment on Classical frames. Turning off bit rate switching still leaves an FD frame on the wire. See {doc}`Classical CAN vs. CAN FD </compare/can-vs-can-fd>` for the compatibility checks and payload length table.
 
 Trace the connector back to its transceiver and controller. Check that the transceiver supports the intended data rate and that its standby or enable pin is set correctly. Verify pinmux, wiring polarity and termination. With power off, two conventional 120 Ω end resistors in parallel typically read about 60 Ω across CAN_H and CAN_L. Account for other circuit paths and the actual termination design when interpreting the reading.
 
@@ -55,6 +57,8 @@ The error mask subscribes to SocketCAN error frames, `-e` decodes them, and `-x`
 Advance when the peer sees the expected frame and neither node reports rising errors. Repeat from the opposite direction. The single hex digit after `##` specifies the flags and the remaining pairs encode the payload. Receipt on the second physical node verifies the bus path. [can-utils transmit syntax](https://github.com/linux-can/can-utils/blob/master/cansend.c)
 
 ## Read errors as symptoms
+
+If urgent frames arrive late with clean error counters, measure from application enqueue to the start of transmission. Compare a quiet bus with one carrying the longest permitted frame. The {doc}`arbitration example </compare/can-vs-rs485>` explains which delay can persist even with the highest message priority.
 
 | Observation | Check next |
 | --- | --- |

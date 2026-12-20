@@ -21,10 +21,24 @@ html_theme_options = {
 }
 
 
+CALCULATORS = {
+    'compare/modbus-rtu-vs-tcp': 'modbus-poll.js',
+    'guides/linux/calculate-display-bandwidth': 'display-bandwidth.js',
+    'guides/linux/mipi-csi-2-basics': 'vision-calculators.js',
+    'guides/linux/size-embedded-vision-buffers': 'vision-calculators.js',
+    'guides/linux/ddr-bandwidth-embedded-vision': 'vision-calculators.js',
+}
+
+
 def configure_knowledge_page(app, pagename, templatename, context, doctree):
-    if pagename == 'guides/linux/calculate-display-bandwidth':
-        app.add_css_file('display-bandwidth.css')
-        app.add_js_file('display-bandwidth.js', defer='defer')
+    if pagename in {
+        'compare/can-vs-can-fd', 'compare/can-vs-rs485', 'compare/modbus-rtu-vs-tcp',
+        'guides/linux/troubleshoot-rs485',
+    }:
+        app.add_css_file('fieldbus.css')
+    if pagename in CALCULATORS:
+        app.add_css_file('engineering-calculators.css')
+        app.add_js_file(CALCULATORS[pagename], defer='defer')
     if pagename.startswith('processors/'):
         app.add_js_file('processor-navigation.js', defer='defer')
 

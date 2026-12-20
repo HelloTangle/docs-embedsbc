@@ -7,6 +7,18 @@
 
 Learn the engineering concepts that affect embedded platform selection and deployment.
 
+## Engineering calculators
+
+| Design question | Calculator | Check the result against |
+| --- | --- | --- |
+| Can the camera streams share one receiver? | {ref}`CSI-2 lane bandwidth <camera-budget>` | Sensor timing and available D-PHY lanes |
+| How much RAM does the capture pool occupy? | {ref}`Frame buffer size <frame-budget>` | Negotiated stride and driver allocation |
+| Can memory serve all the readers and writers? | {ref}`DDR bandwidth <ddr-budget>` | Controller counters under concurrent load |
+| Can the panel finish a line on time? | {ref}`Display bandwidth <display-calculator>` | Panel timing and transmit rate |
+| Can every device be polled before the next scan? | {ref}`Modbus RTU scan time <modbus-scan>` | Serial settings, response delays and timeouts |
+
+Follow the {doc}`dual 1080p60 example <linux/dual-camera-bandwidth>` to size one camera system from the sensor link to the display.
+
 ```{toctree}
 :caption: Linux & Board Bring-up
 :maxdepth: 1
@@ -27,6 +39,7 @@ linux/build-embedded-linux-peripheral-support-matrix
 :maxdepth: 1
 
 linux/mipi-csi-2-basics
+linux/dual-camera-bandwidth
 linux/v4l2-media-graph
 linux/csi2-virtual-channels
 linux/v4l2-dmabuf-zero-copy
@@ -87,6 +100,7 @@ linux/troubleshoot-ethernet-link-flaps
 linux/measure-packet-loss-and-latency
 linux/network-outage-recovery-test
 linux/can-fd-socketcan
+linux/troubleshoot-rs485
 ```
 
 ```{toctree}

@@ -1,12 +1,12 @@
 ---
-content_updated: "2026-12-07"
+content_updated: "2026-12-20"
 ---
 
 # Sizing Buffers and Backpressure in Embedded Vision Pipelines
 
 ~~~{eval-rst}
 .. meta::
-   :description: Estimate queue occupancy and memory use, choose a backpressure policy and verify latency under both bursts and sustained overload.
+   :description: Calculate frame buffer size for NV12, P010, RAW10 and RGB with stride padding. Estimate pool memory and time to exhaustion when a camera consumer stalls.
 ~~~
 
 A queue absorbs short bursts by holding work until the consumer catches up. If arrivals remain faster than completions, every finite queue eventually fills. Size it for the intended burst, then decide what the pipeline does when it reaches the limit.
@@ -22,6 +22,65 @@ A queue absorbs short bursts by holding work until the consumer catches up. If a
 | Drop the newest frame | The accepted work must retain its order and older frames remain useful | Logged drop count and acceptable age of completed results |
 | Drop or replace the oldest queued frame | Freshness matters more than processing every frame | Bounded age at output and a visible skip reason |
 | Reduce the sampling rate | The workload allows a lower rate before expensive processing | A stated selection policy, required accuracy and valid sustained output |
+
+(frame-budget)=
+## Frame buffer size calculator
+
+Select the **in-memory** format. Leave stride blank for tightly packed rows or enter the driver-reported bytes per line. For NV12 and P010 the estimate assumes even dimensions and equal byte strides for both planes. Count distinct backing buffers still held by any consumer, including reserved buffers that capture cannot reuse.
+
+~~~{raw} html
+<form class="engineering-budget" data-vision="buffers" hidden>
+  <div class="db-head">
+    <strong>Linear frame storage</strong>
+    <div><button type="button" data-preset>Dual 1080p60</button><button type="reset">Reset</button></div>
+  </div>
+  <fieldset>
+    <legend>Surface layout</legend>
+    <div class="db-grid">
+      <label>Width (pixels)<input type="number" name="width" min="1" max="65536" step="1" required value="1920"></label>
+      <label>Height (lines)<input type="number" name="height" min="1" max="65536" step="1" required value="1080"></label>
+      <label>Stride (bytes)<input type="number" name="stride" min="1" max="1000000" step="1" placeholder="Auto"></label>
+      <label>Stored pixel format<select name="format"><option value="nv12" selected>NV12</option><option value="p010">P010</option><option value="raw10">RAW10 packed</option><option value="raw16">RAW in 16 bits</option><option value="rgb">RGB888</option><option value="xrgb">XRGB8888</option></select></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Pool occupancy</legend>
+    <div class="db-grid">
+      <label>Buffers per pool<input type="number" name="count" min="1" max="1024" step="1" required value="6"></label>
+      <label>Identical pools<input type="number" name="pools" min="1" max="256" step="1" required value="1"></label>
+      <label>Held per pool<input type="number" name="held" min="0" max="1024" step="1" required value="2"></label>
+      <label>FPS per pool<input type="number" name="fps" min="0.001" max="100000" step="any" required value="30"></label>
+    </div>
+  </fieldset>
+  <div class="db-results" aria-live="polite" aria-atomic="true">
+    <dl class="db-grid">
+      <div><dt>Row stride</dt><dd data-value="pitch" data-unit="B"></dd></div>
+      <div><dt>Bytes per frame</dt><dd data-value="bytes" data-unit="B"></dd></div>
+      <div><dt>One frame</dt><dd data-value="frame" data-unit="MiB"></dd></div>
+      <div><dt>All pools</dt><dd data-value="total" data-unit="MiB"></dd></div>
+      <div><dt>Row padding in pools</dt><dd data-value="padding" data-unit="MiB"></dd></div>
+      <div><dt>Free slot coverage</dt><dd data-value="duration" data-unit="ms"></dd></div>
+    </dl>
+    <p class="db-status"></p>
+  </div>
+</form>
+~~~
+
+The calculator multiplies the stride by the number of stored rows, then by the number of buffers and pools. It excludes extra plane gaps, vertical alignment and allocation tails. For multi-planar layouts with unequal strides, sum the allocated lengths of the unique planes instead. Check the [V4L2 format fields](https://docs.kernel.org/userspace-api/media/v4l/pixfmt-v4l2.html) against the actual buffer allocations.
+
+### Why does a RAW10 buffer take more than ten bits per pixel?
+
+A CSI-2 sensor can transmit RAW10 while the capture node returns a 16-bit word for each sample. Compare these tightly packed 1920 × 1080 layouts before allocating a six-buffer pool.
+
+| Memory format | Bytes per row | Bytes per frame | Six buffers |
+| --- | ---: | ---: | ---: |
+| [Packed RAW10](https://docs.kernel.org/userspace-api/media/v4l/pixfmt-srggb10p.html) | 2,400 | 2,592,000 | 14.83 MiB |
+| [RAW10 in 16-bit words](https://docs.kernel.org/userspace-api/media/v4l/pixfmt-srggb10.html) | 3,840 | 4,147,200 | 23.73 MiB |
+| NV12 after processing | 1,920 | 3,110,400 | 17.80 MiB |
+
+Enter 2048 for NV12 stride at the default resolution. The six buffers now take 18.98 MiB. An extra **1.19 MiB** goes to row padding alone. Carry the bytes per frame into the {ref}`DDR calculator <ddr-budget>` only if a full pass actually transfers that padding.
+
+With **Dual 1080p60**, four of six slots per pool are free. They cover four frame periods, about 66.67 ms, if no buffers return. The next arrival can be imminent, so this interval is a capacity estimate. Record the first missed capture and the oldest frame age on the target. See the {doc}`two-pool worked example <dual-camera-bandwidth>`.
 
 ## Budget occupancy and memory together
 

@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-20"
 ---
 
 # Industrial Gateway Platform Migration: When to Upgrade
@@ -30,6 +30,14 @@ Consider a gateway that logs events to NVMe and is adding CAN FD acquisition. It
 | CAN FD | Check controller, transceiver, termination and BSP support on each carrier. | A separate peer sees the expected frames at the specified nominal and data rates. Check error counters under load. |
 | Boot and recovery | Compare the boot path, image layout, device tree and A/B fallback behavior. | Cold boot, failed trial boot and recovery meet the product requirements. Record the selected slot and readiness time. |
 | Maintenance | Compare the supported software releases and the cost of repeating production tests. | Record the kernel, firmware, drivers and peripherals that must be supported for the intended service life. |
+
+## Can the new gateway preserve the field schedule?
+
+| Change | Test on both platforms | Reject the migration if |
+| --- | --- | --- |
+| New serial controller or driver | Compare {doc}`driver release and first reply timing </guides/linux/troubleshoot-rs485>` at the shortest supported turnaround. | The first response byte disappears or the request ends early. |
+| TCP clients added to an RTU segment | Measure {doc}`fresh register intervals <modbus-rtu-vs-tcp>` with one silent field device. | Other addresses miss the update deadline or cached data appears fresh. |
+| Classical messages grouped into CAN FD frames | Check {doc}`node compatibility and maximum blocking <can-vs-can-fd>` before mixing traffic. | An existing node disrupts the bus or an urgent message misses its deadline. |
 
 ## Make the migration decision
 

@@ -1,12 +1,12 @@
 ---
-content_updated: "2026-12-14"
+content_updated: "2026-12-20"
 ---
 
 # MIPI CSI-2 Basics for Embedded Linux Cameras
 
 ```{eval-rst}
 .. meta::
-   :description: Learn how MIPI CSI-2 cameras connect to embedded Linux, calculate D-PHY lane bandwidth, and diagnose sensor, receiver, and ISP issues.
+   :description: Calculate CSI-2 camera bandwidth per D-PHY lane for RAW streams. Include packet overhead, shared cameras and transmit time, then check the Linux capture path.
 ```
 
 MIPI CSI-2 carries image data from a camera sensor or bridge to a receiver. CSI-2 defines how the data is transported and identified. D-PHY and C-PHY define different physical links. A typical embedded Linux camera also has a separate control path, often I²C. A sensor that answers over I²C can still fail to stream if its pixel format, lane wiring, link frequency, or receiver configuration is wrong. [MIPI Alliance CSI-2 overview](https://www.mipi.org/specifications/csi-2) · [Linux transmitter and receiver driver documentation](https://docs.kernel.org/driver-api/media/tx-rx.html)
@@ -18,6 +18,59 @@ MIPI CSI-2 carries image data from a camera sensor or bridge to a receiver. CSI-
 
 The path from a sensor mode to a captured frame. Depending on the SoC and the selected output, raw capture can bypass the ISP.
 ```
+
+(camera-budget)=
+## Camera bandwidth calculator
+
+Enter the transmitted RAW dimensions and the number of identical streams sharing **one** conventional clock-lane D-PHY link. Use the lower of the transmitter and receiver lane limits. The default 4K60 example assumes eight extra bytes per active line and another 256 bytes per frame **per stream**. Replace these examples with packet counts for your mode.
+
+~~~{raw} html
+<form class="engineering-budget" data-vision="camera" hidden>
+  <div class="db-head">
+    <strong>CSI-2 over D-PHY</strong>
+    <div><button type="button" data-preset>Dual 1080p60</button><button type="reset">Reset</button></div>
+  </div>
+  <fieldset>
+    <legend>Sensor output</legend>
+    <div class="db-grid">
+      <label>Width (pixels)<input type="number" name="width" min="1" max="65536" step="1" required value="3840"></label>
+      <label>Height (lines)<input type="number" name="height" min="1" max="65536" step="1" required value="2160"></label>
+      <label>Frame rate (fps)<input type="number" name="fps" min="0.001" max="100000" step="any" required value="60"></label>
+      <label>RAW bits per pixel<select name="bits"><option value="8">8</option><option value="10" selected>10</option><option value="12">12</option><option value="14">14</option><option value="16">16</option></select></label>
+      <label>Identical streams<input type="number" name="streams" min="1" max="256" step="1" required value="1"></label>
+      <label>Shared data lanes<select name="lanes"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Link and packet assumptions</legend>
+    <div class="db-grid">
+      <label>Lane limit (Mb/s)<input type="number" name="limit" min="0.001" max="100000" step="any" required value="2500"></label>
+      <label>Transmit window (%)<input type="number" name="duty" min="0.001" max="100" step="any" required value="95"></label>
+      <label>Extra bytes / line<input type="number" name="lineExtra" min="0" max="1000000" step="1" required value="8"></label>
+      <label>Extra bytes / frame<input type="number" name="frameExtra" min="0" max="1000000000" step="1" required value="256"></label>
+    </div>
+  </fieldset>
+  <div class="db-results" aria-live="polite" aria-atomic="true">
+    <dl class="db-grid">
+      <div><dt>All active pixels</dt><dd data-value="payload" data-unit="Mb/s"></dd></div>
+      <div><dt>All extra data</dt><dd data-value="overhead" data-unit="Mb/s"></dd></div>
+      <div><dt>Average per lane</dt><dd data-value="average" data-unit="Mb/s"></dd></div>
+      <div><dt>Required per lane</dt><dd data-value="required" data-unit="Mb/s"></dd></div>
+      <div><dt>Min. link frequency</dt><dd data-value="frequency" data-unit="MHz"></dd></div>
+      <div><dt>Margin per lane</dt><dd data-value="margin" data-unit="Mb/s"></dd></div>
+    </dl>
+    <p class="db-status"></p>
+  </div>
+</form>
+~~~
+
+The calculator divides the aggregate frame-average rate by the data lane count and the fraction of time available for transmission. The minimum clock frequency in MHz is half the required lane bit rate in Mb/s for this D-PHY mode. Choose an actual supported frequency and check both endpoints. This model excludes C-PHY, compression and embedded-clock modes.
+
+### What changes when two sensors share a receiver?
+
+Choose **Dual 1080p60**. The two RAW10 streams use an average of 1,248.43 Mb/s per lane with the example overhead. That appears to fit a 1,250 Mb/s link. If packets must fit into 95% of the interval, each lane needs 1,314.14 Mb/s. Change to four lanes to see the requirement fall to 657.07 Mb/s per lane.
+
+For separate physical receivers, run the calculation once per link. For streams with different modes sharing a link, add their individual payload and extra-data rates before dividing by the shared lane count. Check line bursts and aggregation buffers with the {doc}`dual-camera example <dual-camera-bandwidth>`. A positive frame-average margin cannot establish that two simultaneous line bursts fit.
 
 ## What to verify at each stage
 

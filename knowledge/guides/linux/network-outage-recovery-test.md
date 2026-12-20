@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-07"
+content_updated: "2026-12-20"
 ---
 
 # Building a Network Outage Recovery Test
@@ -24,6 +24,8 @@ A useful outage test measures service recovery as well as link recovery. Use an 
 | Restart during outage | Previous and current boot IDs, retained queue and recovered events | Data survives according to the agreed local retention policy |
 
 ## Capture four distinct milestones
+
+For a caching gateway, use a field counter that advances during the outage. Record the first response after reconnect and the first response containing a value sampled after recovery. If only the first timestamp is recorded, an old reading can look like a successful recovery. The {doc}`Modbus gateway example </compare/modbus-rtu-vs-tcp>` shows how a serial timeout affects other addresses.
 
 Use a common external clock for the trigger, observed link recovery and service probe where possible. Record the first durable acceptance or successful operation at the boundary the workload requires. Finally, record when the backlog returns to the agreed depth under ongoing traffic. For a carrier-preserving outage, leave the carrier recovery field blank and record the reason.
 

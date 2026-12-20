@@ -11,12 +11,13 @@ content_updated: "2026-12-19"
 
 For progressive scan, **pixel clock = horizontal total × vertical total × refresh rate**. Use active pixels to estimate visible payload, total timing to check the pixel clock, and the actual memory format to estimate framebuffer reads. These three quantities can differ even on one screen.
 
+(display-calculator)=
 ## Display bandwidth calculator
 
 Enter total pixels per line and total lines per frame **including blanking**. The DSI check assumes uncompressed video with one active row delivered within each line period. Choose the transmitted pixel format and the stored framebuffer format separately.
 
 ~~~{raw} html
-<form id="display-budget" hidden>
+<form id="display-budget" class="engineering-budget" hidden>
   <div class="db-head">
     <strong>Display timing</strong>
     <div><button type="button" data-mode="hd">720p60</button>

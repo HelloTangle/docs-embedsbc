@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-19"
+content_updated: "2026-12-20"
 ---
 
 # UART vs. RS-232 vs. RS-485 for Embedded Systems
@@ -41,6 +41,8 @@ Differential signaling still requires a common-mode plan. Check the expected gro
 
 ## Can eight devices respond within 100 ms?
 
+For a fixed polling schedule, compare the time between fresh readings with the event deadline. If several nodes need to start their own transmissions, review {doc}`CAN arbitration vs. RS-485 polling <can-vs-rs485>` before settling on the bus.
+
 Assume one master polls eight nodes sequentially over two-wire RS-485. Each exchange uses an 8-byte request, a 24-byte reply and a combined 2 ms allowance for processing, turnaround and gaps. With 8N1, each byte consumes ten bit periods.
 
 | Baud rate | Wire time for 320 bits | Eight exchanges including allowances |
@@ -52,6 +54,8 @@ Assume one master polls eight nodes sequentially over two-wire RS-485. Each exch
 At 38400 baud, only **17.33 ms** remains. A single additional 20 ms timeout breaks the target even before a retry. Replace the assumed gaps with the actual protocol rules. RS-485 alone defines neither addressing nor retry behavior.
 
 ## Why does the first reply byte disappear?
+
+For a timed protocol, start with the {ref}`Modbus RTU scan calculator <modbus-scan>`. Its 11-bit characters and two frame gaps give a different result from the generic 8N1 example above. If the reply is already visible on the pair, use the {doc}`RS-485 turnaround trace </guides/linux/troubleshoot-rs485>` to determine where the first byte disappears.
 
 Capture TX, driver enable and the bus on a common timebase. If the final request byte is clipped, check whether transmit enable falls before the final stop bit leaves the shift register. If the reply starts while the master still drives the pair, check release delay and the peer's minimum response time.
 
