@@ -66,7 +66,7 @@ NVIDIA's November 2026 JetPack 7.2.2 production release supports T5000 and T4000
 
 [NVIDIA Jetson Thor application overview](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/)
 
-See the {doc}`Jetson Orin profile <jetson-orin>` and {doc}`edge AI TOPS guide </guides/edge-ai/understanding-tops>` for context on comparing accelerator ratings across generations.
+See {doc}`Jetson Orin vs. Jetson Thor </compare/jetson-orin-vs-thor>`, the {doc}`Jetson Orin profile <jetson-orin>` and {doc}`edge AI TOPS guide </guides/edge-ai/understanding-tops>` for context on comparing accelerator ratings across generations.
 
 ## Keep module and power-mode evidence in the same record
 

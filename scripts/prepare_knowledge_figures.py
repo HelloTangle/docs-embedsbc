@@ -1251,6 +1251,24 @@ def main(staging_directory, endpoint):
                 ("Inference path", ("Frame ID", "Model", "Result ID"), "Measure capture-to-result age per stream."),
             ),
         )),
+        ("knowledge/compare/rk3588-vs-imx95/architecture-tradeoffs.webp", partial(
+            render_comparison_paths, title_text="RK3588 vs. i.MX 95 architecture paths", paths=(
+                ("RK3588 (media & NVMe)", ("4xA76 / A55", "64-bit LPDDR", "PCIe 3.0 x4"), "8K codecs and wide memory bus for throughput."),
+                ("i.MX 95 (industrial RT)", ("A55 + M7/M33", "32-bit ECC", "TSN / 10 GbE"), "Real-time domains, ECC and EdgeLock security."),
+            ),
+        )),
+        ("knowledge/compare/jetson-orin-vs-thor/architecture-paths.webp", partial(
+            render_comparison_paths, title_text="Jetson Orin vs. Jetson Thor", paths=(
+                ("Orin (Nano / NX / AGX)", ("Ampere GPU", "4-64 GB DDR5", "34-275 TOPS"), "Compact edge modules with INT8 / TensorRT stack."),
+                ("Thor (T4000 / T5000)", ("Blackwell GPU", "64-128 GB", "600-2070 FP4"), "40-130 W, 256-bit LPDDR5X for physical AI & VLMs."),
+            ),
+        )),
+        ("knowledge/compare/bcm2712-vs-rk3588s/architecture-paths.webp", partial(
+            render_comparison_paths, title_text="BCM2712 vs. RK3588S routing", paths=(
+                ("BCM2712 (Pi 5 / CM5)", ("4xA76 + 32b", "RP1 Gen2 x4", "Ext PCIe x1"), "External PCIe x1 serves NVMe or Hailo AI HAT."),
+                ("RK3588S (single SoC)", ("4xA76 / A55", "64-bit LPDDR", "6 TOPS NPU"), "On-die NPU leaves PHY0/PHY2 for storage or USB 3."),
+            ),
+        )),
         (BSP_FIGURE, render_bsp_figure),
         (DEVICE_TREE_FIGURE, render_device_tree_figure),
         (IMX_COMPARISON_FIGURE, render_imx_comparison_figure),

@@ -69,6 +69,7 @@ Engineering calculators
      <a href="guides/linux/pcie-bandwidth-embedded-ai.html#pcie-budget">PCIe bandwidth</a>
      <a href="compare/modbus-rtu-vs-tcp.html#modbus-scan">Modbus scan time</a>
      <a href="guides/edge-ai/estimate-ram-edge-ai.html#edge-ai-ram-budget">Edge AI RAM budget</a>
+     <a href="guides/storage/emmc-health-on-linux.html#storage-endurance-budget">Storage endurance</a>
    </nav>
 
 Latest Tech Insights

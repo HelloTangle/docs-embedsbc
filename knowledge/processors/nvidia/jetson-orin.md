@@ -80,4 +80,4 @@ For an alternative with an integrated NPU and a different software toolchain, se
 | Power mode | Match the chosen profile to the module and carrier power budget. Measure sustained workload throughput at the intended cooling and input power. |
 | Software baseline | NVIDIA lists Jetson Linux 39.2.2 for AGX Orin, Orin NX and Orin Nano. Its 36.x archive lists AGX Orin Industrial separately. Check the carrier BSP and package set for the image you will ship. |
 
-Keep clock profile, flash image and application runtime together. For related module-level release and power checks, see the {doc}`next-generation module archive <jetson-thor>`. [Jetson Linux module support archive](https://developer.nvidia.com/embedded/jetson-linux-archive)
+Keep clock profile, flash image and application runtime together. For a direct generational comparison covering power modes, memory bandwidth and FP4 vs. INT8 ratings, see {doc}`Jetson Orin vs. Jetson Thor </compare/jetson-orin-vs-thor>` and the {doc}`next-generation module archive <jetson-thor>`. [Jetson Linux module support archive](https://developer.nvidia.com/embedded/jetson-linux-archive)

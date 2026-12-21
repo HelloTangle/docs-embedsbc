@@ -163,6 +163,8 @@ Key Stone K3 <spacemit/k3>
 | Recording to NVMe | {doc}`RK3588 vs. RK3588S </compare/rk3588-vs-rk3588s>` | Can a single Gen2 lane sustain the stored pixel format? |
 | Multimedia and expansion | {doc}`RK3588 vs. RK3576 </compare/rk3588-vs-rk3576>` | Map the display, storage and PCIe routes. |
 | Media throughput vs. industrial real-time | {doc}`RK3588 vs. i.MX 95 </compare/rk3588-vs-imx95>` | Decide between 64-bit bus / PCIe 3.0 ×4 and ECC / TSN / Cortex-M partitioning. |
+| Edge CUDA vs. physical AI / VLMs | {doc}`Jetson Orin vs. Jetson Thor </compare/jetson-orin-vs-thor>` | Check power envelope (sub-40 W vs. 40–130 W), memory capacity and FP4 vs. INT8 precision. |
+| Pi 5 / CM5 ecosystem vs. integrated NPU | {doc}`BCM2712 vs. RK3588S </compare/bcm2712-vs-rk3588s>` | Compare external PCIe Gen2 ×1 sharing against on-die 6 TOPS NPU and dual Combo PHYs. |
 
 For a different workload, browse {doc}`all platform comparisons </compare/index>`.
 

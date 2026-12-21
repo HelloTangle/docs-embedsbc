@@ -13,6 +13,14 @@ Shortlist the **Rockchip RK3588** when the product depends on high-throughput mu
 
 Both SoCs target edge vision and compute, yet they optimize for different bottlenecks. Screen on hard architectural constraints—real-time partitioning, ECC memory, PCIe lane count and codec profiles—before running model benchmarks.
 
+```{figure} https://cdn.embedsbc.com/docs/knowledge/compare/rk3588-vs-imx95/architecture-tradeoffs.webp
+:alt: RK3588 combines four Cortex-A76 and four Cortex-A55 cores with 64-bit LPDDR and PCIe 3.0 x4 for media and NVMe throughput, while i.MX 95 pairs Cortex-A55 with Cortex-M7/M33 real-time cores, 32-bit inline ECC and TSN/10 GbE for industrial partitioning.
+:class: engineering-diagram
+:target: https://cdn.embedsbc.com/docs/knowledge/compare/rk3588-vs-imx95/architecture-tradeoffs.webp
+
+Primary architectural divergence: RK3588 optimizes for memory width, PCIe 3.0 lanes and 8K media, whereas i.MX 95 prioritizes real-time MCU domains, inline ECC and industrial TSN/10 GbE networking.
+```
+
 ## Screen on the hard requirements first
 
 | Design question | RK3588 | i.MX 95 | What decides the shortlist |
@@ -21,7 +29,7 @@ Both SoCs target edge vision and compute, yet they optimize for different bottle
 | Need inline ECC on DRAM? | 64-bit LPDDR4/4X/5 (four 16-bit channels) | 32-bit LPDDR5 or LPDDR4X with inline ECC | Choose RK3588 for wider raw memory bandwidth; choose i.MX 95 when industrial or medical specs mandate ECC. |
 | Need PCIe 3.0 ×4 NVMe or multiple SSDs? | Four PCIe 3.0 lanes (×4, 2 × ×2 or 4 × ×1) plus three PCIe 2.0 / SATA 3.0 combo ports | Two PCIe Gen3 ×1 (19 × 19 mm) or one PCIe Gen3 ×1 (15 × 15 mm) | Choose RK3588 for high-bandwidth NVMe arrays or multi-lane PCIe accelerators. |
 | Need industrial TSN or 10 GbE? | Two RGMII interfaces | Two GbE controllers with TSN; 10 GbE on 19 × 19 mm enabled SKUs; CAN FD | Choose i.MX 95 when synchronized Ethernet or native CAN FD is required without bridge chips. |
-| Need 8K video codecs or HDMI input? | 8K60 H.265/VP9 decode, 8K30 encode, 4K60 AV1 decode, HDMI 2.0 input | Two 4-lane MIPI CSI-2 (one shared with DSI), ISP and LVDS display | Choose RK3588 for multi-stream NVR, signage or HDMI capture workloads. |
+| Need 8K video codecs or HDMI input? | 8K60 H.265/VP9 decode, 8K30 encode, 4K60 AV1 decode, HDMI 2.0 input | Video processing block without documented 8K codec targets or native HDMI input; camera-centric MIPI CSI-2 + ISP | Choose RK3588 for multi-stream NVR, 8K signage or HDMI capture workloads. |
 
 ## SoC specifications
 
@@ -52,6 +60,9 @@ The specifications below are drawn from the published vendor data sheets. Confir
 * - Camera & display
   - Multi-lane MIPI CSI-2, DVP, HDMI 2.0 in (4K60); HDMI 2.1 / eDP, MIPI DSI, DP over USB-C
   - Two 4-lane MIPI CSI-2 (one shared with DSI), ISP, LVDS display (SKU-dependent)
+* - Graphics & video
+  - Mali-G610 MC4, 2D engine; 8K60 H.265/VP9 decode, 8K30 H.264/H.265 encode, 4K60 AV1 decode
+  - Integrated graphics and video processing blocks (confirm exact codec profiles in NXP SKU docs; no native HDMI input)
 * - Networking & fieldbus
   - 2 × RGMII
   - 2 × GbE with TSN, optional 10 GbE (19 × 19 mm), CAN FD
@@ -70,10 +81,10 @@ i.MX 95 trades out-of-order Cortex-A76 performance and bus width for **determini
 
 ## Inference and software lifecycle
 
-Do not pick between the two solely on vendor TOPS ratings. Both toolchains have distinct operator coverage and quantization behavior:
+Do not pick between RK3588 and i.MX 95 solely on vendor TOPS ratings. Both toolchains have distinct operator coverage and quantization behavior:
 
-- **RK3588**: Convert the target model with RKNN-Toolkit2 (or verify upstream Linux Rocket and Mesa Teflon support if your product requires a mainline kernel) and check for host CPU fallback. See {doc}`the RK3588 mainline Linux matrix </guides/linux/rk3588-mainline-linux-support>`.
-- **i.MX 95**: Quantize supported operators to 8-bit through NXP's eIQ Neutron converter and pin the Yocto BSP release (such as `LF6.18.37_2.1.0`) to the exact silicon mask revision (Rev C vs. Rev D).
+- **RK3588**: Convert the target model with [RKNN-Toolkit2](https://github.com/airockchip/rknn-toolkit2) (or verify upstream Linux [Rocket](https://docs.kernel.org/accel/rocket/index.html) and [Mesa Teflon](https://docs.mesa3d.org/teflon.html) support if your product requires a mainline kernel) and check for host CPU fallback. See {doc}`the RK3588 mainline Linux matrix </guides/linux/rk3588-mainline-linux-support>`.
+- **i.MX 95**: Quantize supported operators to 8-bit through NXP's eIQ Neutron converter and pin the [NXP i.MX Linux BSP](https://www.nxp.com/design/design-center/software/embedded-software/i-mx-software/embedded-linux-for-i-mx-applications-processors:IMXLINUX) (such as `LF6.18.37_2.1.0`) to the exact silicon mask revision—Rev C (B0) vs. Rev D (B1).
 
 On both platforms, size peak memory across model startup and steady streaming using the {ref}`Edge AI RAM budget calculator <edge-ai-ram-budget>`, and verify operator placement with the {doc}`CPU fallback diagnosis guide </guides/edge-ai/diagnose-cpu-fallback-edge-inference>`.
 
@@ -81,9 +92,9 @@ On both platforms, size peak memory across model startup and steady streaming us
 
 | Target product | First candidate | Verification gate before design-in |
 | --- | --- | --- |
-| Multi-camera 4K NVR or edge AI box with NVMe | RK3588 | Confirm negotiated PCIe `LnkSta`, simultaneous capture/encode frame retention and sustained thermal clocks. |
-| Industrial vision gateway with TSN / CAN FD and ECC | i.MX 95 (19 × 19 mm) | Confirm SKU feature matrix, CSI/DSI pin sharing on the SoM connector, and TSN/PTP timing under load. |
-| Compact HMI with dual cameras and real-time control | i.MX 95 | Trace both CSI lane groups and display signals on the carrier schematic; validate Cortex-M to Linux IPC recovery. |
+| Multi-camera 4K NVR or edge AI box with NVMe | RK3588 | Confirm negotiated PCIe `LnkSta` via `lspci -vv`, simultaneous capture/encode frame retention and sustained thermal clocks. |
+| Industrial vision gateway with TSN / CAN FD and ECC | i.MX 95 (19 × 19 mm) | Confirm SKU feature matrix, verify CSI/DSI pin sharing on the SoM connector, and test TSN/PTP timestamping (`ethtool -T`, `ptp4l`) under load. |
+| Compact HMI with dual cameras and real-time control | i.MX 95 | Trace both CSI lane groups and display signals on the carrier schematic, inspect V4L2 routing with `media-ctl -p`, and validate Cortex-M to Linux IPC recovery. |
 | High-resolution multi-display media player | RK3588 | Qualify exact codec profile, bit depth and frame rate with the {doc}`hardware video decoding guide </guides/linux/verify-hardware-video-decoding>`. |
 
 ## Next steps
