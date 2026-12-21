@@ -17,6 +17,7 @@ Learn the engineering concepts that affect embedded platform selection and deplo
 | Can the panel finish a line on time? | {ref}`Display bandwidth <display-calculator>` | Panel timing and transmit rate |
 | Can one PCIe uplink carry the traffic? | {ref}`PCIe bandwidth <pcie-budget>` | Negotiated generation, width and payload in each direction |
 | Can every device be polled before the next scan? | {ref}`Modbus RTU scan time <modbus-scan>` | Serial settings, response delays and timeouts |
+| Does the model fit during startup and steady run? | {ref}`Edge AI RAM budget <edge-ai-ram-budget>` | Actual `MemAvailable`, cgroup `memory.peak` and device heaps |
 
 Follow the {doc}`dual 1080p60 example <linux/dual-camera-bandwidth>` to size one camera system from the sensor link to the display.
 

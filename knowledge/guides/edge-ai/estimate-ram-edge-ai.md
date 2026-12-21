@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-19"
+content_updated: "2026-12-21"
 ---
 
 # How to Estimate RAM Requirements for Edge AI
@@ -18,6 +18,60 @@ Size RAM for the largest set of allocations that must exist **at the same time**
 
 Example allocation lifetimes. Starting capture after the loader releases its temporary workspace saves 200 MiB at the peak.
 ~~~
+
+(edge-ai-ram-budget)=
+## Edge AI RAM budget calculator
+
+Enter the model parameter count, stored bit width, runtime packing overhead and concurrent system allocations in MiB. The calculator separates **staggered peak** (maximum of startup or steady inference) from **overlapped peak** (loading while capture and inference are already active).
+
+~~~{raw} html
+<form id="edge-ai-ram" class="engineering-budget" hidden>
+  <div class="db-head">
+    <strong>Edge AI peak RAM budget</strong>
+    <div>
+      <button type="button" data-example="vision">50M INT8 vision (1 GiB)</button>
+      <button type="button" data-example="slm">1.5B INT4 SLM (4 GiB)</button>
+    </div>
+  </div>
+  <fieldset>
+    <legend>Model weights</legend>
+    <div class="db-grid">
+      <label>Parameters (millions)<input name="params" type="number" min="0" step="any" value="50" required></label>
+      <label>Stored precision
+        <select name="bits">
+          <option value="4">INT4 · 4 bits/param</option>
+          <option value="8" selected>INT8 · 8 bits/param</option>
+          <option value="16">FP16 / BF16 · 16 bits/param</option>
+          <option value="32">FP32 · 32 bits/param</option>
+        </select>
+      </label>
+      <label>Packing &amp; metadata overhead (%)<input name="overhead" type="number" min="0" step="any" value="68" required></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>System, loader and streaming allocations (MiB)</legend>
+    <div class="db-grid">
+      <label>OS &amp; services<input name="os" type="number" min="0" step="any" value="320" required></label>
+      <label>Runtime &amp; device heaps<input name="runtime" type="number" min="0" step="any" value="180" required></label>
+      <label>Loader scratch<input name="loader" type="number" min="0" step="any" value="240" required></label>
+      <label>Activations / KV cache<input name="activations" type="number" min="0" step="any" value="152" required></label>
+      <label>Camera &amp; display pools<input name="buffers" type="number" min="0" step="any" value="48" required></label>
+      <label>Usable system RAM<input name="usable" type="number" min="1" step="any" value="1024" required></label>
+    </div>
+  </fieldset>
+  <div class="db-results" aria-live="polite" aria-atomic="true">
+    <dl class="db-grid">
+      <div><dt>Packed weights</dt><dd data-value="weights"></dd></div>
+      <div><dt>Staggered peak</dt><dd data-value="staggered"></dd></div>
+      <div><dt>Overlapped peak</dt><dd data-value="overlapped"></dd></div>
+      <div><dt>Staggered headroom</dt><dd data-value="headroom"></dd></div>
+    </dl>
+    <p class="db-status"></p>
+  </div>
+</form>
+~~~
+
+The 50M INT8 vision preset mirrors the table below (~80 MiB packed weights at 68% packing/metadata overhead over 47.7 MiB raw weights). The 1.5B INT4 SLM preset models a compact 4-bit language model with a 512 MiB KV-cache and activation arena on a 4 GiB board (~3,800 MiB usable after firmware and reserved heaps).
 
 ## Calculate the persistent allocation
 

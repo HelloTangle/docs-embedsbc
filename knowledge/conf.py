@@ -22,6 +22,7 @@ html_theme_options = {
 
 
 CALCULATORS = {
+    'guides/edge-ai/estimate-ram-edge-ai': 'edge-ai-ram.js',
     'guides/linux/pcie-bandwidth-embedded-ai': 'pcie-bandwidth.js',
     'compare/modbus-rtu-vs-tcp': 'modbus-poll.js',
     'guides/linux/calculate-display-bandwidth': 'display-bandwidth.js',

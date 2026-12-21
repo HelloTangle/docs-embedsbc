@@ -161,8 +161,8 @@ Key Stone K3 <spacemit/k3>
 | Multi-camera inference | {doc}`AM67A vs. AM68A vs. AM69A </compare/am67a-vs-am68a-vs-am69a>` | Count simultaneous ISP outputs and model inputs. |
 | Camera and display | {doc}`Genio 520 vs. 720 </compare/genio-520-vs-720>` | Check sensor mode, preview and encoding together. |
 | Recording to NVMe | {doc}`RK3588 vs. RK3588S </compare/rk3588-vs-rk3588s>` | Can a single Gen2 lane sustain the stored pixel format? |
-
 | Multimedia and expansion | {doc}`RK3588 vs. RK3576 </compare/rk3588-vs-rk3576>` | Map the display, storage and PCIe routes. |
+| Media throughput vs. industrial real-time | {doc}`RK3588 vs. i.MX 95 </compare/rk3588-vs-imx95>` | Decide between 64-bit bus / PCIe 3.0 ×4 and ECC / TSN / Cortex-M partitioning. |
 
 For a different workload, browse {doc}`all platform comparisons </compare/index>`.
 
@@ -181,6 +181,5 @@ For a different workload, browse {doc}`all platform comparisons </compare/index>
 ## Recently added
 
 - {doc}`Rockchip RK3588S <rockchip/rk3588s>` for compact camera and display systems. Check the two shared PHYs before routing NVMe and USB.
-
 - {doc}`Rockchip RK3506 <rockchip/rk3506>` for industrial panels and dual RMII.
 - Allwinner {doc}`T507 <allwinner/t507>` for camera terminals, {doc}`H616 <allwinner/h616>` for playback and {doc}`R128 <allwinner/r128>` for wireless audio.

@@ -68,6 +68,7 @@ Engineering calculators
      <a href="guides/linux/calculate-display-bandwidth.html#display-calculator">Display bandwidth</a>
      <a href="guides/linux/pcie-bandwidth-embedded-ai.html#pcie-budget">PCIe bandwidth</a>
      <a href="compare/modbus-rtu-vs-tcp.html#modbus-scan">Modbus scan time</a>
+     <a href="guides/edge-ai/estimate-ram-edge-ai.html#edge-ai-ram-budget">Edge AI RAM budget</a>
    </nav>
 
 Latest Tech Insights
