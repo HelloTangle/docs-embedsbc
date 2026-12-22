@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-21"
+content_updated: "2026-12-22"
 ---
 
 # How to Check eMMC Health on Linux
@@ -75,6 +75,18 @@ Replace the example device with the verified eMMC on your board. Use the whole d
 | Pre-EOL information | `0x01` is normal, `0x02` is warning, and `0x03` is urgent where defined. `0x00` is undefined. These states describe the device's reserved-block usage and should be tracked independently of the A/B bands. |
 | Host writes | Use device statistics over a known interval to relate wear changes to your workload. Host writes do not reveal internal NAND write amplification. |
 | Storage errors | Collect kernel I/O errors and application integrity failures as separate evidence. Health bands can stay unchanged while other faults occur. |
+
+### What if the eMMC indicators disagree?
+
+Read each byte in context. For example, `0x03` in a lifetime field means an estimated 20–30% used under the standard encoding. The same byte in `PRE_EOL_INFO` means urgent. Verify the raw field names before scheduling service. [EXT_CSD field decoder](https://kernel.googlesource.com/pub/scm/utils/mmc/mmc-utils/+/c6692d5f9bf1ab6fbf5694a0b61477621cc4d016/mmc_cmds.c)
+
+| Observation | Interpretation and next step |
+| --- | --- |
+| A stays at `0x02` while pre-EOL rises to `0x02` | The reserve block warning warrants a repeat read, a recovery check and a review of storage errors even though the wear band stayed constant. |
+| A reaches `0x0A` or `0x0B` with normal pre-EOL | The reported band is 90–100% used or the estimate has been exceeded. Review replacement readiness independently of the reserve status. |
+| B reads `0x00` or a previously high value drops after a repair | Mark an undefined field as unknown. Compare the part identity and firmware before continuing the trend. |
+
+Save the raw bytes in the {download}`flash health log <templates/flash-health-log.csv>`. If a hardware revision replaces eMMC with UFS, start a separate series using the {doc}`UFS health descriptor <ufs-health-on-linux>`.
 
 ## Read a sample and calculate host writes
 

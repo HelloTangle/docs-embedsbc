@@ -1,0 +1,1 @@
+timestamp_utc,physical_device_id,firmware,boot_id,storage_type,logical_unit,block_device,health_source,lifetime_a_raw,lifetime_b_raw,pre_eol_raw,sectors_written_512B,read_error,io_errors_or_resets,recovery_status,maintenance_action

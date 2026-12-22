@@ -89,6 +89,7 @@ linux/pcie-bandwidth-embedded-ai
 storage/nvme-not-detected-linux
 storage/rock-5b-nvme-boot
 storage/emmc-health-on-linux
+storage/ufs-health-on-linux
 storage/emmc-power-loss-recovery
 ```
 

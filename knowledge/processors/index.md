@@ -131,6 +131,7 @@ Exynos Auto V920 <samsung/exynos-auto-v920>
 :maxdepth: 1
 
 A733 <allwinner/a733>
+A527 <allwinner/a527>
 A523 <allwinner/a523>
 T536 <allwinner/t536>
 T527 <allwinner/t527>
@@ -172,6 +173,7 @@ For a different workload, browse {doc}`all platform comparisons </compare/index>
 
 | Design | Processor profiles | Compare or verify |
 | --- | --- | --- |
+| Two Ethernet links and a display | {doc}`A527 <allwinner/a527>`, {doc}`A733 <allwinner/a733>` | {doc}`Internal eDP or external HDMI </compare/a527-vs-a733>` |
 | Display and local inference | {doc}`A523 <allwinner/a523>`, {doc}`A733 <allwinner/a733>` | {doc}`Panel and accelerator choices </compare/a523-vs-a733>` |
 | Industrial control | {doc}`T527 <allwinner/t527>`, {doc}`T536 <allwinner/t536>` | {doc}`Fieldbus and MCU requirements </compare/t527-vs-t536>` |
 | Linux panels | {doc}`T113 <allwinner/t113>`, {doc}`D1 <allwinner/d1>` | {doc}`Arm and RISC-V migration </compare/t113-vs-d1>` |
@@ -182,6 +184,7 @@ For a different workload, browse {doc}`all platform comparisons </compare/index>
 
 ## Recently added
 
+- {doc}`Allwinner A527 <allwinner/a527>` for networked displays. Check CPU speed grades, Ethernet PHYs and panel routing.
 - {doc}`Rockchip RK3588S <rockchip/rk3588s>` for compact camera and display systems. Check the two shared PHYs before routing NVMe and USB.
 - {doc}`Rockchip RK3506 <rockchip/rk3506>` for industrial panels and dual RMII.
 - Allwinner {doc}`T507 <allwinner/t507>` for camera terminals, {doc}`H616 <allwinner/h616>` for playback and {doc}`R128 <allwinner/r128>` for wireless audio.

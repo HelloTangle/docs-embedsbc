@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-20"
+content_updated: "2026-12-22"
 ---
 
 # eMMC vs. NVMe for Embedded Linux Storage
@@ -28,6 +28,14 @@ Qualify the complete path from firmware and Linux to the filesystem and storage 
 | Field replacement | Plan how the unit is repaired or replaced if storage is soldered. | Confirm physical access, supported replacements and how they are provisioned. | Timed recovery using the planned parts and procedure. |
 
 A faster interface gives little evidence about how quickly a device can acknowledge a durable write. Filesystem synchronization and block-device cache handling are separate layers. [Linux write-back cache control](https://docs.kernel.org/block/writeback_cache_control.html) · [NVM Express specifications](https://nvmexpress.org/specifications/)
+
+## When should UFS join the shortlist?
+
+Consider Universal Flash Storage (UFS) if the design allows soldered storage, the eMMC candidate misses the measured write deadline and the PCIe route is needed elsewhere. First confirm that the SoC exposes a UFS host and that the board routes it to a fitted device. Changing the storage interface can affect boot firmware, recovery tooling and early kernel support.
+
+For a recorder, replay the same burst at the same fill level. Record the longest interval without a completed write, the maximum queued bytes and the time to drain the queue. Then boot the recovery image and confirm that it can identify the intended logical unit. A fast application image can still leave the service team unable to restore the device.
+
+Use the {doc}`Linux UFS health check </guides/storage/ufs-health-on-linux>` for the installed device. Keep the health descriptor, measured write stalls and endurance estimate as separate evidence.
 
 ## Run both candidates against the same gate
 
