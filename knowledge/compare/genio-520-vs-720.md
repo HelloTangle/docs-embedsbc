@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-23"
 ---
 
 # MediaTek Genio 520 vs. 720 for Embedded Cameras
@@ -37,6 +37,14 @@ Two CSI inputs give you two transport interfaces. The number of streams your pro
 | Two processed 16 MP streams at 30 fps | MediaTek lists this dual-camera ISP mode for the 720. The published 520 ISP specification lists one 16 MP stream at 30 fps | On the 720, verify both sensors, lane assignments, tuning profiles and ISP outputs together. Repeat while the required display, encoder or inference workload is active |
 
 If the raw diagnostic feed is required, set its minimum resolution and frame rate before evaluating the 520. Testing a low-rate raw feed and later increasing it can change receiver and memory load. Record these targets alongside the processed stream's acceptance criteria. [MediaTek Genio 520 specifications](https://genio.mediatek.com/genio-520) · [MediaTek Genio 720 specifications](https://genio.mediatek.com/genio-720)
+
+## Do two low-resolution cameras fit one ISP?
+
+Two 1920 × 1080 cameras at 30 fps produce **124.416 million active pixels per second**. That is below the 480 million pixels per second implied by a single 16 MP30 stream. The arithmetic says nothing about the number of independent exposure loops, tuning contexts or simultaneous output queues.
+
+For two Bayer sensors, disable automatic exposure during an identification test and change one sensor at a time. Then restore the intended controls and expose one scene to a brightness change. Verify the responding stream, its frame IDs and the continuity of the other feed. For a second camera delivering YUV from an external ISP, confirm the BSP can route that stream alongside the first processed output.
+
+If an existing 510 design already processes both sensors, compare the {doc}`510 and 520 migration paths <genio-510-vs-520>` before moving to a single ISP.
 
 ## Qualify one carrier with two variants
 

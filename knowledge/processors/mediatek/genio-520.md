@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-23"
 soc_updated: "2026-11-30"
 soc_summary: Cortex-A78 and Cortex-A55, a single ISP, and a 9-TOPS NPU for embedded IoT.
 ---
@@ -8,10 +8,20 @@ soc_summary: Cortex-A78 and Cortex-A55, a single ISP, and a 9-TOPS NPU for embed
 
 ```{eval-rst}
 .. meta::
-   :description: MediaTek Genio 520 MT8371 specifications, official block diagram, CPU bins, camera limits and comparison with Genio 720.
+   :description: Find Genio 520 (MT8371) specifications and the block diagram. Compare MT8370 and MT8371LV pinouts, memory options, single ISP limits and NPU performance.
 ```
 
 The Genio 520 (MT8371) is a 6 nm embedded IoT SoC with eight Arm CPU cores, a Mali GPU and an eighth-generation MediaTek NPU. MediaTek specifies **9 TOPS for the NPU** and **up to 10 TOPS for the platform**. The single ISP is the main constraint for camera designs weighing the 520 against the pin-compatible 720.
+
+## Which Genio chip is MT8371?
+
+The [Genio 520 product page](https://genio.mediatek.com/genio-520) identifies the processor as **MT8371**. The suffix matters when approving a substitute.
+
+| Marking or document entry | What to check |
+| --- | --- |
+| MT8370 | This is {doc}`Genio 510 <genio-510>`. Its footprint differs from the 520. Review the {doc}`510 to 520 migration checklist </compare/genio-510-vs-520>` before changing the board. |
+| MT8371LV | This is {doc}`Genio 420 <genio-420>`. It shares the 520 pinout and lists a 6.2 TOPS NPU. |
+| MT8371 in a Linux support table | [IoT Yocto v26.0](https://genio.mediatek.com/doc/iot-yocto/latest/sw/yocto/release-notes/iot-yocto-v26.0-release-note.html) groups 420 and 520 under MT8371. Match the physical ordering code to the assembly record before reporting a benchmark. |
 
 ## Specifications
 

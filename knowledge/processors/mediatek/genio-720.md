@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-13"
+content_updated: "2026-12-23"
 soc_updated: "2026-11-30"
 soc_summary: Cortex-A78 and Cortex-A55, dual ISPs, and a 9-TOPS NPU for embedded IoT.
 ---
@@ -8,7 +8,7 @@ soc_summary: Cortex-A78 and Cortex-A55, dual ISPs, and a 9-TOPS NPU for embedded
 
 ```{eval-rst}
 .. meta::
-   :description: MediaTek Genio 720 MT8391 specifications, official block diagram, CPU bins, camera limits and comparison with Genio 520.
+   :description: Check MediaTek Genio 720 (MT8391) specifications and block diagram, compare the Genio 700 pinout and verify dual 16 MP camera paths on Linux.
 ```
 
 The Genio 720 (MT8391) is a 6 nm embedded IoT SoC with eight Arm CPU cores, a Mali GPU and an eighth-generation MediaTek NPU. MediaTek specifies **9 TOPS for the NPU** and **up to 10 TOPS for the platform**. Two ISPs distinguish the 720 from the pin-compatible 520 when both camera streams need image processing.
@@ -46,6 +46,14 @@ The Genio 720 (MT8391) is a 6 nm embedded IoT SoC with eight Arm CPU cores, a Ma
 
 Genio 720 functional blocks and interfaces. Source: [MediaTek Genio 720 product page](https://genio.mediatek.com/genio-720). The diagram also shows companion connectivity components.
 ```
+
+## Can Genio 720 replace Genio 700 on the same board?
+
+**Genio 700 (MT8390) and 720 (MT8391) require different chip footprints.** The [Genio 700 FAQ](https://genio.mediatek.com/genio-700) explicitly rules out a pin-for-pin substitution. A module-based design needs a separate connector review.
+
+Both parts list two ISPs and a dual 16 MP30 mode. The larger differences for a camera terminal may appear elsewhere. The {doc}`700 <genio-700>` lists 4K60 plus 4K30 for dual display, while the [720 specifications](https://genio.mediatek.com/genio-720) list two 2.5K60 outputs. Check both installed screens before carrying a dual-4K requirement into the redesign.
+
+For an inference comparison, the [v26.0 Yocto release notes](https://genio.mediatek.com/doc/iot-yocto/latest/sw/yocto/release-notes/iot-yocto-v26.0-release-note.html) list ONNX Runtime NPU acceleration on the 720 and CPU execution on the 700. Save the actual execution provider and operator assignments with each result. A runtime change alone can alter the benchmark.
 
 ## Genio 720 vs. Genio 520
 

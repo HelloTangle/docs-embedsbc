@@ -59,6 +59,7 @@ h616-vs-h618
 cpu-vs-gpu-vs-npu-embedded-inference
 lpddr4x-vs-lpddr5-vs-lpddr5x
 industrial-hmi-platform-selection
+genio-510-vs-520
 genio-420-vs-520-vs-720
 am625-vs-am67a
 imx93-vs-imx95

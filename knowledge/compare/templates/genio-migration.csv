@@ -1,0 +1,15 @@
+Review item,Requirement,Current assembly,Proposed assembly,Evidence or test,Acceptance limit,Observed result,Owner,Status
+Processor and package,Full order code and temperature grade,,,Assembly list and footprint drawing,,,,Open
+Module and carrier,Connector pinout and clearance if applicable,,,Compare power pins and signal assignments,,,,Open
+Power and reset,Cold boot and resume,,,Record rail sequence and reset release,,,,Open
+Memory,Capacity and active width,,,Check memory initialization and peak allocation,,,,Open
+Boot storage,Normal boot and recovery,,,Verify boot and restore on fitted medium,,,,Open
+Panel,Link count and lane rate,,,Confirm input mode and test the active timings,,,,Open
+Camera A,Required processed stream,,,Verify sensor mode and output frame IDs,,,,Open
+Camera B,Processed or diagnostic path,,,Test simultaneous capture and separate exposure control if needed,,,,Open
+Recording,Retained frames and timestamps,,,Decode both recordings during inference,,,,Open
+Software,Build configuration and driver access,,,Record BSP revision and available ISP components,,,,Open
+Model,Accuracy and execution provider,,,Replay fixed inputs and log graph placement,,,,Open
+Latency,Capture to application output,,,Measure p95 during sustained recording and preview,,,,Open
+One-time costs,Design and qualification effort,,,Use engineering rates and prototype quotes,,,,Open
+Recurring costs,Complete assembled unit,,,Compare matched volume and currency quotes,,,,Open

@@ -76,9 +76,11 @@ Dragonwing IQ10 <qualcomm/dragonwing-iq10>
 :caption: MediaTek
 :maxdepth: 1
 
-Genio 720 <mediatek/genio-720>
-Genio 520 <mediatek/genio-520>
-Genio 420 <mediatek/genio-420>
+Genio 720 (MT8391) <mediatek/genio-720>
+Genio 520 (MT8371) <mediatek/genio-520>
+Genio 420 (MT8371LV) <mediatek/genio-420>
+Genio 700 (MT8390) <mediatek/genio-700>
+Genio 510 (MT8370) <mediatek/genio-510>
 Genio 360P <mediatek/genio-360p>
 Genio 360 <mediatek/genio-360>
 Genio Pro 5100 <mediatek/genio-pro-5100>
@@ -160,6 +162,7 @@ Key Stone K3 <spacemit/k3>
 | Gateway with storage | {doc}`T527 vs. RK3568 </compare/t527-vs-rk3568>` | Can the storage link and network ports operate together? |
 | Operator panel | {doc}`RK3506 vs. T113-S3 </compare/rk3506-vs-t113-s3>` | Trace the panel and both Ethernet paths to the carrier. |
 | Multi-camera inference | {doc}`AM67A vs. AM68A vs. AM69A </compare/am67a-vs-am68a-vs-am69a>` | Count simultaneous ISP outputs and model inputs. |
+| Reusing a Genio layout | {doc}`Genio 510 vs. 520 </compare/genio-510-vs-520>` | Check chip footprint, panel link count and Linux ISP access. |
 | Camera and display | {doc}`Genio 520 vs. 720 </compare/genio-520-vs-720>` | Check sensor mode, preview and encoding together. |
 | Recording to NVMe | {doc}`RK3588 vs. RK3588S </compare/rk3588-vs-rk3588s>` | Can a single Gen2 lane sustain the stored pixel format? |
 | Multimedia and expansion | {doc}`RK3588 vs. RK3576 </compare/rk3588-vs-rk3576>` | Map the display, storage and PCIe routes. |
@@ -184,6 +187,7 @@ For a different workload, browse {doc}`all platform comparisons </compare/index>
 
 ## Recently added
 
+- MediaTek {doc}`Genio 510 <mediatek/genio-510>` and {doc}`Genio 700 <mediatek/genio-700>` for dual-camera and dual-display designs.
 - {doc}`Allwinner A527 <allwinner/a527>` for networked displays. Check CPU speed grades, Ethernet PHYs and panel routing.
 - {doc}`Rockchip RK3588S <rockchip/rk3588s>` for compact camera and display systems. Check the two shared PHYs before routing NVMe and USB.
 - {doc}`Rockchip RK3506 <rockchip/rk3506>` for industrial panels and dual RMII.
