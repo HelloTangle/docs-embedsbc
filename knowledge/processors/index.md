@@ -171,6 +171,8 @@ Key Stone K3 <spacemit/k3>
 | Media throughput vs. industrial real-time | {doc}`RK3588 vs. i.MX 95 </compare/rk3588-vs-imx95>` | Decide between 64-bit bus / PCIe 3.0 ×4 and ECC / TSN / Cortex-M partitioning. |
 | Edge CUDA vs. physical AI / VLMs | {doc}`Jetson Orin vs. Jetson Thor </compare/jetson-orin-vs-thor>` | Check power envelope (sub-40 W vs. 40–130 W), memory capacity and FP4 vs. INT8 precision. |
 | Pi 5 / CM5 ecosystem vs. integrated NPU | {doc}`BCM2712 vs. RK3588S </compare/bcm2712-vs-rk3588s>` | Compare external PCIe Gen2 ×1 sharing against on-die 6 TOPS NPU and dual Combo PHYs. |
+| Onboard 8K codecs vs. CUDA / TensorRT | {doc}`RK3588 vs. Jetson Orin </compare/rk3588-vs-jetson-orin>` | Check whether hardware video encode and PCIe 3.0 ×4 outweigh CUDA operator coverage. |
+| Entry industrial NPU vs. dual-1080p HMI / PRU | {doc}`i.MX 93 vs. TI AM62x </compare/imx93-vs-am62x>` | Verify 9352 Ethos-U65 NPU against AM625 3D GPU, triple CAN FD and feature-code C PRUs. |
 
 For a different workload, browse {doc}`all platform comparisons </compare/index>`.
 

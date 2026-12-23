@@ -162,4 +162,4 @@ For an industrial design that specifically requires an integrated inference acce
 | Programmable control | Verify the feature code and MCU or PRU ownership of the required peripheral, pins and interrupts. |
 | Shared I/O | Confirm the complete pin-mux plan with the required interfaces in use at the same time. Run the combined acceptance tests on the production image. |
 
-For a system-level choice between display work and a dedicated vision pipeline, see the {doc}`display-versus-vision comparison </compare/am625-vs-am67a>`.
+For a system-level choice between display work and a dedicated vision pipeline, see the {doc}`display-versus-vision comparison </compare/am625-vs-am67a>`, or compare entry-tier industrial options in {doc}`i.MX 93 vs. TI AM62x </compare/imx93-vs-am62x>`.

@@ -1277,6 +1277,18 @@ def main(staging_directory, endpoint):
                 ("RK3588S (single SoC)", ("4xA76 / A55", "64-bit LPDDR", "6 TOPS NPU"), "On-die NPU leaves PHY0/PHY2 for storage or USB 3."),
             ),
         )),
+        ("knowledge/compare/rk3588-vs-jetson-orin/architecture-paths.webp", partial(
+            render_comparison_paths, title_text="RK3588 vs. Jetson Orin", paths=(
+                ("RK3588 (6 TOPS NPU)", ("4xA76 / A55", "8K H.265 / AV1", "PCIe 3.0 x4"), "64-bit LPDDR and onboard 8K codecs."),
+                ("Jetson Orin (CUDA)", ("Ampere GPU", "34-275 TOPS", "TensorRT SDK"), "Orin Nano uses SW encode; NX/AGX add HW."),
+            ),
+        )),
+        ("knowledge/compare/imx93-vs-am62x/architecture-paths.webp", partial(
+            render_comparison_paths, title_text="i.MX 93 vs. TI AM62x", paths=(
+                ("NXP i.MX 93 (9352)", ("2xA55 + M33", "Ethos-U65", "16b ECC + TSN"), "Check 9352 vs. 9332 for NPU; EdgeLock."),
+                ("TI AM62x (623 / 625)", ("4xA53 + M4F", "3D GPU / PRU", "Dual 1080p60"), "AM625 adds 3D GPU; code C adds PRUs."),
+            ),
+        )),
         (BSP_FIGURE, render_bsp_figure),
         (DEVICE_TREE_FIGURE, render_device_tree_figure),
         (IMX_COMPARISON_FIGURE, render_imx_comparison_figure),
