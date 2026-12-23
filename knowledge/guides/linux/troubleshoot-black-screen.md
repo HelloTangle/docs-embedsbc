@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-19"
+content_updated: "2026-12-23"
 ---
 
 # How to Troubleshoot a Black Screen on Embedded Linux
@@ -81,6 +81,8 @@ If illumination is present, check DSI sleep-exit commands and reset delays, LVDS
 For example, a panel shows the boot logo and desktop but goes dark after suspend. If the same mode and plane return and a faint moving clock remains visible, compare backlight enable timing before changing the pixel clock. If the clock freezes, examine scanout and panel reinitialization as well.
 
 Record the first visible frame time, selected mode and error count across cold boot, warm reboot and repeated resume. Keep a passing and failing trace from the same hardware. A successful reboot alone leaves the original resume fault unresolved.
+
+After the image returns, check whether the first tap wakes the backlight, triggers the control, or does both. Record the expected behavior before testing. If the panel lights up but the control seems frozen, compare the {doc}`first and second tap after wake <measure-touch-to-display-latency>` with the input event log.
 
 ## Sources
 

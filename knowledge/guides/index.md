@@ -85,6 +85,7 @@ linux/linux-hardware-watchdog
 linux/sbc-thermal-throttling
 linux/embedded-soc-io-planning
 linux/calculate-display-bandwidth
+linux/measure-touch-to-display-latency
 linux/pcie-bandwidth-embedded-ai
 storage/nvme-not-detected-linux
 storage/rock-5b-nvme-boot

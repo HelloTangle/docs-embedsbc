@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-19"
+content_updated: "2026-12-23"
 ---
 
 # Industrial HMI Platform Selection: Display, Control and Inference
@@ -48,6 +48,7 @@ Consider an HMI with one LVDS panel, periodic CAN FD traffic and a quantized ano
 | Gate | Pass evidence |
 | --- | --- |
 | Display | The panel reaches its specified timing, renders the production UI and recovers after blanking or wake. Check lane mapping, power sequencing and backlight control if the panel stays dark. |
+| Touch response | Replay the same taps during a full redraw and model execution. Compare {doc}`touch-to-display latency </guides/linux/measure-touch-to-display-latency>` and missing responses against separate limits. Score the first tap after wake separately. |
 | Fieldbus | A physical peer sees the required traffic. Measure missing frames, errors and worst-case loop jitter while the display and model are active. |
 | Model | Record accuracy, p95 end-to-end latency and whole-board power. Include preprocessing and any fallback in the timing. The result meets the target with the HMI and CAN workload active. |
 
@@ -58,6 +59,7 @@ If both approaches meet the requirements, compare software maintenance and the t
 | Failure under combined load | First diagnostic check |
 | --- | --- |
 | Panel is dark or the requested mode never becomes active | Check whether the display stack selected the expected connector and mode. Verify the panel enable, backlight control and lane mapping before changing application load. |
+| Touch highlight is late but the physical output is on time | Compare input delivery, event handler entry and frame submission under the same bus load. If only the full redraw adds delay, repeat with the changing region alone. |
 | Control misses deadlines while the display is active | Compare the loop and interrupt timestamps with a baseline without display traffic. Check peripheral ownership and distinguish bus errors from scheduling delay. |
 | Scoring p95 increases while accuracy holds | Compare end-to-end timing with the model profile. Look for queueing, CPU fallback and input or output transfers. |
 

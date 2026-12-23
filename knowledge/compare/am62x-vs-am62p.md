@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-19"
+content_updated: "2026-12-23"
 ---
 
 # AM62x vs. AM62P for Multi-Display HMI
@@ -31,7 +31,7 @@ TI uses AM62Px for the AM62P family. The final digits matter when a Linux applic
 | Video playback | Budget decoding for the chosen software path. | The four listed variants include video encode and decode hardware. Confirm stream format and driver support. |
 | DRAM interface | 16-bit DDR4 or LPDDR4 | 32-bit LPDDR4 |
 
-**Can a single screen justify AM62P?** Yes. A fixed DSI panel and a design that excludes a bridge are enough to change the decision. Verify the panel initialization sequence and driver before laying out the connector.
+**Can a single screen justify AM62P?** Yes, especially when a native DSI panel also needs hardware video decoding. For a single DSI status screen, first check whether the {doc}`AM62L display pipeline </processors/ti/am62l>` can handle the final image. For OLDI or DPI, use the {doc}`AM623 and AM625 variant table <am623-vs-am625>` to separate a GPU requirement from the panel connection.
 
 ## Does a three-screen layout fit the compositor?
 

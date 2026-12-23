@@ -1,14 +1,14 @@
 ---
-content_updated: "2026-12-19"
+content_updated: "2026-12-23"
 soc_updated: "2026-11-29"
 soc_summary: Sitara AM62x for HMI and industrial control, with Cortex-A53, Cortex-M4F, PRU, and part-dependent graphics.
 ---
 
-# Texas Instruments AM62x Sitara Processors
+# TI AM62x Sitara Processors (AM623 and AM625)
 
 ```{eval-rst}
 .. meta::
-   :description: TI AM62x SoM selection and specifications. Compare AM625 and AM623 graphics, trace display signals to the panel and verify Linux support.
+   :description: Check TI AM62x specifications, AM623 and AM625 variants, speed grades, memory and PRU options. Trace SoM display pins to the carrier and verify Linux support.
 ```
 
 The TI AM62x Sitara family combines Cortex-A53 application processing with a Cortex-M4F MCU and programmable real-time I/O. Its fit depends on the exact SKU: AM625 devices in TI's common datasheet include 3D graphics, while AM623 and AM620-Q1 devices in the same comparison do not include that graphics engine.
@@ -28,7 +28,7 @@ Start with the exact ordering code if display outputs, 3D graphics or programmab
 | Media and display | MIPI CSI-2 receiver and model-dependent display interfaces. TI documents dual 1080p60 operating points for applicable display configurations |
 | Industrial I/O | CAN FD, Gigabit Ethernet with TSN capability, USB 2.0, eMMC/SD, and serial flash options. Availability depends on pin multiplexing |
 
-[TI AM62x datasheet, SPRSP58C](https://www.ti.com/lit/ds/symlink/am625.pdf) · [AM625 product page](https://www.ti.com/product/AM625) · [AM623 product page](https://www.ti.com/product/AM623)
+[TI AM62x device comparison, Table 4-1](https://www.ti.com/lit/ds/symlink/am625.pdf#page=7) · [AM625 product page](https://www.ti.com/product/AM625) · [AM623 product page](https://www.ti.com/product/AM623)
 
 ## Architecture and official block diagram
 
@@ -94,7 +94,7 @@ TI describes different target uses for each AM62x part family in Sections 2 and 
 
 ## Choosing an AM62x device
 
-For a graphical HMI, begin with the exact AM625 ordering code and confirm display outputs, GPU userspace support, panel timing, and connector conversion. For a headless gateway, map the required functions against the AM623 part's feature table and pin multiplexing. A diagram of the family cannot show which signals can be enabled together on the chosen package.
+Both AM623 and AM625 can drive a panel through DPI or OLDI. Choose the rendering path first, then match the core count and PRU requirement to an orderable device in the {doc}`AM623 vs. AM625 selection table </compare/am623-vs-am625>`. For a headless gateway, start with the Ethernet, storage and control pin assignments.
 
 | Check before ordering | Datasheet detail | Where to check in SPRSP58C |
 | --- | --- | --- |
@@ -116,12 +116,13 @@ AM62x names the processor family. AM625 and AM623 identify different devices wit
 | Does the module expose the panel interface? | Compare the package pin map with the module connector for OLDI or parallel DPI, including any onboard bridge. | A DPI-only connector cannot directly drive an OLDI panel. Evaluate a bridge or revise the module choice. |
 | Can the carrier sustain the target mode? | Check lane or data mapping, pixel clock, power sequence and backlight control. | Test cold boot, blanking and resume at the target timing while the control interfaces are active. |
 
-For a software-rendered UI, measure frame intervals and CPU headroom under load before excluding a device on graphics grounds. A working boot logo only demonstrates the initial display path.
+For a software-rendered UI, measure frame intervals and CPU headroom under load before excluding a device on graphics grounds. A working boot logo only demonstrates the initial display path. Compare {doc}`touch response under load </guides/linux/measure-touch-to-display-latency>` on the same panel before changing modules.
 
 ## When to move beyond AM62x
 
 | Requirement | Next design check |
 | --- | --- |
+| Single native MIPI DSI panel | Check {doc}`AM62L <am62l>` if a single display pipeline is enough. Account for scaling and composition in software. |
 | Another independent screen | Map each screen and overlay to the {doc}`AM62P display pipelines <am62p>`. Verify GPU availability separately from video decoding. |
 | Industrial Ethernet with a control deadline | Check the {doc}`AM64x feature code <am64x>`, required protocol firmware and pin assignments before counting available ports. |
 

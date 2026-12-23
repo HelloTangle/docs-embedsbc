@@ -1,0 +1,3 @@
+run_id,trial_id,board_and_build,workload,wake_cycle,tap_index,action_edge,patch_location,brightness_threshold,display_hz,capture_fps,clip_id,start_frame,response_frame,latency_ms,deadline_ms,window_ms,outcome,trace_id,notes
+example,1,illustrative_only,warm_idle,,1,press,center,50%,60,240,example_clip,104,117,54.17,55,500,uncertain,,Sampling interval crosses deadline
+example,2,illustrative_only,warm_idle,,2,press,center,50%,60,240,example_clip,300,,,55,500,missing,,No feedback within observation window

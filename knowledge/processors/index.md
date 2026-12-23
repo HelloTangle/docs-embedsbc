@@ -112,7 +112,8 @@ Processor N100 <intel/n100>
 :caption: Texas Instruments
 :maxdepth: 1
 
-AM62x Sitara <ti/am62x>
+AM62L (AM62L31, AM62L32) <ti/am62l>
+AM62x (AM623, AM625) <ti/am62x>
 AM62P <ti/am62p>
 AM64x <ti/am64x>
 AM62A7 <ti/am62a7>
@@ -160,6 +161,7 @@ Key Stone K3 <spacemit/k3>
 | --- | --- | --- |
 | Industrial control | {doc}`i.MX 93 vs. i.MX 94 </compare/imx93-vs-imx94>` | Which packets must pass between field ports? |
 | Gateway with storage | {doc}`T527 vs. RK3568 </compare/t527-vs-rk3568>` | Can the storage link and network ports operate together? |
+| Linux display and graphics | {doc}`AM623 vs. AM625 </compare/am623-vs-am625>` | Can the UI meet its response limit with software rendering? |
 | Operator panel | {doc}`RK3506 vs. T113-S3 </compare/rk3506-vs-t113-s3>` | Trace the panel and both Ethernet paths to the carrier. |
 | Multi-camera inference | {doc}`AM67A vs. AM68A vs. AM69A </compare/am67a-vs-am68a-vs-am69a>` | Count simultaneous ISP outputs and model inputs. |
 | Reusing a Genio layout | {doc}`Genio 510 vs. 520 </compare/genio-510-vs-520>` | Check chip footprint, panel link count and Linux ISP access. |
@@ -187,6 +189,7 @@ For a different workload, browse {doc}`all platform comparisons </compare/index>
 
 ## Recently added
 
+- {doc}`TI AM62L <ti/am62l>` for a single DSI or parallel RGB panel. Check which layers need software composition.
 - MediaTek {doc}`Genio 510 <mediatek/genio-510>` and {doc}`Genio 700 <mediatek/genio-700>` for dual-camera and dual-display designs.
 - {doc}`Allwinner A527 <allwinner/a527>` for networked displays. Check CPU speed grades, Ethernet PHYs and panel routing.
 - {doc}`Rockchip RK3588S <rockchip/rk3588s>` for compact camera and display systems. Check the two shared PHYs before routing NVMe and USB.

@@ -1182,6 +1182,10 @@ def main(staging_directory, endpoint):
             prepare_pdf_excerpt, url="https://rockchip.fr/RK3506G1%20datasheet%20V1.5.pdf",
             page_number=14, marker="Fig.1-1 RK3506G1 Block Diagram", crop=(53, 49, 543, 474),
         )),
+        ("knowledge/processors/ti/am62l/official-block-diagram.webp", partial(
+            prepare_pdf_excerpt, url="https://www.ti.com/lit/ds/symlink/am62l.pdf",
+            page_number=4, marker="Figure 3-1. Functional Block Diagram", crop=(112, 172, 500, 579),
+        )),
         ("knowledge/processors/ti/am62p/official-block-diagram.webp", partial(
             prepare_pdf_excerpt, url="https://www.ti.com/lit/ds/symlink/am62p.pdf",
             page_number=5, marker="Figure 3-1. Functional Block Diagram", crop=(68, 170, 543, 714),
