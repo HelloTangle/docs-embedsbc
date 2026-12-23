@@ -1289,6 +1289,12 @@ def main(staging_directory, endpoint):
                 ("TI AM62x (623 / 625)", ("4xA53 + M4F", "3D GPU / PRU", "Dual 1080p60"), "AM625 adds 3D GPU; code C adds PRUs."),
             ),
         )),
+        ("knowledge/compare/intel-n100-vs-rk3588/architecture-paths.webp", partial(
+            render_comparison_paths, title_text="Intel N100 vs. RK3588", paths=(
+                ("Intel N100 (x86)", ("4c x86 3.4G", "1ch (16 GB)", "Quick Sync"), "6 W TDP, up to 9 PCIe 3.0 lanes; client SKU."),
+                ("RK3588 (Arm SoC)", ("4xA76 / A55", "64-bit LPDDR", "6 TOPS / 8K"), "Native MIPI cameras, HDMI in and 6 TOPS NPU."),
+            ),
+        )),
         (BSP_FIGURE, render_bsp_figure),
         (DEVICE_TREE_FIGURE, render_device_tree_figure),
         (IMX_COMPARISON_FIGURE, render_imx_comparison_figure),

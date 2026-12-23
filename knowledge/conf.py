@@ -47,6 +47,10 @@ def configure_knowledge_page(app, pagename, templatename, context, doctree):
         app.add_css_file('processor-directory.css')
         app.add_js_file('processor-directory.js', defer='defer')
 
+    if pagename == 'compare/index':
+        app.add_css_file('compare-directory.css')
+        app.add_js_file('compare-directory.js', defer='defer')
+
     if pagename.startswith('processors/'):
         app.add_js_file('processor-navigation.js', defer='defer')
 

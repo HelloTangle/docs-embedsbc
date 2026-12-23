@@ -7,6 +7,17 @@
 
 Find a comparison by the decision you need to make, from choosing a camera interface or SoC to qualifying a gateway, Linux image, or storage path.
 
+~~~{raw} html
+<div id="compare-filter" hidden>
+  <label for="compare-query">Filter comparisons by SoC, vendor or topic</label>
+  <div>
+    <input type="search" id="compare-query" placeholder="Try RK3588, i.MX, Orin, TI, CAN or CSI" autocomplete="off" spellcheck="false">
+    <button type="button">Clear</button>
+  </div>
+  <p role="status"></p>
+</div>
+~~~
+
 ```{toctree}
 :caption: Camera & Embedded Vision
 :maxdepth: 1
@@ -65,6 +76,7 @@ genio-420-vs-520-vs-720
 am625-vs-am67a
 imx93-vs-imx95
 imx93-vs-am62x
+intel-n100-vs-rk3588
 jetson-orin-vs-thor
 bcm2712-vs-rk3588s
 rk3588-vs-imx95

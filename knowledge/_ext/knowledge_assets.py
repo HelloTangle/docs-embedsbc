@@ -1,6 +1,8 @@
 """Validate knowledge image URLs and export homepage cards."""
 
+import html
 import json
+import re
 from datetime import date
 from pathlib import Path
 from urllib.parse import urljoin
@@ -10,6 +12,24 @@ from docutils import nodes
 from sphinx.errors import SphinxError
 
 from process_md_images import SERVER_BASE_URL
+
+SECTION_LABELS = {
+    "processors": ("Processors", "processors/index.html"),
+    "guides": ("Engineering Guides", "guides/index.html"),
+    "compare": ("Platform Comparisons", "compare/index.html"),
+}
+
+CALCULATOR_PAGES = {
+    "guides/edge-ai/estimate-ram-edge-ai": "Edge AI RAM Budget Calculator",
+    "guides/storage/emmc-health-on-linux": "eMMC & NVMe Write Endurance Calculator",
+    "guides/linux/measure-embedded-device-power": "Embedded Power, Battery & Thermal Budget Calculator",
+    "guides/linux/pcie-bandwidth-embedded-ai": "PCIe Bandwidth Calculator",
+    "compare/modbus-rtu-vs-tcp": "Modbus RTU Scan Time Calculator",
+    "guides/linux/calculate-display-bandwidth": "Display Bandwidth Calculator",
+    "guides/linux/mipi-csi-2-basics": "MIPI CSI-2 Lane Bandwidth Calculator",
+    "guides/linux/size-embedded-vision-buffers": "Embedded Vision Frame Buffer Calculator",
+    "guides/linux/ddr-bandwidth-embedded-vision": "Embedded Vision DDR Bandwidth Calculator",
+}
 
 
 def validate_images(app, doctree):
@@ -84,8 +104,135 @@ def add_article_lastmod(app, exception):
     sitemap.write(sitemap_path, encoding="utf-8", xml_declaration=True)
 
 
+def _plain_text(value):
+    return html.unescape(re.sub(r"<[^>]+>", "", value or "")).strip()
+
+
+def _extract_meta_description(doctree):
+    if doctree is None:
+        return ""
+    for meta in doctree.findall(nodes.meta):
+        if meta.get("name") == "description" and meta.get("content"):
+            return str(meta["content"]).strip()
+    return ""
+
+
+def _extract_primary_image(doctree):
+    if doctree is None:
+        return ""
+    for image in doctree.findall(nodes.image):
+        uri = image.get("uri")
+        if uri:
+            return str(uri).strip()
+    return ""
+
+
+def inject_structured_data(app, pagename, templatename, context, doctree):
+    if doctree is None or app.builder.format != "html":
+        return
+    if pagename in {"search", "genindex"}:
+        return
+
+    base_url = app.config.html_baseurl.rstrip("/") + "/"
+    page_url = urljoin(base_url, app.builder.get_target_uri(pagename))
+    headline = _plain_text(context.get("title", ""))
+    description = _extract_meta_description(doctree)
+    primary_image = _extract_primary_image(doctree)
+    metadata = app.env.metadata.get(pagename, {})
+    modified = metadata.get("content_updated") or metadata.get("soc_updated")
+
+    is_collection = pagename == "index" or pagename.endswith("/index")
+    org_id = base_url + "#organization"
+    org = {
+        "@type": "Organization",
+        "@id": org_id,
+        "name": "EmbedSBC Docs",
+        "url": base_url,
+    }
+    article = {
+        "@type": "CollectionPage" if is_collection else "TechArticle",
+        "@id": page_url + ("#webpage" if is_collection else "#article"),
+        "url": page_url,
+        "name": headline,
+        "inLanguage": "en",
+        "publisher": {"@id": org_id},
+    }
+    if not is_collection:
+        article["headline"] = headline
+        article["author"] = {"@id": org_id}
+        article["mainEntityOfPage"] = {"@type": "WebPage", "@id": page_url}
+    if description:
+        article["description"] = description
+    if primary_image:
+        article["image"] = primary_image
+    if modified:
+        article["dateModified"] = str(modified)
+
+    crumbs = [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "EmbedSBC Docs",
+            "item": base_url,
+        }
+    ]
+    top_section = pagename.split("/", 1)[0]
+    if top_section in SECTION_LABELS:
+        sec_name, sec_rel = SECTION_LABELS[top_section]
+        sec_url = urljoin(base_url, sec_rel)
+        crumbs.append({
+            "@type": "ListItem",
+            "position": 2,
+            "name": sec_name,
+            "item": sec_url,
+        })
+        if pagename != f"{top_section}/index":
+            crumbs.append({
+                "@type": "ListItem",
+                "position": 3,
+                "name": headline,
+                "item": page_url,
+            })
+
+    graph = [org, article]
+    if len(crumbs) >= 2:
+        breadcrumb_id = page_url + "#breadcrumb"
+        article["breadcrumb"] = {"@id": breadcrumb_id}
+        graph.append({
+            "@type": "BreadcrumbList",
+            "@id": breadcrumb_id,
+            "itemListElement": crumbs,
+        })
+
+    if pagename in CALCULATOR_PAGES:
+        calc_node = {
+            "@type": "WebApplication",
+            "@id": page_url + "#calculator",
+            "name": CALCULATOR_PAGES[pagename],
+            "url": page_url,
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": True,
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+            },
+            "publisher": {"@id": org_id},
+        }
+        if description:
+            calc_node["description"] = description
+        graph.append(calc_node)
+
+    payload = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+    safe_payload = payload.replace("</", "<\\/").replace("<!--", "<\\!--")
+    script_tag = f'\n<script type="application/ld+json">{safe_payload}</script>'
+    context["metatags"] = context.get("metatags", "") + script_tag
+
+
 def setup(app):
     app.connect("doctree-read", validate_images, priority=400)
+    app.connect("html-page-context", inject_structured_data, priority=500)
     app.connect("build-finished", export_soc_cards, priority=800)
     app.connect("build-finished", add_article_lastmod, priority=900)
     return {"parallel_read_safe": True, "parallel_write_safe": True}

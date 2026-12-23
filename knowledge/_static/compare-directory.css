@@ -1,0 +1,40 @@
+#compare-filter {
+  padding: 1rem;
+  margin: 1rem 0 1.25rem;
+  background: var(--pst-color-surface);
+  border: 1px solid var(--pst-color-border);
+  border-radius: .65rem;
+}
+
+#compare-filter label {
+  font-weight: 600;
+}
+
+#compare-filter > div {
+  display: flex;
+  gap: .6rem;
+  margin-top: .4rem;
+}
+
+#compare-filter input,
+#compare-filter button {
+  padding: .5rem .7rem;
+  color: var(--pst-color-text-base);
+  background: var(--pst-color-background);
+  border: 1px solid var(--pst-color-text-muted);
+  border-radius: .4rem;
+}
+
+#compare-filter input {
+  flex: 1;
+  min-width: 0;
+}
+
+#compare-filter button:disabled {
+  opacity: .6;
+}
+
+#compare-filter p {
+  margin: .5rem 0 0;
+  font-size: .9rem;
+}
