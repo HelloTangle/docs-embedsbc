@@ -1,17 +1,19 @@
 ---
-content_updated: "2026-12-23"
+content_updated: "2026-12-24"
 soc_updated: "2026-11-30"
 soc_summary: Cortex-A78 and Cortex-A55, a single ISP, and a 9-TOPS NPU for embedded IoT.
 ---
 
-# MediaTek Genio 520 (MT8371)
+# MediaTek Genio 520 (MT8371) Specifications, Block Diagram and SDK
 
 ```{eval-rst}
 .. meta::
-   :description: Find Genio 520 (MT8371) specifications and the block diagram. Compare MT8370 and MT8371LV pinouts, memory options, single ISP limits and NPU performance.
+   :description: MediaTek Genio 520 (MT8371) specs & diagram: 6 nm 2×A78+6×A55, 9 TOPS NPU, single 16 MP ISP, 16 GB LPDDR5X, 2035 longevity, MT8370/MT8371LV & Linux SDK.
 ```
 
-The Genio 520 (MT8371) is a 6 nm embedded IoT SoC with eight Arm CPU cores, a Mali GPU and an eighth-generation MediaTek NPU. MediaTek specifies **9 TOPS for the NPU** and **up to 10 TOPS for the platform**. The single ISP is the main constraint for camera designs weighing the 520 against the pin-compatible 720.
+The MediaTek **Genio 520 (MT8371)** is a 6 nm embedded IoT SoC with **2 × Cortex-A78 + 6 × Cortex-A55**, a **9 TOPS NPU** (up to 10 TOPS platform), **up to 16 GB LPDDR5X**, UFS 3.1 and longevity through **2035**. Its single 16 MP30 ISP is the main constraint when weighing the 520 against the pin-compatible {doc}`Genio 720 <genio-720>`.
+
+[Official Genio 520 Specs](https://genio.mediatek.com/genio-520) · [IoT Yocto v26.0 Notes](https://genio.mediatek.com/doc/iot-yocto/latest/sw/yocto/release-notes/iot-yocto-v26.0-release-note.html) · [Ubuntu 24.04 Images](https://ubuntu.com/download/mediatek-genio) · {doc}`Genio 520 vs. 720 </compare/genio-520-vs-720>` · {doc}`Genio 510 vs. 520 </compare/genio-510-vs-520>`
 
 ## Which Genio chip is MT8371?
 

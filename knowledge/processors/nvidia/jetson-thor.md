@@ -1,17 +1,19 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-24"
 soc_updated: "2026-11-30"
 soc_summary: Blackwell GPU and Arm Neoverse processing, with precision-specific AI figures and separate vision accelerators.
 ---
 
-# NVIDIA Jetson Thor SoC and Module Specifications
+# NVIDIA Jetson Thor (T5000 & T4000) Specifications and Architecture
 
 ```{eval-rst}
 .. meta::
-   :description: NVIDIA Jetson Thor SoC architecture and T5000 versus T4000 specifications, covering Blackwell, FP4 compute, LPDDR5X, video and JetPack.
+   :description: NVIDIA Jetson Thor specs: T5000 (128 GB, 2070 sparse FP4 TFLOPS, 40–130 W) vs. T4000 (64 GB, 1200), Blackwell GPU, 273 GB/s LPDDR5X and JetPack 7.2.2.
 ```
 
-Jetson Thor combines an Arm Neoverse CPU, a Blackwell GPU and dedicated sensor-processing accelerators. NVIDIA publishes many of the operating limits by Jetson module SKU. The table identifies **T5000** and **T4000** separately so memory capacity, power envelopes and peak AI figures stay tied to their documented configuration.
+NVIDIA Jetson Thor pairs a **12- to 14-core Arm Neoverse-V3AE CPU** with a **Blackwell GPU** (up to **2070 sparse / 1035 dense FP4 TFLOPS**), **64–128 GB 256-bit LPDDR5X (273 GB/s)** and third-generation PVA vision accelerators in a **40–130 W** module envelope. The table below keeps **T5000** and **T4000** separate so memory capacity, power limits and FP4 compute stay tied to their documented SKU.
+
+[NVIDIA Thor Specs](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/) · [JetPack 7.2.2 / 39.2.2 Power Guide](https://docs.nvidia.com/jetson/archives/r39.2.2/DeveloperGuide/SD/PlatformPowerAndPerformance/JetsonThor.html) · {doc}`Jetson Orin vs. Jetson Thor </compare/jetson-orin-vs-thor>` · {ref}`Edge AI RAM calculator <edge-ai-ram-budget>`
 
 ## Published Thor configurations
 
