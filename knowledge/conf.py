@@ -51,6 +51,9 @@ def configure_knowledge_page(app, pagename, templatename, context, doctree):
         app.add_css_file('compare-directory.css')
         app.add_js_file('compare-directory.js', defer='defer')
 
+    if pagename == 'guides/calculators':
+        app.add_css_file('calculators-hub.css')
+
     if pagename.startswith('processors/'):
         app.add_js_file('processor-navigation.js', defer='defer')
 

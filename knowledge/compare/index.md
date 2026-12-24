@@ -27,7 +27,9 @@ camera-soc-vs-general-purpose-soc
 v853-vs-v851s
 am62a7-vs-am67a
 am67a-vs-am68a-vs-am69a
+imx95-vs-am67a
 imx95-vs-imx952
+rv1126b-vs-am62a7
 genio-520-vs-720
 rk3572-vs-rk3576
 a311y3-vs-rk3588
@@ -82,6 +84,7 @@ bcm2712-vs-rk3588s
 rk3588-vs-imx95
 rk3588-vs-jetson-orin
 rk3588-vs-rk3588s
+spacemit-k3-vs-rk3588
 rk3588-vs-rk3576
 rk3568-vs-rk3576
 ```

@@ -1295,6 +1295,24 @@ def main(staging_directory, endpoint):
                 ("RK3588 (Arm SoC)", ("4xA76 / A55", "64-bit LPDDR", "6 TOPS / 8K"), "Native MIPI cameras, HDMI in and 6 TOPS NPU."),
             ),
         )),
+        ("knowledge/compare/spacemit-k3-vs-rk3588/architecture-paths.webp", partial(
+            render_comparison_paths, title_text="SpacemiT K3 vs. RK3588", paths=(
+                ("SpacemiT K3 (RISC-V)", ("8xX100 RVA23", "60 TOPS A100", "8x PCIe 3.0"), "64-bit LPDDR5 (32 GB); verify RISC-V stack."),
+                ("RK3588 (Arm64 SoC)", ("4xA76 / A55", "6 TOPS / 8K", "PCIe 3.0 x4"), "Mature Arm64 ecosystem, HDMI in & 8K codecs."),
+            ),
+        )),
+        ("knowledge/compare/imx95-vs-am67a/architecture-paths.webp", partial(
+            render_comparison_paths, title_text="NXP i.MX 95 vs. TI AM67A", paths=(
+                ("NXP i.MX 95 (19x19)", ("A55 + M7/M33", "LPDDR5 ECC", "TSN / 10 GbE"), "eIQ Neutron NPU, EdgeLock & 2x PCIe Gen3 x1."),
+                ("TI AM67A (A94 / A74)", ("4xA53 + 3xR5F", "4x CSI-2", "4 TOPS C7x"), "Four direct cameras, RGB-IR/DMPAC & 4K60."),
+            ),
+        )),
+        ("knowledge/compare/rv1126b-vs-am62a7/architecture-paths.webp", partial(
+            render_comparison_paths, title_text="RV1126B vs. TI AM62A7", paths=(
+                ("Rockchip RV1126B", ("4xA53 + MCU", "12MP / AI-ISP", "3 TOPS + 4K45"), "RKNN-Toolkit2, 4K45 encode & USB 3.0 DRD."),
+                ("TI AM62A7 (Sitara)", ("4xA53 + R5F", "5MP RGB-IR", "2 TOPS + ECC"), "Inline ECC LPDDR4, 1x CSI-2 & TI Edge AI SDK."),
+            ),
+        )),
         (BSP_FIGURE, render_bsp_figure),
         (DEVICE_TREE_FIGURE, render_device_tree_figure),
         (IMX_COMPARISON_FIGURE, render_imx_comparison_figure),
