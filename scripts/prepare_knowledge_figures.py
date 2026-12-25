@@ -1313,6 +1313,18 @@ def main(staging_directory, endpoint):
                 ("TI AM62A7 (Sitara)", ("4xA53 + R5F", "5MP RGB-IR", "2 TOPS + ECC"), "Inline ECC LPDDR4, 1x CSI-2 & TI Edge AI SDK."),
             ),
         )),
+        ("knowledge/compare/genio-720-vs-rk3588/architecture-paths.webp", partial(
+            render_comparison_paths, title_text="Genio 720 vs. RK3588", paths=(
+                ("Genio 720 (6 nm)", ("2xA78 + 6xA55", "9 TOPS NPU", "UFS 3.1 / TSN"), "Dual 16 MP ISP, 2035 longevity & Yocto/Ubuntu."),
+                ("RK3588 (64-bit)", ("4xA76 + 4xA55", "6 TOPS / 8K", "PCIe 3.0 x4"), "HDMI-in, 64-bit LPDDR & broad SBC ecosystem."),
+            ),
+        )),
+        ("knowledge/compare/bcm2712-vs-intel-n100/architecture-paths.webp", partial(
+            render_comparison_paths, title_text="BCM2712 vs. Intel N100", paths=(
+                ("BCM2712 (Pi 5 / CM5)", ("4xA76 2.4 GHz", "RP1 + MIPI", "PCIe 2.0 x1"), "Native CSI/GPIO, CM5 module & 17 GB/s LPDDR4X."),
+                ("Intel N100 (x86-64)", ("4C/4T 3.4 GHz", "Quick Sync", "9x PCIe 3.0"), "6 W TDP, UEFI/Windows & multi-lane NVMe/2.5GbE."),
+            ),
+        )),
         (BSP_FIGURE, render_bsp_figure),
         (DEVICE_TREE_FIGURE, render_device_tree_figure),
         (IMX_COMPARISON_FIGURE, render_imx_comparison_figure),

@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-20"
+content_updated: "2026-12-25"
 soc_updated: "2026-12-02"
 soc_summary: Cortex-A55 Linux compute, Cortex-M33 and Ethos-U65 inference for industrial and IoT designs.
 ---
@@ -8,12 +8,14 @@ soc_summary: Cortex-A55 Linux compute, Cortex-M33 and Ethos-U65 inference for in
 
 ~~~{eval-rst}
 .. meta::
-   :description: NXP i.MX 93 SoM selection and block diagram. Compare 9352 and 9332 NPU availability, camera routing and Cortex-M33 ownership.
+   :description: NXP i.MX 93 SoM selection, specs & block diagram: 2×A55 + M33, Ethos-U65 NPU (9352 vs. 9332), LPDDR4X inline ECC, Dual GbE TSN and Linux verification.
 ~~~
 
-The i.MX 93 combines one or two Cortex-A55 application cores, a Cortex-M33 and, on supported configurations, an Arm Ethos-U65 microNPU. NXP positions it for industrial, IoT and automotive products and lists the family as active. Check the derivative and ordering grade for the available features. [NXP i.MX 93 family page](https://www.nxp.com/products/i.MX93)
+The **NXP i.MX 93** pairs **1–2 × Cortex-A55** (up to 1.7 GHz), a **250 MHz Cortex-M33**, **16-bit LPDDR4/4X with inline ECC**, **Dual GbE (one with TSN)** and an **EdgeLock Secure Enclave** — with an **Arm Ethos-U65 microNPU** on supported derivatives. For an **i.MX 93 system on module (SoM)**, check the fitted silicon code first: **MIMX9352** includes the NPU, while **MIMX9332** omits it.
 
-For an **i.MX 93 system on module (SoM)**, check the fitted processor first. A dual-core **MIMX9352** has an NPU. A dual-core **MIMX9332** does not. The family diagram below covers both. Use the [ordering matrix](https://www.nxp.com/docs/en/fact-sheet/iMX93FAMFS.pdf#page=4) to interpret it.
+[Official NXP i.MX 93 Page](https://www.nxp.com/products/i.MX93) · [Ordering Matrix PDF](https://www.nxp.com/docs/en/fact-sheet/iMX93FAMFS.pdf#page=4) · [i.MX Linux BSP](https://www.nxp.com/design/design-center/software/embedded-software/i-mx-software/embedded-linux-for-i-mx-applications-processors:IMXLINUX) · {doc}`i.MX 93 vs. TI AM62x </compare/imx93-vs-am62x>` · {doc}`i.MX 93 vs. i.MX 95 </compare/imx93-vs-imx95>`
+
+The family block diagram below covers both 935x and 933x derivatives. Use the [ordering matrix](https://www.nxp.com/docs/en/fact-sheet/iMX93FAMFS.pdf#page=4) to verify which blocks exist on your module.
 
 ~~~{figure} https://cdn.embedsbc.com/docs/knowledge/processors/nxp/imx93/official-block-diagram.webp
 :alt: NXP i.MX 935x and 933x 11 by 11 mm block diagram showing Cortex-A55, Cortex-M33, an NPU, EdgeLock, memory and peripheral blocks.
@@ -59,6 +61,14 @@ NXP documents a machine-learning path involving the Cortex-A, Cortex-M and Ethos
 1. Start with a representative model and input set. Record quantization and conversion tools, the converted artifact and unsupported operators.
 2. On the intended image, confirm which parts of the model run on the NPU. Record any CPU fallback, accuracy against the reference and the delegate and firmware versions.
 3. Measure capture or input preparation, inference and postprocessing separately, then measure end-to-end latency and sustained throughput under realistic conditions. Keep the model revision and BSP alongside the results.
+
+Verify the Ethos-U device node, Cortex-M33 remoteproc state and Ethernet hardware timestamping on the target image:
+
+```sh
+ls -l /dev/ethosu* 2>/dev/null
+cat /sys/class/remoteproc/remoteproc*/state 2>/dev/null
+ethtool -T eth0  # check eth1 as well if EQOS (TSN) enumerates second
+```
 
 NXP supplies i.MX Linux BSPs. Confirm the specific board entry and package contents for the release you intend to deploy. If traffic must pass directly between two field ports, compare {doc}`i.MX 93 endpoints and i.MX 94 switching </compare/imx93-vs-imx94>`. [NXP embedded Linux releases](https://www.nxp.com/design/design-center/software/embedded-software/i-mx-software/embedded-linux-for-i-mx-applications-processors:IMXLINUX)
 

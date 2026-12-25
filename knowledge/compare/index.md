@@ -79,8 +79,10 @@ am625-vs-am67a
 imx93-vs-imx95
 imx93-vs-am62x
 intel-n100-vs-rk3588
+bcm2712-vs-intel-n100
 jetson-orin-vs-thor
 bcm2712-vs-rk3588s
+genio-720-vs-rk3588
 rk3588-vs-imx95
 rk3588-vs-jetson-orin
 rk3588-vs-rk3588s

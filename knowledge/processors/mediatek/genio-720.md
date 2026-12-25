@@ -13,7 +13,7 @@ soc_summary: Cortex-A78 and Cortex-A55, dual ISPs, and a 9-TOPS NPU for embedded
 
 The MediaTek **Genio 720 (MT8391)** is a 6 nm embedded IoT SoC pairing **2 × Cortex-A78 + 6 × Cortex-A55**, a **9 TOPS NPU** (up to 10 TOPS platform), **up to 16 GB LPDDR5X**, UFS 3.1 and longevity through **2035**. Two ISPs (up to 2 × 16 MP30 or 1 × 32 MP30) distinguish the 720 from the pin-compatible {doc}`Genio 520 <genio-520>` when both camera streams need image processing.
 
-[Official Genio 720 Specs](https://genio.mediatek.com/genio-720) · [IoT Yocto v26.0 Notes](https://genio.mediatek.com/doc/iot-yocto/latest/sw/yocto/release-notes/iot-yocto-v26.0-release-note.html) · [Ubuntu 24.04 Images](https://ubuntu.com/download/mediatek-genio) · {doc}`Genio 520 vs. 720 </compare/genio-520-vs-720>` · {doc}`Genio 420 vs. 520 vs. 720 </compare/genio-420-vs-520-vs-720>`
+[Official Genio 720 Specs](https://genio.mediatek.com/genio-720) · [IoT Yocto v26.0 Notes](https://genio.mediatek.com/doc/iot-yocto/latest/sw/yocto/release-notes/iot-yocto-v26.0-release-note.html) · [Ubuntu 24.04 Images](https://ubuntu.com/download/mediatek-genio) · {doc}`Genio 720 vs. RK3588 </compare/genio-720-vs-rk3588>` · {doc}`Genio 520 vs. 720 </compare/genio-520-vs-720>` · {doc}`Genio 420 vs. 520 vs. 720 </compare/genio-420-vs-520-vs-720>`
 
 **Can it record both cameras at full ISP resolution?** MediaTek lists dual 16 MP30 imaging and 4K30 H.264/H.265 encoding separately. Confirm the encoder session count and the resolution of each recorded stream before choosing the camera mode. [MT8391 imaging and video specifications](https://genio.mediatek.com/genio-720)
 

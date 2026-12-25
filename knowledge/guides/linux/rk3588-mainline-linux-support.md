@@ -1,19 +1,19 @@
 ---
-content_updated: "2026-12-13"
+content_updated: "2026-12-25"
 ---
 
-# RK3588 Mainline Linux Support for GPU, Video, Camera, and NPU
+# RK3588 Mainline Linux Support Matrix: GPU, Video, Camera and NPU
 
 ```{eval-rst}
 .. meta::
-   :description: Check RK3588 mainline Linux support for Mali-G610 graphics, H.264 and HEVC decoding, camera capture, ISP and NPU, with commands to verify your board image.
+   :description: RK3588 mainline Linux support matrix (Kernel 6.10–7.0): Panthor GPU, stateless H.264/HEVC decode, CSI-2 capture, Rocket NPU & verification commands.
 ```
 
-An RK3588 board can boot mainline Linux while an application still falls back to software rendering or decoding. Check the exact board, kernel configuration, device tree and userspace. Start with the feature required by your product. The open graphics and NPU paths have upstream components, and upstream H.264 and HEVC decoding have a documented V4L2 path. For a CSI camera, qualify the sensor-to-capture and sensor-to-processed-output paths separately.
+**Short answer:** On mainline Linux, **Mali-G610 GPU** acceleration (Panthor) landed in Linux 6.10, **stateless H.264/HEVC decode** and **CSI-2 capture** reached Linux 7.0, and **Rocket NPU** (with Mesa Teflon) is documented upstream — while tuned multi-camera ISP pipelines and full RKNN operator coverage still depend on the vendor BSP. Always verify the booted kernel, DTB and userspace on your exact board image.
+
+[Support Matrix](#mainline-and-vendor-support-matrix) · [Verification Commands](#verify-your-board-image) · [Mainline vs. Vendor BSP](#when-to-start-with-the-vendor-bsp) · {doc}`RK3588 SoC Profile </processors/rockchip/rk3588>` · {doc}`BSP Release Checklist <what-is-a-board-support-package>`
 
 **Evidence.** EmbedSBC Docs reviewed the linked maintainer and vendor documentation. The commands below are acceptance checks for your own image. This guide contains no EmbedSBC board measurements.
-
-For a board-level release checklist, see {doc}`what-is-a-board-support-package`.
 
 ```{figure} https://cdn.embedsbc.com/docs/knowledge/guides/linux/rk3588-mainline-linux-support/driver-to-application.webp
 :alt: RK3588 Linux paths for GPU, video decode, camera and NPU, from kernel driver through userspace to application verification.

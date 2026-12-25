@@ -177,6 +177,8 @@ Key Stone K3 <spacemit/k3>
 | RVA23 RISC-V vector AI vs. mature Arm64 | {doc}`SpacemiT K3 vs. RK3588 </compare/spacemit-k3-vs-rk3588>` | Weigh 60 TOPS RVV 1.0 and 8 PCIe 3.0 lanes against 8K codecs and Arm64 distro readiness. |
 | Industrial vision: 10 GbE ECC vs. 4× CSI-2 | {doc}`NXP i.MX 95 vs. TI AM67A </compare/imx95-vs-am67a>` | Compare LPDDR5 ECC + TSN/10 GbE against four direct CSI-2 links, RGB-IR and DMPAC. |
 | Low-power AI IPC: 4K45 AI-ISP vs. RGB-IR ECC | {doc}`RV1126B vs. TI AM62A7 </compare/rv1126b-vs-am62a7>` | Balance 12 MP / 4K45 RKNN encoding against LPDDR4 inline ECC and 12-bit RGB-IR ISP. |
+| 2035 longevity & UFS 3.1 vs. PCIe 3.0 ×4 & 8K | {doc}`Genio 720 vs. RK3588 </compare/genio-720-vs-rk3588>` | Compare 6 nm 9 TOPS NPU / dual 16 MP ISP / TSN against 64-bit LPDDR and HDMI-in. |
+| Pi 5 / CM5 Arm MIPI vs. x86-64 Quick Sync | {doc}`BCM2712 vs. Intel N100 </compare/bcm2712-vs-intel-n100>` | Weigh native CSI-2/GPIO and CM5 carrier design against 9 PCIe 3.0 lanes and UEFI. |
 
 For a different workload, browse {doc}`all platform comparisons </compare/index>`.
 
