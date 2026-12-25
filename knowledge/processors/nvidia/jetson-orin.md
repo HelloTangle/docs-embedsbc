@@ -70,7 +70,7 @@ JetPack packages the Jetson Linux BSP, NVIDIA drivers, and accelerated libraries
 - Record the power configuration and cooling setup with inference accuracy, p95 latency, throughput, and memory use. Test at steady state to capture throttling.
 - Test the complete pipeline with capture and storage active if they are part of the product. A benchmark of model execution alone cannot measure those costs.
 
-For an alternative with an integrated NPU, 8K hardware codecs and a different software toolchain, see {doc}`Rockchip RK3588 </processors/rockchip/rk3588>` and the {doc}`RK3588 vs. Jetson Orin comparison </compare/rk3588-vs-jetson-orin>`.
+For contrasting Arm alternatives with integrated NPUs or real-time MCU partitioning, see {doc}`RK3588 vs. Jetson Orin </compare/rk3588-vs-jetson-orin>`, {doc}`Jetson Orin vs. i.MX 95 </compare/jetson-orin-vs-imx95>` and the {doc}`Rockchip RK3588 profile </processors/rockchip/rk3588>`.
 
 ## Match the module, carrier and image
 

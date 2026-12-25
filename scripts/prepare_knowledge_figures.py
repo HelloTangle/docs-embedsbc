@@ -1325,6 +1325,18 @@ def main(staging_directory, endpoint):
                 ("Intel N100 (x86-64)", ("4C/4T 3.4 GHz", "Quick Sync", "9x PCIe 3.0"), "6 W TDP, UEFI/Windows & multi-lane NVMe/2.5GbE."),
             ),
         )),
+        ("knowledge/compare/am67a-vs-rk3588/architecture-paths.webp", partial(
+            render_comparison_paths, title_text="TI AM67A vs. RK3588", paths=(
+                ("TI AM67A (A94 / A74)", ("4xA53 + 3xR5F", "4x CSI-2", "4 TOPS + ECC"), "RGB-IR/DMPAC, 4x CAN FD & TI Edge AI SDK."),
+                ("RK3588 (64-bit)", ("4xA76 + 4xA55", "6 TOPS / 8K", "PCIe 3.0 x4"), "64-bit LPDDR, HDMI-in & broad SBC ecosystem."),
+            ),
+        )),
+        ("knowledge/compare/jetson-orin-vs-imx95/architecture-paths.webp", partial(
+            render_comparison_paths, title_text="Jetson Orin vs. i.MX 95", paths=(
+                ("Jetson Orin (CUDA)", ("A78AE + GPU", "34-275 TOPS", "JetPack / TRT"), "High-TOPS Ampere AI modules (4-64 GB LPDDR5)."),
+                ("NXP i.MX 95 (19x19)", ("A55 + M7/M33", "LPDDR5 ECC", "10 GbE / TSN"), "Real-time isolation, EdgeLock & Neutron NPU."),
+            ),
+        )),
         (BSP_FIGURE, render_bsp_figure),
         (DEVICE_TREE_FIGURE, render_device_tree_figure),
         (IMX_COMPARISON_FIGURE, render_imx_comparison_figure),

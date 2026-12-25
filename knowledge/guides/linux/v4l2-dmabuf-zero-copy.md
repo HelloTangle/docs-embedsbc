@@ -1,15 +1,19 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-25"
 ---
 
-# V4L2 DMA-BUF and Zero-Copy Camera Pipelines
+# V4L2 DMA-BUF and Zero-Copy Camera Pipelines on Linux
 
 ~~~{eval-rst}
 .. meta::
-   :description: Share camera buffers across Linux devices and verify format, synchronization, buffer ownership and hidden copies.
+   :description: Linux V4L2 DMA-BUF zero-copy camera guide: VIDIOC_EXPBUF, format/stride alignment, hidden-copy detection and commands to verify shared buffers.
 ~~~
 
-DMA-BUF lets Linux devices share a buffer through a file descriptor. In a camera pipeline, the capture driver may export a buffer that an encoder, display stack or accelerator can import. A successful import establishes buffer interoperability. Whether the complete path avoids pixel copies also depends on formats, layout, synchronization and what each downstream component does with the buffer. [V4L2 DMA-BUF importing](https://docs.kernel.org/userspace-api/media/v4l/dmabuf.html) · [Linux DMA-BUF sharing and synchronization](https://docs.kernel.org/driver-api/dma-buf.html)
+**Short answer:** **V4L2 DMA-BUF** lets a Linux capture driver export a buffer file descriptor (`VIDIOC_EXPBUF`) so an encoder, display, or NPU can import it (`V4L2_MEMORY_DMABUF`) without copying pixels through userspace. However, a successful import only proves descriptor interoperability — true zero-copy requires matching **FourCC format, stride, plane offsets, modifiers, and sync fences** across every handoff.
+
+[Handoff Contract](#check-the-contract-at-each-handoff) · [Verify Zero-Copy Commands](#verify-that-the-copy-is-gone) · [Evidence Checklist](#record-the-evidence-at-every-handoff) · {doc}`DDR Bandwidth Guide <ddr-bandwidth-embedded-vision>`
+
+[V4L2 DMA-BUF importing](https://docs.kernel.org/userspace-api/media/v4l/dmabuf.html) · [Linux DMA-BUF sharing and synchronization](https://docs.kernel.org/driver-api/dma-buf.html)
 
 ~~~{figure} https://cdn.embedsbc.com/docs/knowledge/guides/linux/v4l2-dmabuf-zero-copy/camera-buffer-handoff.webp
 :alt: A V4L2 camera exporter passes a DMA-BUF descriptor to an importer. The application waits for the consumer before reusing the capture buffer.
@@ -35,6 +39,17 @@ V4L2 exposes buffer export using `VIDIOC_EXPBUF` for suitable MMAP buffers. A V4
 Compare two runs on the same board. Keep frame size, output format, queue depth and consumer behavior fixed. Start with a known copied path, then use shared buffers at the handoff under review. Inspect negotiated formats and available runtime traces for staging or conversion. Track frame count, drops, CPU time and capture-to-result latency. Low CPU use alone cannot tell you whether hardware or the driver copied the frame.
 
 A tightly packed 1920 × 1080 NV12 frame has about 3.11 MB of active image data. At 60 fps, one extra full-frame read plus write represents about **373 MB/s** of data movement before stride padding and hardware effects. This is a sizing example. Measure workload performance and memory traffic using the platform's supported instrumentation. See {doc}`v4l2-media-graph` for tracing the upstream capture route.
+
+Inspect supported capture formats, active kernel DMA-BUF exports (when `debugfs` is mounted), and negotiated GStreamer DMA-BUF caps directly on the target:
+
+```sh
+v4l2-ctl -d /dev/video0 --list-formats-ext
+sudo cat /sys/kernel/debug/dma_buf/bufinfo 2>/dev/null | head -n 40
+# Inspect negotiated caps in DMA-BUF exporter mode and confirm no silent videoconvert/copy node is inserted
+GST_DEBUG=v4l2allocator:4 gst-launch-1.0 -v v4l2src device=/dev/video0 io-mode=dmabuf num-buffers=60 ! fakesink
+```
+
+Replace `/dev/video0` and `io-mode` (`dmabuf` for exporter, `dmabuf-import` for importer) to match your board's capture node and downstream element.
 
 ## Record the evidence at every handoff
 

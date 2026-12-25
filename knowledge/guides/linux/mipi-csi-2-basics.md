@@ -1,15 +1,19 @@
 ---
-content_updated: "2026-12-20"
+content_updated: "2026-12-25"
 ---
 
-# MIPI CSI-2 Basics for Embedded Linux Cameras
+# MIPI CSI-2 Basics & D-PHY Lane Bandwidth Calculator for Linux
 
 ```{eval-rst}
 .. meta::
-   :description: Calculate CSI-2 camera bandwidth per D-PHY lane for RAW streams. Include packet overhead, shared cameras and transmit time, then check the Linux capture path.
+   :description: MIPI CSI-2 guide & interactive D-PHY lane bandwidth calculator for embedded Linux: budget 4K60/dual-camera RAW links and debug frames with media-ctl.
 ```
 
-MIPI CSI-2 carries image data from a camera sensor or bridge to a receiver. CSI-2 defines how the data is transported and identified. D-PHY and C-PHY define different physical links. A typical embedded Linux camera also has a separate control path, often I²C. A sensor that answers over I²C can still fail to stream if its pixel format, lane wiring, link frequency, or receiver configuration is wrong. [MIPI Alliance CSI-2 overview](https://www.mipi.org/specifications/csi-2) · [Linux transmitter and receiver driver documentation](https://docs.kernel.org/driver-api/media/tx-rx.html)
+**Short answer:** **MIPI CSI-2** defines the packetized image-data protocol from a camera sensor or bridge to an SoC receiver over **D-PHY** or **C-PHY** lanes, while a separate control bus (usually **I²C**) configures the sensor. Because data and control are separate, a sensor that probes cleanly over I²C can still output zero frames if the lane count, link frequency, pixel format, or Media Controller routing disagrees.
+
+[Interactive Bandwidth Calculator](#camera-budget) · [Stage-by-Stage Checks](#what-to-verify-at-each-stage) · [4K60 Lane Math](#budget-the-lane-rate-for-the-actual-sensor-mode) · [Linux `media-ctl` Debug](#trace-a-missing-frame-on-linux) · {doc}`CSI-2 vs. USB vs. GigE </compare/mipi-csi-2-vs-usb-vs-gige-cameras>`
+
+[MIPI Alliance CSI-2 overview](https://www.mipi.org/specifications/csi-2) · [Linux transmitter and receiver driver documentation](https://docs.kernel.org/driver-api/media/tx-rx.html)
 
 ```{figure} https://cdn.embedsbc.com/docs/knowledge/guides/linux/mipi-csi-2-basics/camera-to-capture.webp
 :alt: Four checks along an embedded camera path. Configure a sensor mode, verify the CSI-2 link, inspect receiver and ISP routing, and confirm frame capture in Linux.

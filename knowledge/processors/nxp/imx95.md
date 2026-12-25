@@ -91,6 +91,6 @@ For example, if the connector exposes just one CSI input, two independent direct
 
 For a gateway, identify which traffic terminates on the processor and which must cross between ports. Use the {doc}`i.MX 94 vs. i.MX 95 gateway comparison </compare/imx94-vs-imx95>` for that decision.
 
-Compare {doc}`/compare/imx95-vs-imx952` for high-speed I/O options, {doc}`RK3588 vs. i.MX 95 </compare/rk3588-vs-imx95>` and {doc}`NXP i.MX 95 vs. TI AM67A </compare/imx95-vs-am67a>` for cross-vendor comparisons, and {doc}`Understanding TOPS </guides/edge-ai/understanding-tops>` for accelerator ratings.
+Compare {doc}`/compare/imx95-vs-imx952` for high-speed I/O options, {doc}`Jetson Orin vs. i.MX 95 </compare/jetson-orin-vs-imx95>`, {doc}`RK3588 vs. i.MX 95 </compare/rk3588-vs-imx95>` and {doc}`NXP i.MX 95 vs. TI AM67A </compare/imx95-vs-am67a>` for cross-vendor comparisons, and {doc}`Understanding TOPS </guides/edge-ai/understanding-tops>` for accelerator ratings.
 
 For another subsystem where display and deterministic I/O interact, see the {doc}`cockpit integration archive </processors/samsung/exynos-auto-v920>`. [Industrial data sheet](https://www.nxp.com/docs/en/data-sheet/IMX95IEC.pdf)

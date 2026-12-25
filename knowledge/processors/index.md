@@ -179,6 +179,8 @@ Key Stone K3 <spacemit/k3>
 | Low-power AI IPC: 4K45 AI-ISP vs. RGB-IR ECC | {doc}`RV1126B vs. TI AM62A7 </compare/rv1126b-vs-am62a7>` | Balance 12 MP / 4K45 RKNN encoding against LPDDR4 inline ECC and 12-bit RGB-IR ISP. |
 | 2035 longevity & UFS 3.1 vs. PCIe 3.0 ×4 & 8K | {doc}`Genio 720 vs. RK3588 </compare/genio-720-vs-rk3588>` | Compare 6 nm 9 TOPS NPU / dual 16 MP ISP / TSN against 64-bit LPDDR and HDMI-in. |
 | Pi 5 / CM5 Arm MIPI vs. x86-64 Quick Sync | {doc}`BCM2712 vs. Intel N100 </compare/bcm2712-vs-intel-n100>` | Weigh native CSI-2/GPIO and CM5 carrier design against 9 PCIe 3.0 lanes and UEFI. |
+| 4× CSI-2 & R5F ECC vs. 64-bit & PCIe 3.0 ×4 | {doc}`TI AM67A vs. RK3588 </compare/am67a-vs-rk3588>` | Compare direct 4-camera RGB-IR/DMPAC and 4× CAN FD against 8K codecs and HDMI-in. |
+| High-TOPS CUDA vs. industrial M7/M33 & TSN | {doc}`Jetson Orin vs. i.MX 95 </compare/jetson-orin-vs-imx95>` | Balance 34–275 TOPS TensorRT modules against LPDDR5 ECC, 10 GbE and EdgeLock. |
 
 For a different workload, browse {doc}`all platform comparisons </compare/index>`.
 

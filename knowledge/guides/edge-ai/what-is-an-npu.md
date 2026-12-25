@@ -1,15 +1,17 @@
 ---
-content_updated: "2026-12-20"
+content_updated: "2026-12-25"
 ---
 
-# What Is an NPU? How Neural Processing Units Work
+# What Is an NPU? How Neural Processing Units Work in Embedded AI
 
 ~~~{eval-rst}
 .. meta::
-   :description: An NPU accelerates neural network inference. See how it works with a CPU and GPU, and why 18 ms of NPU time can still miss a 30 fps camera target.
+   :description: What is an NPU in embedded Linux? Compare CPU, GPU & NPU roles, trace graph partitioning & CPU fallback, and see why 18 ms NPU time can miss 30 fps.
 ~~~
 
-An **NPU (neural processing unit)** is a processor designed to speed up the calculations in a neural network. In an embedded camera, it can run a trained model to locate objects in a frame. Using a trained model to make a prediction is called **inference**.
+**Short answer:** An **NPU (neural processing unit)** is a dedicated matrix-and-tensor accelerator built to run trained neural networks (**inference**) at lower power than a general-purpose CPU or GPU. In an embedded pipeline, the NPU accelerates supported tensor subgraphs, while the CPU still handles camera capture, preprocessing, postprocessing and any unsupported operators — which is why a fast NPU time alone does not guarantee real-time frame rate.
+
+[CPU vs. GPU vs. NPU](#cpu-gpu-and-npu-roles) · [Execution Flow](#how-an-npu-runs-a-model) · [30 fps Bottleneck Example](#can-an-18-ms-npu-workload-keep-up-with-a-30-fps-camera) · [Deployment Checklist](#what-should-you-check-before-deploying-an-npu-model) · {ref}`Edge AI RAM Calculator <edge-ai-ram-budget>`
 
 For example, the CPU can prepare an image, the NPU can compute object scores and box coordinates, and the CPU can discard duplicate detections. A GPU might draw the boxes on a display. The exact division depends on the model and the software. An application must use a runtime that can send work to the NPU. [ONNX Runtime architecture](https://onnxruntime.ai/docs/reference/high-level-design.html)
 

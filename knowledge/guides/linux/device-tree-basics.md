@@ -1,15 +1,17 @@
 ---
-content_updated: "2026-12-20"
+content_updated: "2026-12-25"
 ---
 
-# Linux Device Tree Basics for DTS, DTSI and DTB Files
+# Linux Device Tree Basics: DTS, DTSI, DTB and Live Debugging
 
 ```{eval-rst}
 .. meta::
-   :description: Trace a Linux device tree from board DTS and shared DTSI files to the compiled DTB. Check why an enabled I2C sensor is missing from the running system.
+   :description: Linux Device Tree guide covering DTS, DTSI, DTB and overlays, with an I2C sensor example and dtc/sysfs commands to debug missing hardware nodes.
 ```
 
-A **Linux device tree** describes hardware and its connections so the kernel can find devices and match them with drivers. A **DTS** file describes the board, **DTSI** files supply shared definitions, and the build produces a binary **DTB** that firmware can pass to Linux.
+**Short answer:** A **Linux device tree** describes non-discoverable board hardware so the kernel can bind drivers without hardcoding board layouts. You edit board **DTS** and shared SoC **DTSI** sources, compile them into a binary **DTB** loaded by boot firmware, and inspect `/sys/firmware/devicetree/base` on the live target whenever a DTS edit appears to have no effect.
+
+[DTS / DTSI / DTB Roles](#what-each-file-and-property-does) · [I²C Sensor DTS Example](#enable-an-i2c-sensor-in-the-board-dts) · [Inspect Live Tree Commands](#diagnose-a-peripheral-that-linux-does-not-enumerate) · [Troubleshooting Matrix](#compare-the-source-live-tree-and-driver-state)
 
 If a change to the DTS has no effect, check which DTB booted. Firmware may select another board revision or apply an overlay before Linux sees the tree. The sensor example below follows one change from source to the driver. [Devicetree Specification](https://devicetree-specification.readthedocs.io/en/stable/devicetree-basics.html) · [Linux and the Devicetree](https://docs.kernel.org/devicetree/usage-model.html)
 
