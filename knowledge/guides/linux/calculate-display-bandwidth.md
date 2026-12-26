@@ -1,15 +1,17 @@
 ---
-content_updated: "2026-12-19"
+content_updated: "2026-12-26"
 ---
 
-# How to Calculate Display Bandwidth and Pixel Clock
+# Display Bandwidth & Pixel Clock Calculator for Embedded Linux
 
 ~~~{eval-rst}
 .. meta::
-   :description: Use the display bandwidth calculator to check pixel clock, DSI lane rate, line time and framebuffer reads for custom display timings.
+   :description: Interactive display bandwidth & pixel clock calculator for embedded Linux: check DSI D-PHY lane rates, line-time limits, blanking & framebuffer traffic.
 ~~~
 
-For progressive scan, **pixel clock = horizontal total × vertical total × refresh rate**. Use active pixels to estimate visible payload, total timing to check the pixel clock, and the actual memory format to estimate framebuffer reads. These three quantities can differ even on one screen.
+**Formula:** For progressive scan, **pixel clock = horizontal total × vertical total × refresh rate**. Use active pixels to estimate visible payload, total timing (including blanking) to check the pixel clock and DSI line time, and the stored memory format to estimate framebuffer scanout traffic.
+
+[Jump to Calculator](#display-calculator) · [Step 1: Panel Timing](#step-1-read-the-complete-panel-timing) · [Step 2: 4-Lane DSI Check](#step-2-can-four-dsi-lanes-carry-rgb888) · [Step 3: Framebuffer Memory](#step-3-estimate-memory-traffic-independently) · {doc}`All Calculators </guides/calculators>`
 
 (display-calculator)=
 ## Display bandwidth calculator
