@@ -1,14 +1,15 @@
 ---
-content_updated: "2026-12-19"
+content_updated: "2026-12-28"
 soc_updated: "2026-12-17"
 soc_summary: Multi-display HMI processors with two or four Cortex-A53 cores, a video codec and variant-specific 3D graphics.
 ---
 
-# TI AM62P (AM62Px) Sitara Processors
+(ti-am62p-am62px-sitara-processors)=
+# TI AM62P (AM62Px) Specifications and Triple Display Setup
 
 ~~~{eval-rst}
 .. meta::
-   :description: Compare AM62P54, AM62P52, AM62P34 and AM62P32. Check GPU availability, OLDI, DSI and DPI routing, display pipelines and Linux support for three screens.
+   :description: Compare AM62P54, AM62P52, AM62P34 and AM62P32. Map three screens to two display controllers, budget DDR reads and verify Linux plane assignments.
 ~~~
 
 The **TI AM62P** family targets embedded displays and human-machine interfaces. TI uses **AM62Px** for the family in its data sheet. If the interface requires 3D acceleration, shortlist **AM62P54 or AM62P52** first. A four-core part can still lack the GPU.
@@ -36,7 +37,9 @@ TI AM62P (AM62Px) Sitara Processors. [Manufacturer data sheet, page 5](https://w
 
 ## What does triple display support mean?
 
-TI describes three display outputs and four display pipelines, with at most two pipelines assigned to any one display. An OLDI dual-link panel uses two physical links for one image. Count the images, the connections and the layers separately.
+TI specifies up to three independent display outputs, four display pipelines and at most two pipelines per display. An OLDI dual-link panel uses two physical links for one image. Count the images, the connections and the layers separately.
+
+The GPU renders pixels into memory. A display pipeline fetches a surface from memory. The display controller combines eligible surfaces and sends the result to a panel. A GPU can precompose several layers into one surface when the available hardware planes cannot represent the scene.
 
 | Resource | Published capability | Carrier check |
 | --- | --- | --- |
@@ -50,20 +53,59 @@ These are individual limits from the [AM62Px data sheet](https://www.ti.com/lit/
 
 ## Worked example: a dashboard, camera view and status panel
 
-Suppose each screen needs a base layer and the camera view also needs an overlay. If each layer consumes one hardware pipeline, the allocation is **1 + 2 + 1 = 4**. Adding a separate overlay to the dashboard would require a fifth pipeline. One option is to render that overlay into its base layer. Measure the extra rendering time and memory traffic before approving the change.
+Consider a dashboard on OLDI, a status panel on DPI and a camera view on DSI. The camera needs live video with transparent UI graphics above it. The two display subsystem instances, DSS0 and DSS1, have separate resources. Start with this candidate mapping and check it against the actual device tree and panel timings.
 
-On Linux, capture the active connector, controller and plane assignments with the production compositor running. Compare them before and after the camera starts. If available, use `modetest -c -p` to inspect resources, then confirm the live allocation with driver state or compositor diagnostics. A list of supported modes alone cannot prove concurrent use.
+~~~{raw} html
+<figure class="selection-map">
+  <div><span>Dashboard · 1080p</span><strong>DSS0 · VP0</strong><span>OLDI · one UI surface</span></div>
+  <div><span>Status panel · 720p</span><strong>DSS0 · VP1</strong><span>DPI · one UI surface</span></div>
+  <div><span>Camera view · 720p</span><strong>DSS1 · VP1</strong><span>DSI · video and UI overlay</span></div>
+  <figcaption>Three independent images use four pipelines. VP identifies the video port that generates timing within each controller.</figcaption>
+</figure>
+~~~
+
+Adding a separate alarm layer to the dashboard would require a third pipeline on DSS0 and a fifth overall. One solution is to redraw the alarm into the dashboard surface. A different failure occurs if both layers on the camera display need scaling. TI distinguishes a scaling-capable VID pipeline from a VIDL pipeline without scaling. Prepare the UI at panel resolution and reserve the scaler for video when routing permits.
+
+[TI display clocking and output routing, section 2.3](https://www.ti.com/lit/an/spradj9/spradj9.pdf#page=3) · [Linux SDK display pipeline capabilities](https://software-dl.ti.com/processor-sdk-linux/esd/AM62PX/latest/exports/docs/linux/Foundational_Components/Kernel/Kernel_Drivers/Display/DSS7.html)
 
 ## Budget the fourth plane
 
-Consider three tightly packed XRGB8888 base layers at 60 Hz. A 1920 × 1080 dashboard and two 1280 × 720 displays require about **940.032 MB/s** of active reads. A fourth plane carrying a 1280 × 720 NV12 preview adds **82.944 MB/s** if fetched on every refresh. The combined estimate is **1022.976 MB/s** before composition writes and other clients.
+Assume 60 Hz refresh on each screen, linear surfaces, no padding and one complete read per refresh. The camera UI uses ARGB8888 for transparency. Each 32-bit UI pixel occupies four bytes.
 
-Confirm the allocated plane supports the selected format, crop and scaling. If the compositor falls back to rendering video into a base layer, count its additional memory passes using the {doc}`display bandwidth worksheet </guides/linux/calculate-display-bandwidth>`.
+| Surface | Read calculation | MB/s |
+| --- | --- | ---: |
+| Dashboard, XRGB8888 | 1920 × 1080 × 4 × 60 | 497.664 |
+| Status, XRGB8888 | 1280 × 720 × 4 × 60 | 221.184 |
+| Camera UI, ARGB8888 | 1280 × 720 × 4 × 60 | 221.184 |
+| Video, NV12 | 1280 × 720 × 1.5 × 60 | 82.944 |
+| **Total scanout** | Four independent surface reads | **1,022.976** |
+
+A 30 fps camera can still incur 60 video reads per second if each frame is fetched for two refreshes. If the compositor merges the UI and video into one buffer, replace their two scanout reads with the merged image read, then add composition inputs and writes. The {ref}`display bandwidth calculator <display-calculator>` helps verify a panel mode. Use the {ref}`DDR calculator <ddr-budget>` to include rendering, decoding and other memory clients.
 
 ## Software and acceptance
 
-Use the [AM62P Processor SDK](https://www.ti.com/tool/PROCESSOR-SDK-AM62P) release documentation to check graphics, display and codec support. Keep the application image, panel timings and board revision with the test record. Cold boot with every display attached, exercise video and UI transitions together, then repeat after resume. Log blank intervals and missed frame deadlines per screen.
+### Find both display controllers on Linux
 
-For a simpler panel, review {doc}`AM62x <am62x>`. For a full application test, use the {doc}`industrial HMI selection guide </compare/industrial-hmi-platform-selection>`.
+With both display instances enabled, the kernel can expose two separate DRM cards for display plus a graphics device. Card numbers depend on driver registration. Inspect the nodes on the running image. On systems with `kmsprint`, the following commands list resources without requesting a mode change.
+
+~~~sh
+for card in /dev/dri/card[0-9]*; do
+    [ -c "$card" ] || continue
+    printf '\n%s\n' "$card"
+    kmsprint --device="$card"
+done
+~~~
+
+Locate OLDI, DPI and DSI by connector and active mode. A GPU-only node may have no display connectors. Confirm the application opens both display cards if it must drive both controllers. The [TI Linux display guide](https://software-dl.ti.com/processor-sdk-linux/esd/AM62PX/latest/exports/docs/linux/Foundational_Components/Kernel/Kernel_Drivers/Display/DSS7.html) describes the two driver instances. A compositor that opens only one can leave a working panel unused.
+
+| Test | Capture | What the result means |
+| --- | --- | --- |
+| Cold boot with all panels | Card, connector, CRTC and selected timing per panel | A missing connector points first to routing, driver or panel initialization. |
+| Start video and raise an alarm | Plane, pixel format, source and destination size, renderer and frame intervals | A change to composition may indicate scaling, alpha or plane constraints. |
+| Blank and wake | First valid image on each panel, first accepted tap and missed deadlines | A lit backlight alone cannot confirm the UI has resumed. |
+
+Save the [SDK release](https://www.ti.com/tool/PROCESSOR-SDK-AM62P), device tree, compositor configuration and panel timings with each run. Compare [DRM plane and controller state](https://docs.kernel.org/gpu/drm-kms.html) before and after the transition and {doc}`measure the first tap after wake </guides/linux/measure-touch-to-display-latency>`.
+
+For one DSI or parallel RGB panel, review {doc}`AM62L <am62l>`. For one or two OLDI or DPI displays, check {doc}`AM62x <am62x>` against the required rendering path. For a full application test, use the {doc}`industrial HMI selection guide </compare/industrial-hmi-platform-selection>`.
 
 For an example where three screens fit but one panel exceeds its layer limit, see {doc}`AM62x vs. AM62P </compare/am62x-vs-am62p>`.
