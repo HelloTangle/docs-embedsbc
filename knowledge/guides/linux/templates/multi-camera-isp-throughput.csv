@@ -1,0 +1,7 @@
+scenario,engine,camera,input_width,input_height,fps,active_Mpixel_per_s,engine_limit_Mpixel_per_s,route_and_context_evidence,measured_output_fps,maximum_delay_ms,missing_frames
+fixed,ISP0,A,3840,2160,30,248.832,300,,,,
+fixed,ISP0,B,1920,1080,60,124.416,300,,,,
+fixed,ISP1,C,1920,1080,60,124.416,300,,,,
+revised,ISP0,A,3840,2160,30,248.832,300,,,,
+revised,ISP1,B,1920,1080,60,124.416,300,,,,
+revised,ISP1,C,1920,1080,60,124.416,300,,,,

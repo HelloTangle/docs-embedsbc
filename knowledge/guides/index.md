@@ -40,6 +40,7 @@ linux/device-tree-basics
 linux/debug-linux-pinmux-pinctrl
 linux/troubleshoot-black-screen
 linux/i2c-device-not-detected
+linux/check-usb-3-speed-linux
 linux/embedded-linux-boot-chain
 linux/rk3588-mainline-linux-support
 linux/build-embedded-linux-peripheral-support-matrix
@@ -53,6 +54,7 @@ linux/mipi-csi-2-basics
 linux/dual-camera-bandwidth
 linux/v4l2-media-graph
 linux/csi2-virtual-channels
+linux/calculate-multi-camera-isp-throughput
 linux/v4l2-dmabuf-zero-copy
 linux/camera-timestamp-skew
 linux/hardware-trigger-vs-timestamp-matching
@@ -94,6 +96,7 @@ linux/sbc-thermal-throttling
 linux/embedded-soc-io-planning
 linux/calculate-display-bandwidth
 linux/measure-touch-to-display-latency
+linux/check-pcie-link-speed-width-linux
 linux/pcie-bandwidth-embedded-ai
 storage/nvme-not-detected-linux
 storage/rock-5b-nvme-boot

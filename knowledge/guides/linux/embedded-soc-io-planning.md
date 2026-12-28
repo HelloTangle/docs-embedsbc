@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-20"
+content_updated: "2026-12-28"
 ---
 
 # Embedded SoC I/O Planning for Industrial Gateways
@@ -24,9 +24,9 @@ This example needs NVMe for event storage, native SATA for a maintenance drive, 
 
 | Requirement | Silicon and carrier check | Evidence from Linux and the bench |
 | --- | --- | --- |
-| NVMe | Record the PCIe controller, lane allocation, connector and power. | Identify the endpoint and check negotiated speed and width under `LnkSta` in `lspci -vv`. Exercise sustained writes. |
+| NVMe | Record the PCIe controller, lane allocation, connector and power. | {doc}`Trace PCIe speed and width <check-pcie-link-speed-width-linux>` from the drive through each bridge. Exercise sustained writes. |
 | Native SATA | Confirm the selected PHY mode, connector and power. Mark any lane shared with USB. | Check the device enumerates and continues transferring while the USB peripheral is active. |
-| SuperSpeed USB | Confirm the routed SuperSpeed pairs and host mode. Identify any external hub and its upstream connection. | Check `lsusb -t` for the expected negotiated speed, then run traffic while both storage devices are active. |
+| SuperSpeed USB | Confirm the routed SuperSpeed pairs and host mode. Identify any external hub and its upstream connection. | {doc}`Check the peripheral and hub speeds <check-usb-3-speed-linux>`, then run traffic while both storage devices are active. |
 | Two wired Ethernet ports | Confirm the two physical ports, PHYs or switch arrangement, and network isolation requirements. | Bring up both ports and sustain simultaneous traffic. Record link state, counters and application packet loss. |
 
 [Linux PCI resources](https://docs.kernel.org/PCI/sysfs-pci.html)

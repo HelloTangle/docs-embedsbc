@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-20"
+content_updated: "2026-12-28"
 ---
 
 # PCIe Bandwidth Calculator and Linux Link Checks
@@ -108,6 +108,8 @@ cat "/sys/bus/pci/devices/$device/current_link_width"
 ~~~
 
 Compare the capability line with the negotiated status. Repeat at each upstream port in the tree. A Gen4 ×4 endpoint behind a Gen3 ×2 upstream link has a path ceiling of 1.969 GB/s before overhead. The kernel's bandwidth helper also walks upstream to find the limiting device. [Linux PCI support library](https://www.kernel.org/doc/html/latest/driver-api/pci/pci.html)
+
+When a switch is present, {doc}`walk the PCIe path in sysfs <check-pcie-link-speed-width-linux>`. Pair the two ends of each physical link before entering rates here. A switch uplink and an endpoint link can have different generations and widths.
 
 ## Work a camera and inference example
 

@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-07"
+content_updated: "2026-12-28"
 ---
 
 # How to Diagnose Dropped Frames in an Embedded Linux Camera Pipeline
@@ -24,6 +24,8 @@ A frame can disappear at the receiver, in a userspace queue or after an otherwis
 | Encoder or output | Input frame ID or timestamp mapping, completed output and delivery records | Reordering, intentional rate conversion and downstream drops |
 
 A V4L2 sequence gap can help locate loss, but its coverage depends on the driver and capture path. Retain the sequence with the stream and run identity. After restarting a stream or encountering counter wrap, start a new comparison segment or handle the transition explicitly. For reordering or frame sampling, compare IDs after the intended output mapping. [Linux V4L2 buffer semantics](https://docs.kernel.org/userspace-api/media/v4l/buffer.html)
+
+If adding a second camera changes the first stream's delivery rate, keep the first camera's format fixed. For USB cameras, {doc}`check the shared hub uplink <check-usb-3-speed-linux>`. For RAW sensors, compare the {doc}`load on each ISP <calculate-multi-camera-isp-throughput>`. Repeat with the second stream on an independent path if one is available.
 
 ## Locate the first unexpected difference
 

@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-20"
+content_updated: "2026-12-28"
 ---
 
 # Dual 1080p60 Cameras: CSI-2, Buffer and DDR Budgets
@@ -39,6 +39,8 @@ Assume one aggregator multiplexes the two cameras onto one conventional clock-la
 - With two lanes and 95% of the frame interval available, each lane needs 2,496.86 ÷ 2 ÷ 0.95 ≈ **1,314.14 Mb/s**.
 
 Four lanes reduce the estimate to 657.07 Mb/s per lane if both ends support that configuration. Alternatively, two independent two-lane receivers each carry one stream. In either case check the actual transmitter timing, burst overlap and {doc}`virtual channel routes <csi2-virtual-channels>`. The rest of the example assumes capture has passed this check.
+
+If both streams feed one ISP, it must process 2 × 1920 × 1080 × 60 = **248.832 Mpixel/s** of active input. Adding CSI-2 lanes changes the link rate per lane while leaving this demand unchanged. Check {doc}`ISP throughput and context limits <calculate-multi-camera-isp-throughput>` before sizing the buffers.
 
 ## 2. Compare the two memory layouts
 
