@@ -23,6 +23,7 @@ CALCULATOR_PAGES = {
     "guides/edge-ai/estimate-ram-edge-ai": "Edge AI RAM Budget Calculator",
     "guides/storage/emmc-health-on-linux": "eMMC & NVMe Write Endurance Calculator",
     "guides/linux/measure-embedded-device-power": "Embedded Power, Battery & Thermal Budget Calculator",
+    "guides/linux/can-fd-socketcan": "CAN & CAN FD Bus Load Calculator",
     "guides/linux/pcie-bandwidth-embedded-ai": "PCIe Bandwidth Calculator",
     "compare/modbus-rtu-vs-tcp": "Modbus RTU Scan Time Calculator",
     "guides/linux/calculate-display-bandwidth": "Display Bandwidth Calculator",

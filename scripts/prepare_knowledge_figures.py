@@ -1337,6 +1337,18 @@ def main(staging_directory, endpoint):
                 ("NXP i.MX 95 (19x19)", ("A55 + M7/M33", "LPDDR5 ECC", "10 GbE / TSN"), "Real-time isolation, EdgeLock & Neutron NPU."),
             ),
         )),
+        ("knowledge/compare/am69a-vs-jetson-orin/architecture-paths.webp", partial(
+            render_comparison_paths, title_text="TI AM69A vs. Jetson Orin", paths=(
+                ("TI AM69A (A98 / A78)", ("8xA72 / 2xISP", "32 TOPS C7x", "4ch ECC DDR"), "3x CSI-2, dual 4K60 codecs & TI Edge AI SDK."),
+                ("Jetson Orin (CUDA)", ("A78AE + GPU", "34-275 TOPS", "JetPack / TRT"), "Ampere CUDA/TensorRT modules (4-64 GB LPDDR5)."),
+            ),
+        )),
+        ("knowledge/compare/imx93-vs-rk3568/architecture-paths.webp", partial(
+            render_comparison_paths, title_text="NXP i.MX 93 vs. RK3568", paths=(
+                ("NXP i.MX 93 (9352)", ("2xA55 + M33", "Ethos-U65", "ECC / TSN"), "Inline ECC, EdgeLock & M33; no PCIe or SATA."),
+                ("Rockchip RK3568", ("4xA55 + G52", "1 TOPS / 4K", "PCIe 3 / SATA"), "Multi-PHY USB3/SATA, dual GbE & broad SBCs."),
+            ),
+        )),
         (BSP_FIGURE, render_bsp_figure),
         (DEVICE_TREE_FIGURE, render_device_tree_figure),
         (IMX_COMPARISON_FIGURE, render_imx_comparison_figure),

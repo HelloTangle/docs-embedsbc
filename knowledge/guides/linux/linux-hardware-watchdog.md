@@ -1,15 +1,19 @@
 ---
-content_updated: "2026-12-05"
+content_updated: "2026-12-29"
 ---
 
-# Linux Hardware Watchdog: Setup, Testing, and Recovery
+# Linux Hardware Watchdog: Setup, systemd Config & Recovery Testing
 
 ~~~{eval-rst}
 .. meta::
-   :description: Configure and validate a Linux hardware watchdog, choose a timeout, test service and host failures, and coordinate recovery with A/B boot policy.
+   :description: Configure a Linux hardware watchdog with systemd (RuntimeWatchdogSec & WatchdogSec), inspect /sys/class/watchdog safely, and test reset vs. restart.
 ~~~
 
-A hardware watchdog resets a system when software stops refreshing its timer. On Linux, a watchdog driver typically exposes a device such as `/dev/watchdog0`. A process such as systemd PID 1 can own and refresh that device. A separate service watchdog can detect when an application stops reporting progress while Linux is still functioning. Diagnose and test both layers. [Linux watchdog API](https://docs.kernel.org/watchdog/watchdog-api.html) · [systemd hardware watchdog settings](https://www.freedesktop.org/software/systemd/man/latest/systemd-system.conf.html)
+**Short answer:** A **Linux hardware watchdog** (`/dev/watchdog0`) forces a board reset if the kernel or PID 1 (`systemd` with `RuntimeWatchdogSec=`) stops refreshing it, while a **service watchdog** (`WatchdogSec=`) restarts a stalled application without rebooting the host. Always inspect `/sys/class/watchdog/` read-only first—opening `/dev/watchdog0` directly can arm the timer on some drivers—and test both recovery layers separately.
+
+[Identify Timer & Owner](#identify-the-timer-and-its-owner) · [systemd Config](#example-systemd-configuration) · [Fault Injection Tests](#test-one-failure-at-a-time) · [Process Restart vs. Reboot](#distinguish-a-process-restart-from-a-system-reboot)
+
+[Linux watchdog API](https://docs.kernel.org/watchdog/watchdog-api.html) · [systemd hardware watchdog settings](https://www.freedesktop.org/software/systemd/man/latest/systemd-system.conf.html)
 
 ~~~{figure} https://cdn.embedsbc.com/docs/knowledge/guides/linux/linux-hardware-watchdog/watchdog-timing.webp
 :alt: Two successful refreshes move the hardware timeout forward. After the last refresh, the timer expires and the reset begins.
@@ -21,6 +25,13 @@ Illustrative timing. The reset occurs after the effective hardware timeout measu
 ## Identify the timer and its owner
 
 Inspect `/sys/class/watchdog/watchdog*/identity` and available attributes such as `timeout`, `state` and `bootstatus`. Confirm the driver and reset wiring in your board documentation. A software watchdog can expose a watchdog device too. Verify that the hardware timer covers the reset domain you need and whether any peripherals stay powered. Check that the designated watchdog owner is the only process opening the device. Opening it for a probe can arm it on some systems. [Linux watchdog sysfs ABI](https://www.kernel.org/doc/Documentation/ABI/testing/sysfs-class-watchdog)
+
+Read-only inspection commands (safe without opening `/dev/watchdog0`):
+
+```sh
+head /sys/class/watchdog/watchdog*/{identity,state,timeout,bootstatus} 2>/dev/null
+systemctl show -p RuntimeWatchdogUSec -p RebootWatchdogUSec
+```
 
 With systemd, `RuntimeWatchdogSec=` sets the host watchdog policy. The manager services the timer at least once per half-timeout under normal operation. Hardware can round the requested value. For a service, `WatchdogSec=` expects notifications such as `WATCHDOG=1`, and `Restart=on-failure` can recover the process under the configured rate limits. Send service notifications only when the application is making the progress you intend to supervise. [systemd manager settings](https://www.freedesktop.org/software/systemd/man/latest/systemd-system.conf.html) · [systemd service settings](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html)
 

@@ -1,17 +1,19 @@
 ---
-content_updated: "2026-12-15"
+content_updated: "2026-12-29"
 ---
 
 # What Is a Board Support Package (BSP) for Embedded Linux?
 
 ```{eval-rst}
 .. meta::
-   :description: Learn what an embedded Linux board support package includes and how to qualify boot, peripherals, updates, and recovery on your target hardware.
+   :description: What is an embedded Linux BSP? Breakdown of bootloader, kernel, DTB, firmware & Yocto layers, vendor BSP vs. mainline Linux, and release checks.
 ```
 
-A board support package (BSP) is the software and build configuration that enables an operating system to run on a particular hardware platform. An embedded Linux BSP typically specifies how to build and boot the system, how Linux discovers the board's hardware, and which drivers and firmware are needed. A vendor may deliver it as source and build metadata, a release image, or both. In Yocto, the board-specific machine configuration and recipes are commonly organized in a BSP layer. The layer can be used to build different Linux images for the same board. [Yocto Project BSP Developer’s Guide](https://docs.yoctoproject.org/5.3/bsp-guide/bsp.html)
+**Short answer:** An embedded Linux **Board Support Package (BSP)** is the hardware-specific bundle of **bootloader/boot firmware, Linux kernel configuration and drivers, Device Tree (DTB/overlays), device firmware blobs, and build metadata** (such as a Yocto BSP layer) required to boot and operate a specific board revision. Because two boards using the same SoC can wire different DRAM, PHYs, storage, or cameras, always qualify a BSP against your exact carrier revision.
 
-The scope depends on the exact board. Two products with the same SoC can use different DRAM, Ethernet PHYs, storage layouts, or camera wiring. Ask which module, carrier, and board revision the vendor tested, then check your required features against that release.
+[What a BSP Contains](#what-a-bsp-contains) · [Vendor BSP vs. Upstream](#choose-between-a-vendor-bsp-and-upstream-linux) · [5-Step Qualification Checklist](#qualify-the-release-before-committing-to-a-board) · [Artifact Ownership](#assign-ownership-for-every-release-artifact) · {doc}`Device Tree Basics <device-tree-basics>`
+
+[Yocto Project BSP Developer’s Guide](https://docs.yoctoproject.org/5.3/bsp-guide/bsp.html)
 
 ```{figure} https://cdn.embedsbc.com/docs/knowledge/guides/linux/what-is-a-board-support-package/bsp-boot-path.webp
 :alt: A typical embedded Linux boot path. The boot ROM loads early firmware and the bootloader, which hand off the kernel and board DTB. Linux starts userspace from the root filesystem. Board configuration and release metadata determine which pieces go into the image.

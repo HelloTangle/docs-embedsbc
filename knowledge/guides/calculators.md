@@ -1,12 +1,12 @@
 ---
-content_updated: "2026-12-24"
+content_updated: "2026-12-29"
 ---
 
 # Embedded Linux Engineering Calculators
 
 ```{eval-rst}
 .. meta::
-   :description: Free browser-based embedded Linux calculators for MIPI CSI-2, DDR, display and PCIe bandwidth, Edge AI RAM, eMMC/NVMe endurance, power/thermal and Modbus RTU.
+   :description: Free browser-based embedded Linux calculators for MIPI CSI-2, DDR, display, PCIe, CAN FD bus load, Edge AI RAM, eMMC/NVMe endurance, power and Modbus.
 ```
 
 Size embedded hardware bottlenecks before committing to a SoC, carrier board or cooling envelope. Every calculator below runs locally in your browser with zero login and pairs directly with Linux verification commands (`lspci`, `media-ctl`, `mmc extcsd`, `cgroup v2`, `tegrastats`) so you can reconcile first-order estimates against real hardware measurements.
@@ -128,6 +128,17 @@ Size embedded hardware bottlenecks before committing to a SoC, carrier board or 
     </div>
     <a class="calc-launch" href="../compare/modbus-rtu-vs-tcp.html#modbus-scan">Open Modbus calculator →</a>
   </article>
+  <article class="calc-card">
+    <div>
+      <h3>CAN &amp; CAN FD Bus Load</h3>
+      <p>Estimate frame wire time, payload throughput and bus utilization across dual bit rates.</p>
+      <ul>
+        <li><strong>Inputs:</strong> Classical/FD mode, 11/29-bit ID, arb/data kbit/s, bytes, fps</li>
+        <li><strong>Outputs:</strong> Frame time (µs), bus load %, kB/s throughput &amp; max fps</li>
+      </ul>
+    </div>
+    <a class="calc-launch" href="linux/can-fd-socketcan.html#can-fd-budget">Open CAN FD calculator →</a>
+  </article>
 </div>
 ~~~
 
@@ -136,8 +147,8 @@ Size embedded hardware bottlenecks before committing to a SoC, carrier board or 
 | Sizing stage | Calculator | Confirm on target hardware |
 | --- | --- | --- |
 | Sensor-to-display path | {ref}`CSI-2 <camera-budget>` · {ref}`Buffers <frame-budget>` · {ref}`DDR <ddr-budget>` · {ref}`Display <display-calculator>` | Inspect `media-ctl -p`, V4L2 negotiated stride, `modetest` panel timings and dropped-frame counters. |
-| Model & accelerator fit | {ref}`Edge AI RAM <edge-ai-ram-budget>` · {ref}`PCIe <pcie-budget>` | Check `cgroup v2` `memory.peak`, `lspci -vv` (`LnkSta`) and CPU fallback logs. |
-| Field longevity & cooling | {ref}`Storage endurance <storage-endurance-budget>` · {ref}`Power & thermal <power-thermal-budget>` | Trend `mmc extcsd read`, `/sys/block/*/stat`, input wattmeter and closed-box soak clocks. |
-| Serial fieldbus timing | {ref}`Modbus RTU <modbus-scan>` | Measure round-trip turnaround delay and retry bursts on the active RS-485 transceiver (`stty`, bus capture). |
+| Model & accelerator fit | {ref}`Edge AI RAM <edge-ai-ram-budget>` · {ref}`PCIe <pcie-budget>` | Check `cgroup v2` `memory.peak`, `sudo lspci -vv` (`LnkSta`) and CPU fallback logs. |
+| Field longevity & cooling | {ref}`Storage endurance <storage-endurance-budget>` · {ref}`Power & thermal <power-thermal-budget>` | Trend `mmc extcsd read`, `/sys/block/*/stat`, input wattmeter and closed-box soak temps. |
+| Industrial fieldbus timing | {ref}`Modbus RTU <modbus-scan>` · {ref}`CAN FD bus load <can-fd-budget>` | Measure turnaround delay (`stty`) or live bus load (`canbusload`, `ip -details -statistics link show can0`). |
 
 For end-to-end worked sizing examples, walk through the {doc}`dual 1080p60 camera budget <linux/dual-camera-bandwidth>`, {doc}`all platform comparisons </compare/index>` and the {doc}`processor directory </processors/index>`.

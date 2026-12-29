@@ -1,15 +1,19 @@
 ---
-content_updated: "2026-12-20"
+content_updated: "2026-12-29"
 ---
 
-# CAN FD on Embedded Linux: A SocketCAN Bring-Up Guide
+# CAN FD on Embedded Linux: SocketCAN Bring-Up & Bus Load Calculator
 
 ~~~{eval-rst}
 .. meta::
-   :description: Bring up CAN FD with SocketCAN, verify transceivers and termination, configure both bit rates, and diagnose errors with a two-node bench test.
+   :description: Bring up CAN FD on Linux with SocketCAN, estimate frame time & bus load with our interactive calculator, configure dual bit rates and diagnose bus errors.
 ~~~
 
-SocketCAN exposes CAN controllers as Linux network interfaces. CAN FD carries up to 64 data bytes per frame and can switch to a faster bit rate for the data phase. A basic bring-up needs two compatible nodes, a correctly terminated physical link and matching settings for both phases. Start on an isolated bench bus with known-good hardware. [Linux SocketCAN documentation](https://docs.kernel.org/networking/can.html)
+**Short answer:** SocketCAN exposes CAN controllers as standard Linux network interfaces (`can0`). **CAN FD** expands payload up to **64 bytes** and optionally switches to a higher data-phase bit rate (BRS). A reliable bring-up requires two active nodes, proper 120 Ω end termination, matching nominal/data bit rates, and enough bus-load headroom to avoid arbitration stalls.
+
+[Bus Load Calculator](#can-fd-budget) · [Signal Path Checks](#check-the-signal-path-before-sending-frames) · [SocketCAN Commands](#configure-both-nodes-with-matching-rates) · [Error Diagnosis](#read-errors-as-symptoms) · {doc}`Classical CAN vs. CAN FD </compare/can-vs-can-fd>`
+
+[Linux SocketCAN documentation](https://docs.kernel.org/networking/can.html)
 
 ~~~{figure} https://cdn.embedsbc.com/docs/knowledge/guides/linux/can-fd-socketcan/can-fd-bench-bus.webp
 :alt: Two SocketCAN nodes each connect a controller to a transceiver. CAN_H and CAN_L join the transceivers and a 120-ohm resistor bridges the pair at each end.
@@ -17,6 +21,66 @@ SocketCAN exposes CAN controllers as Linux network interfaces. CAN FD carries up
 
 Two-node bench topology. Each end of the CAN pair is terminated. Provide the common reference or isolation arrangement specified for the transceivers.
 ~~~
+
+(can-fd-budget)=
+## CAN & CAN FD bus load calculator
+
+Estimate per-frame wire time, aggregate bus utilization, and effective payload throughput before assigning node schedules. This ISO 11898-1 model accounts for arbitration vs. data-phase bit rates, 11-bit or 29-bit IDs, CAN FD CRC lengths (17-bit for ≤16 B, 21-bit for >16 B), and configurable bit-stuffing overhead (typically 10–12%, up to ~20% worst case).
+
+~~~{raw} html
+<form id="can-fd-busload" class="engineering-budget" hidden>
+  <div class="db-head">
+    <strong>CAN / CAN FD Bus Load</strong>
+    <div>
+      <button type="button" data-example="fd2m">CAN FD 500k/2M (64 B)</button>
+      <button type="button" data-example="classic500k">Classical 500k (8 B)</button>
+    </div>
+  </div>
+  <fieldset>
+    <legend>Frame &amp; bit-rate profile</legend>
+    <div class="db-grid">
+      <label>Frame mode<select name="mode">
+        <option value="fd-brs" selected>CAN FD (with BRS)</option>
+        <option value="fd-nobrs">CAN FD (no BRS)</option>
+        <option value="classical">Classical CAN</option>
+      </select></label>
+      <label>Identifier<select name="idType">
+        <option value="11" selected>11-bit Standard</option>
+        <option value="29">29-bit Extended</option>
+      </select></label>
+      <label>Arbitration rate (kbit/s)<input name="arbRate" type="number" min="10" max="1000" step="any" required value="500"></label>
+      <label>Data rate (kbit/s)<input name="dataRate" type="number" min="10" max="8000" step="any" required value="2000"></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Traffic &amp; stuffing assumptions</legend>
+    <div class="db-grid">
+      <label>Payload (bytes)<select name="payload">
+        <option value="8">8 B</option>
+        <option value="12">12 B</option>
+        <option value="16">16 B</option>
+        <option value="24">24 B</option>
+        <option value="32">32 B</option>
+        <option value="48">48 B</option>
+        <option value="64" selected>64 B</option>
+      </select></label>
+      <label>Aggregate rate (frames/s)<input name="fps" type="number" min="1" max="100000" step="1" required value="500"></label>
+      <label>Bit stuffing (%)<input name="stuff" type="number" min="0" max="25" step="1" required value="12"></label>
+    </div>
+  </fieldset>
+  <div class="db-results" aria-live="polite" aria-atomic="true">
+    <dl class="db-grid">
+      <div><dt>Frame wire time</dt><dd data-value="frametime"></dd></div>
+      <div><dt>Bus load</dt><dd data-value="busload"></dd></div>
+      <div><dt>Payload throughput</dt><dd data-value="throughput"></dd></div>
+      <div><dt>Theoretical max rate</dt><dd data-value="maxfps"></dd></div>
+    </dl>
+    <p class="db-status"></p>
+  </div>
+</form>
+~~~
+
+On Linux with `can-utils` installed, compare the estimate against live bus utilization using `canbusload can0@500000` for Classical CAN or `canbusload can0@500000,2000000` for CAN FD dual bit rates (plus `ip -details -statistics link show can0` to track TX/RX drops and error states).
 
 ## Check the signal path before sending frames
 

@@ -1,15 +1,17 @@
 ---
-content_updated: "2026-12-07"
+content_updated: "2026-12-29"
 ---
 
 # Troubleshooting Ethernet Link Flaps on Embedded Linux
 
 ~~~{eval-rst}
 .. meta::
-   :description: Distinguish physical carrier changes from IP and service failures using two-ended logs, negotiated link modes and counter deltas.
+   :description: Diagnose Ethernet link flaps on embedded Linux using ip monitor link, ethtool -S, dmesg PHY logs and two-ended switch counters to isolate carrier drops.
 ~~~
 
-An Ethernet link flap is a repeated carrier down and up event. Start by confirming that the Ethernet carrier actually changes. An IP lease failure or an application timeout can occur while the link stays up.
+**Short answer:** An **Ethernet link flap** is a repeated physical carrier down/up cycle. Before tweaking auto-negotiation or replacing drivers, confirm with `ip monitor link` and peer switch logs that the physical carrier actually dropped—DHCP lease drops, VLAN mismatches, or application timeouts can break traffic while the Ethernet link stays continuously up.
+
+[Collect Both Ends & Commands](#collect-both-ends-of-the-same-event) · [Isolate One Variable](#change-one-variable-at-a-time) · {doc}`Packet Loss & Latency <measure-packet-loss-and-latency>`
 
 ~~~{figure} https://cdn.embedsbc.com/docs/knowledge/guides/linux/troubleshoot-ethernet-link-flaps/ethernet-link-evidence.webp
 :alt: Compare carrier, negotiated modes and counters on both sides before changing the link configuration.
@@ -32,6 +34,7 @@ ip monitor link
 ip -s -s link show dev eth0
 ethtool eth0
 ethtool -S eth0
+sudo dmesg -T | grep -iE 'eth0|link|phy' | tail -n 30
 ~~~
 
 Driver-specific statistics and counter resets vary. Record the boot ID and interface identity with each snapshot; compare deltas only across a continuous observation window. Read logs on the peer as well because a local report alone may omit which end initiated the event. [Linux interface statistics](https://docs.kernel.org/networking/statistics.html)

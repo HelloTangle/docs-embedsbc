@@ -182,6 +182,8 @@ Key Stone K3 <spacemit/k3>
 | Pi 5 / CM5 Arm MIPI vs. x86-64 Quick Sync | {doc}`BCM2712 vs. Intel N100 </compare/bcm2712-vs-intel-n100>` | Weigh native CSI-2/GPIO and CM5 carrier design against 9 PCIe 3.0 lanes and UEFI. |
 | 4× CSI-2 & R5F ECC vs. 64-bit & PCIe 3.0 ×4 | {doc}`TI AM67A vs. RK3588 </compare/am67a-vs-rk3588>` | Compare direct 4-camera RGB-IR/DMPAC and 4× CAN FD against 8K codecs and HDMI-in. |
 | High-TOPS CUDA vs. industrial M7/M33 & TSN | {doc}`Jetson Orin vs. i.MX 95 </compare/jetson-orin-vs-imx95>` | Balance 34–275 TOPS TensorRT modules against LPDDR5 ECC, 10 GbE and EdgeLock. |
+| Dual-VPAC 32 TOPS ECC vs. CUDA / TensorRT | {doc}`TI AM69A vs. Jetson Orin </compare/am69a-vs-jetson-orin>` | Compare 3× CSI-2, dual 4K60 codecs and ECC against 34–275 TOPS GPU modules. |
+| M33 + ECC + TSN vs. PCIe 3.0 & SATA/USB3 | {doc}`i.MX 93 vs. RK3568 </compare/imx93-vs-rk3568>` | Weigh inline ECC, EdgeLock and TSN against 4×A55, NVMe/SATA and 4K60 HMI. |
 
 For a different workload, browse {doc}`all platform comparisons </compare/index>`.
 

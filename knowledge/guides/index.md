@@ -20,6 +20,7 @@ Learn the engineering concepts that affect embedded platform selection and deplo
 | Does the model fit during startup and steady run? | {ref}`Edge AI RAM budget <edge-ai-ram-budget>` | Actual `MemAvailable`, cgroup `memory.peak` and device heaps |
 | Will flash storage outlast the deployment? | {ref}`Storage write endurance <storage-endurance-budget>` | Periodic `EXT_CSD` / SMART wear bands and host write volume |
 | Does the power and cooling budget hold at peak load? | {ref}`Power, battery & thermal budget <power-thermal-budget>` | Measured input power, conversion efficiency and closed-box soak temps |
+| Will CAN / CAN FD traffic saturate the bus? | {ref}`CAN FD bus load <can-fd-budget>` | Live `canbusload`, error counters and arbitration latency |
 
 Follow the {doc}`dual 1080p60 example <linux/dual-camera-bandwidth>` to size one camera system from the sensor link to the display, or browse every tool in the {doc}`Engineering Calculators Hub <calculators>`.
 
