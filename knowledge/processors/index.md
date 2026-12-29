@@ -146,6 +146,7 @@ V851S <allwinner/v851s>
 H618 <allwinner/h618>
 H616 <allwinner/h616>
 R128 <allwinner/r128>
+R328 <allwinner/r328>
 ```
 
 ```{toctree}
@@ -195,10 +196,12 @@ For a different workload, browse {doc}`all platform comparisons </compare/index>
 | Camera recording | {doc}`V853 <allwinner/v853>`, {doc}`V851S <allwinner/v851s>` | {doc}`Capture buffer sizing </guides/linux/size-embedded-vision-buffers>` |
 | Industrial dual displays | {doc}`T507 <allwinner/t507>` | {doc}`Panel interfaces </compare/mipi-dsi-vs-lvds-vs-edp>` |
 | HDMI playback | {doc}`H616 <allwinner/h616>`, {doc}`H618 <allwinner/h618>` | {doc}`Codec and output limits </compare/h616-vs-h618>` |
+| Microphone arrays | {doc}`R328 <allwinner/r328>` | Input routing, package choice and capture memory |
 | Wireless audio | {doc}`R128 <allwinner/r128>` | Check analog outputs and PSRAM by variant. |
 
 ## Recently added
 
+- {doc}`Allwinner R328 <allwinner/r328>` for microphone arrays. Compare S2 and S3 packages and size a pre-trigger audio buffer.
 - {doc}`TI AM62L <ti/am62l>` for a single DSI or parallel RGB panel. Check which layers need software composition.
 - MediaTek {doc}`Genio 510 <mediatek/genio-510>` and {doc}`Genio 700 <mediatek/genio-700>` for dual-camera and dual-display designs.
 - {doc}`Allwinner A527 <allwinner/a527>` for networked displays. Check CPU speed grades, Ethernet PHYs and panel routing.
