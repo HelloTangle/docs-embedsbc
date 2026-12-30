@@ -38,6 +38,7 @@ calculators
 linux/what-is-a-board-support-package
 linux/som-carrier-board-compatibility
 linux/device-tree-basics
+linux/which-dtb-did-linux-boot
 linux/debug-linux-pinmux-pinctrl
 linux/troubleshoot-black-screen
 linux/i2c-device-not-detected

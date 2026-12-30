@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-25"
+content_updated: "2026-12-30"
 ---
 
 # Linux Device Tree Basics: DTS, DTSI, DTB and Live Debugging
@@ -9,11 +9,11 @@ content_updated: "2026-12-25"
    :description: Linux Device Tree guide covering DTS, DTSI, DTB and overlays, with an I2C sensor example and dtc/sysfs commands to debug missing hardware nodes.
 ```
 
-**Short answer:** A **Linux device tree** describes non-discoverable board hardware so the kernel can bind drivers without hardcoding board layouts. You edit board **DTS** and shared SoC **DTSI** sources, compile them into a binary **DTB** loaded by boot firmware, and inspect `/sys/firmware/devicetree/base` on the live target whenever a DTS edit appears to have no effect.
+**Short answer:** A **Linux device tree** describes non-discoverable board hardware so the kernel can bind drivers without hardcoding board layouts. You edit board **DTS** and shared SoC **DTSI** sources, compile them into a binary **DTB** loaded by boot firmware, and inspect `/proc/device-tree` on the live target whenever a DTS edit appears to have no effect.
 
 [DTS / DTSI / DTB Roles](#what-each-file-and-property-does) · [I²C Sensor DTS Example](#enable-an-i2c-sensor-in-the-board-dts) · [Inspect Live Tree Commands](#diagnose-a-peripheral-that-linux-does-not-enumerate) · [Troubleshooting Matrix](#compare-the-source-live-tree-and-driver-state)
 
-If a change to the DTS has no effect, check which DTB booted. Firmware may select another board revision or apply an overlay before Linux sees the tree. The sensor example below follows one change from source to the driver. [Devicetree Specification](https://devicetree-specification.readthedocs.io/en/stable/devicetree-basics.html) · [Linux and the Devicetree](https://docs.kernel.org/devicetree/usage-model.html)
+If a change to the DTS has no effect, check {doc}`which DTB Linux booted <which-dtb-did-linux-boot>`. Firmware may select another board revision or apply an overlay before Linux sees the tree. The sensor example below follows one change from source to the driver. [Devicetree Specification](https://devicetree-specification.readthedocs.io/en/stable/devicetree-basics.html) · [Linux and the Devicetree](https://docs.kernel.org/devicetree/usage-model.html)
 
 ```{figure} https://cdn.embedsbc.com/docs/knowledge/guides/linux/device-tree-basics/dts-to-live-tree.webp
 :alt: Board DTS and SoC include files compile into a DTB. Boot firmware selects the DTB and may apply fixups or overlays. Linux uses the resulting tree to enumerate devices and match drivers.
@@ -85,7 +85,7 @@ Next, inspect the **live tree** on the target. Find the same path in `running.dt
 ```sh
 tr -d '\000' < /proc/device-tree/model; printf '\n'
 tr '\000' '\n' < /proc/device-tree/compatible
-dtc -I fs -O dts /sys/firmware/devicetree/base > running.dts
+dtc -I fs -O dts /proc/device-tree > running.dts
 ```
 
 These are inspection commands for a devicetree-based Linux target. The last command requires `dtc` and an exported live tree. Its output describes the running configuration and does not restore source labels or the original include layout.

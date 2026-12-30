@@ -1,5 +1,5 @@
 ---
-content_updated: "2026-12-29"
+content_updated: "2026-12-30"
 ---
 
 # What Is a Board Support Package (BSP) for Embedded Linux?
@@ -34,6 +34,18 @@ A typical devicetree-based Linux boot path. The board-specific BSP ties the boot
 | Build metadata and release artifacts | Machine definitions, recipes, source revisions, installation tooling, and any supplied images | A source manifest, toolchain or build environment, and a documented path from source to a bootable image |
 
 Linux uses devicetree data for platform identification, runtime configuration, and device creation. U-Boot can also use its own devicetree for configuration. During bring-up, check which DTB the bootloader passes to Linux, especially when testing overlays or swapping carrier boards. [Linux devicetree usage model](https://docs.kernel.org/devicetree/usage-model.html) · [U-Boot devicetree introduction](https://docs.u-boot.org/en/stable/develop/devicetree/intro.html)
+
+### How do the SoC, kernel and BSP fit together?
+
+Suppose two revisions of a board use the same system on chip (SoC) and boot the same Linux kernel. Ethernet works on revision A. Revision B moves the reset line of the Ethernet transceiver (PHY) to a different pin. The kernel version alone cannot tell you which pin Linux will use.
+
+| Layer | Role in this example | What to check on revision B |
+| --- | --- | --- |
+| SoC | Provides the Ethernet controller (MAC) and configurable pins | Trace the MAC interface, clock and PHY reset signal on the schematic. |
+| Linux kernel | Runs the MAC and PHY drivers | Check the enabled drivers and the first probe messages for the port. |
+| Board support package | Combines the driver configuration with board wiring and boot selection | Compare the selected DTB, reset pin and polarity with the revision B schematic. |
+
+If the live tree still names the revision A pin, {doc}`trace which DTB Linux booted <which-dtb-did-linux-boot>` before rebuilding the driver. If the mapping is correct, check the reset signal and PHY detection at cold boot. Once the link comes up, {doc}`test link recovery after a cable reconnect <troubleshoot-ethernet-link-flaps>` and confirm that traffic resumes.
 
 ## Choose between a vendor BSP and upstream Linux
 
