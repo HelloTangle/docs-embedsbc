@@ -44,7 +44,10 @@
     const backlogGB = (ingestMBs * hours * 3600) / 1000;
     const headroomGB = capGB - backlogGB;
     const uplinkMBs = upMbps / 8;
-    const netDrainMBs = uplinkMBs - ingestMBs;
+    // Decimal inputs can differ by a rounding error even at equal rates.
+    const difference = uplinkMBs - ingestMBs;
+    const tolerance = 4 * Number.EPSILON * Math.max(uplinkMBs, ingestMBs);
+    const netDrainMBs = Math.abs(difference) <= tolerance ? 0 : difference;
     const drainHours = netDrainMBs > 0 ? (backlogGB * 1000) / (netDrainMBs * 3600) : Infinity;
 
     values.querySelector('[data-value="ingest"]').textContent = fmt(ingestMBs, 2) + " MB/s";
@@ -59,11 +62,16 @@
         "Outage backlog (" + fmt(backlogGB, 2) + " GB) exceeds the " + fmt(capGB, 1) +
         " GB local quota by " + fmt(backlogGB - capGB, 2) +
         " GB. Increase reserved flash, lower recording bitrate, or enforce ring-buffer eviction.";
-    } else if (netDrainMBs <= 0) {
+    } else if (netDrainMBs === 0) {
       status.dataset.state = "warning";
       status.textContent =
-        "Sustained uplink (" + fmt(uplinkMBs, 2) + " MB/s) does not exceed live ingest (" +
-        fmt(ingestMBs, 2) + " MB/s). The backlog will keep growing after reconnect unless upload bitrate is throttled or filtered.";
+        "Upload and live ingest match. The " + fmt(backlogGB, 2) +
+        " GB backlog stays constant. Increase upload capacity or reduce incoming data to clear it.";
+    } else if (netDrainMBs < 0) {
+      status.dataset.state = "warning";
+      status.textContent =
+        "Upload capacity is below live ingest. The backlog keeps growing after reconnect. " +
+        "Increase upload capacity or reduce incoming data to clear it.";
     } else if (drainHours > hours * 2) {
       status.dataset.state = "warning";
       status.textContent =

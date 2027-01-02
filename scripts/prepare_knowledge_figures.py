@@ -260,7 +260,7 @@ CAN_FD_FIGURE = "knowledge/guides/linux/can-fd-socketcan/can-fd-bench-bus.webp"
 SOC_IO_FIGURE = "knowledge/guides/linux/embedded-soc-io-planning/gateway-io-budget.webp"
 GATEWAY_MIGRATION_FIGURE = "knowledge/compare/industrial-gateway-platform-migration/gateway-migration-paths.webp"
 HMI_SELECTION_FIGURE = "knowledge/compare/industrial-hmi-platform-selection/hmi-control-paths.webp"
-GENIO_PROFILES = Path("knowledge/processors/mediatek")
+MEDIATEK_PROFILES = Path("knowledge/processors/mediatek")
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 
 
@@ -998,11 +998,14 @@ def render_four_stage_figure(destination, title_text, subtitle, stages, footer):
     save(canvas, destination)
 
 
-def prepare_genio_figure(destination, profile):
-    _, front_matter, _ = (GENIO_PROFILES / profile).read_text(encoding="utf-8").split("---", 2)
+def prepare_mediatek_figure(destination, profile):
+    _, front_matter, _ = (MEDIATEK_PROFILES / profile).read_text(encoding="utf-8").split("---", 2)
     source = yaml.safe_load(front_matter)["soc_diagram_source"]
     url = urlsplit(source)
-    if url.scheme != "https" or url.netloc != "genio.mediatek.com":
+    if profile == "mt8883.md":
+        if source != "https://www.mediatek.com/hubfs/Block-Diagram-MT-8883-3.png":
+            raise ValueError("Unexpected MT8883 block diagram source")
+    elif url.scheme != "https" or url.netloc != "genio.mediatek.com":
         raise ValueError("The Genio block diagram source must be an HTTPS MediaTek URL")
     with urlopen(Request(source, headers={"User-Agent": "Mozilla/5.0"}), timeout=40) as response:
         data = response.read()
@@ -1210,7 +1213,10 @@ def main(staging_directory, endpoint):
            partial(prepare_pdf_excerpt, url=url, page_number=page, marker=None, crop=crop, sha256=digest))
           for model, (url, page, crop, digest) in ALLWINNER_BRIEFS.items()),
         (NPU_FIGURE, render_npu_figure),
-        (GENIO_FIGURE, partial(prepare_genio_figure, profile="genio-pro-5100.md")),
+        (GENIO_FIGURE, partial(prepare_mediatek_figure, profile="genio-pro-5100.md")),
+        ("knowledge/processors/mediatek/mt8883/official-block-diagram.webp", partial(
+            prepare_mediatek_figure, profile="mt8883.md",
+        )),
         ("knowledge/compare/am67a-vs-am68a-vs-am69a/camera-routes.webp", partial(
             render_comparison_paths, title_text="Four cameras, three layouts", paths=(
                 ("AM67A", ("4 cameras", "4 direct", "4 receivers"), "One camera per receiver if fully routed."),
@@ -1233,13 +1239,13 @@ def main(staging_directory, endpoint):
             ),
         )),
         ("knowledge/processors/mediatek/genio-700/official-block-diagram.webp",
-         partial(prepare_genio_figure, profile="genio-700.md")),
+         partial(prepare_mediatek_figure, profile="genio-700.md")),
         ("knowledge/processors/mediatek/genio-510/official-block-diagram.webp",
-         partial(prepare_genio_figure, profile="genio-510.md")),
+         partial(prepare_mediatek_figure, profile="genio-510.md")),
         ("knowledge/processors/mediatek/genio-420/official-block-diagram.webp",
-         partial(prepare_genio_figure, profile="genio-420.md")),
+         partial(prepare_mediatek_figure, profile="genio-420.md")),
         ("knowledge/processors/mediatek/genio-360/official-block-diagram.webp",
-         partial(prepare_genio_figure, profile="genio-360.md")),
+         partial(prepare_mediatek_figure, profile="genio-360.md")),
         ("knowledge/compare/genio-420-vs-520-vs-720/genio-selection.webp", partial(
             render_comparison_paths, title_text="Genio camera selection", paths=(
                 ("Genio 420", ("One sensor", "16 MP30", "6.2 TOPS"), "Measure latency with the display active."),

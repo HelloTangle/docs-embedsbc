@@ -84,6 +84,7 @@ Genio 510 (MT8370) <mediatek/genio-510>
 Genio 360P <mediatek/genio-360p>
 Genio 360 <mediatek/genio-360>
 Genio Pro 5100 <mediatek/genio-pro-5100>
+MT8883 (5G IoT) <mediatek/mt8883>
 ```
 
 ```{toctree}
@@ -165,6 +166,7 @@ Key Stone K3 <spacemit/k3>
 | Linux display and graphics | {doc}`AM623 vs. AM625 </compare/am623-vs-am625>` | Can the UI meet its response limit with software rendering? |
 | Operator panel | {doc}`RK3506 vs. T113-S3 </compare/rk3506-vs-t113-s3>` | Trace the panel and both Ethernet paths to the carrier. |
 | Multi-camera inference | {doc}`AM67A vs. AM68A vs. AM69A </compare/am67a-vs-am68a-vs-am69a>` | Count simultaneous ISP outputs and model inputs. |
+| Camera recording over cellular | {doc}`MT8883 <mediatek/mt8883>` | Check concurrent encoders and how long uploads take to catch up after a 5G outage. |
 | Reusing a Genio layout | {doc}`Genio 510 vs. 520 </compare/genio-510-vs-520>` | Check chip footprint, panel link count and Linux ISP access. |
 | Camera and display | {doc}`Genio 520 vs. 720 </compare/genio-520-vs-720>` | Check sensor mode, preview and encoding together. |
 | Recording to NVMe | {doc}`RK3588 vs. RK3588S </compare/rk3588-vs-rk3588s>` | Can a single Gen2 lane sustain the stored pixel format? |
@@ -204,6 +206,8 @@ For a different workload, browse {doc}`all platform comparisons </compare/index>
 | Wireless audio | {doc}`R128 <allwinner/r128>` | Check analog outputs and PSRAM by variant. |
 
 ## Recently added
+
+- {doc}`MediaTek MT8883 <mediatek/mt8883>` for connected cameras. Check the Android inference path and size the local recording queue.
 
 - {doc}`Allwinner R328 <allwinner/r328>` for microphone arrays. Compare S2 and S3 packages and size a pre-trigger audio buffer.
 - {doc}`TI AM62L <ti/am62l>` for a single DSI or parallel RGB panel. Check which layers need software composition.
