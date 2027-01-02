@@ -21,6 +21,7 @@ Learn the engineering concepts that affect embedded platform selection and deplo
 | Will flash storage outlast the deployment? | {ref}`Storage write endurance <storage-endurance-budget>` | Periodic `EXT_CSD` / SMART wear bands and host write volume |
 | Does the power and cooling budget hold at peak load? | {ref}`Power, battery & thermal budget <power-thermal-budget>` | Measured input power, conversion efficiency and closed-box soak temps |
 | Will CAN / CAN FD traffic saturate the bus? | {ref}`CAN FD bus load <can-fd-budget>` | Live `canbusload`, error counters and arbitration latency |
+| Will local flash survive a cellular/WAN outage? | {ref}`Offline queue & 5G outage buffer <offline-buffer-budget>` | Partition headroom (`df -h`), sustained writes (`iostat`) and reconnect drain |
 
 Follow the {doc}`dual 1080p60 example <linux/dual-camera-bandwidth>` to size one camera system from the sensor link to the display, or browse every tool in the {doc}`Engineering Calculators Hub <calculators>`.
 

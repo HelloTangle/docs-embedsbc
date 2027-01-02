@@ -1,12 +1,12 @@
 ---
-content_updated: "2026-12-29"
+content_updated: "2027-01-02"
 ---
 
 # Embedded Linux Engineering Calculators
 
 ```{eval-rst}
 .. meta::
-   :description: Free browser-based embedded Linux calculators for MIPI CSI-2, DDR, display, PCIe, CAN FD bus load, Edge AI RAM, eMMC/NVMe endurance, power and Modbus.
+   :description: Free browser-based embedded Linux calculators for CSI-2, DDR, display, PCIe, CAN FD, 5G outage buffer, Edge AI RAM, flash endurance, power & Modbus.
 ```
 
 Size embedded hardware bottlenecks before committing to a SoC, carrier board or cooling envelope. Every calculator below runs locally in your browser with zero login and pairs directly with Linux verification commands (`lspci`, `media-ctl`, `mmc extcsd`, `cgroup v2`, `tegrastats`) so you can reconcile first-order estimates against real hardware measurements.
@@ -99,6 +99,17 @@ Size embedded hardware bottlenecks before committing to a SoC, carrier board or 
     </div>
     <a class="calc-launch" href="storage/emmc-health-on-linux.html#storage-endurance-budget">Open endurance calculator →</a>
   </article>
+  <article class="calc-card">
+    <div>
+      <h3>Offline Queue &amp; 5G Outage Buffer</h3>
+      <p>Size local flash quota and reconnect drain time for multi-camera recording or IoT telemetry.</p>
+      <ul>
+        <li><strong>Inputs:</strong> Streams, Mbit/s, metadata kB/s, outage hours, uplink Mbit/s, GB quota</li>
+        <li><strong>Outputs:</strong> Ingest MB/s, outage backlog GB, storage headroom &amp; drain time</li>
+      </ul>
+    </div>
+    <a class="calc-launch" href="linux/embedded-linux-offline-telemetry-queue.html#offline-buffer-budget">Open outage buffer calculator →</a>
+  </article>
 </div>
 ~~~
 
@@ -148,7 +159,7 @@ Size embedded hardware bottlenecks before committing to a SoC, carrier board or 
 | --- | --- | --- |
 | Sensor-to-display path | {ref}`CSI-2 <camera-budget>` · {ref}`Buffers <frame-budget>` · {ref}`DDR <ddr-budget>` · {ref}`Display <display-calculator>` | Inspect `media-ctl -p`, V4L2 negotiated stride, `modetest` panel timings and dropped-frame counters. |
 | Model & accelerator fit | {ref}`Edge AI RAM <edge-ai-ram-budget>` · {ref}`PCIe <pcie-budget>` | Check `cgroup v2` `memory.peak`, `sudo lspci -vv` (`LnkSta`) and CPU fallback logs. |
-| Field longevity & cooling | {ref}`Storage endurance <storage-endurance-budget>` · {ref}`Power & thermal <power-thermal-budget>` | Trend `mmc extcsd read`, `/sys/block/*/stat`, input wattmeter and closed-box soak temps. |
+| Field longevity & cooling | {ref}`Storage endurance <storage-endurance-budget>` · {ref}`Outage buffer <offline-buffer-budget>` · {ref}`Power & thermal <power-thermal-budget>` | Trend `mmc extcsd read`, `df -h`, `iostat -xm 5`, input wattmeter and closed-box soak temps. |
 | Industrial fieldbus timing | {ref}`Modbus RTU <modbus-scan>` · {ref}`CAN FD bus load <can-fd-budget>` | Measure turnaround delay (`stty`) or live bus load (`canbusload`, `ip -details -statistics link show can0`). |
 
 For end-to-end worked sizing examples, walk through the {doc}`dual 1080p60 camera budget <linux/dual-camera-bandwidth>`, {doc}`all platform comparisons </compare/index>` and the {doc}`processor directory </processors/index>`.

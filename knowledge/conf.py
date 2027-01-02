@@ -26,6 +26,7 @@ CALCULATORS = {
     'guides/storage/emmc-health-on-linux': 'storage-endurance.js',
     'guides/linux/measure-embedded-device-power': 'power-thermal.js',
     'guides/linux/can-fd-socketcan': 'can-fd-busload.js',
+    'guides/linux/embedded-linux-offline-telemetry-queue': 'offline-buffer.js',
     'guides/linux/pcie-bandwidth-embedded-ai': 'pcie-bandwidth.js',
     'compare/modbus-rtu-vs-tcp': 'modbus-poll.js',
     'guides/linux/calculate-display-bandwidth': 'display-bandwidth.js',

@@ -24,6 +24,7 @@ CALCULATOR_PAGES = {
     "guides/storage/emmc-health-on-linux": "eMMC & NVMe Write Endurance Calculator",
     "guides/linux/measure-embedded-device-power": "Embedded Power, Battery & Thermal Budget Calculator",
     "guides/linux/can-fd-socketcan": "CAN & CAN FD Bus Load Calculator",
+    "guides/linux/embedded-linux-offline-telemetry-queue": "Offline Telemetry & 5G Outage Buffer Calculator",
     "guides/linux/pcie-bandwidth-embedded-ai": "PCIe Bandwidth Calculator",
     "compare/modbus-rtu-vs-tcp": "Modbus RTU Scan Time Calculator",
     "guides/linux/calculate-display-bandwidth": "Display Bandwidth Calculator",

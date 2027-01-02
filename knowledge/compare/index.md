@@ -84,6 +84,8 @@ imx93-vs-rk3568
 intel-n100-vs-rk3588
 bcm2712-vs-intel-n100
 jetson-orin-vs-imx95
+dragonwing-iq9-vs-jetson-orin
+ryzen-ai-x100-vs-jetson-orin
 jetson-orin-vs-thor
 bcm2712-vs-rk3588s
 genio-720-vs-rk3588

@@ -184,6 +184,8 @@ Key Stone K3 <spacemit/k3>
 | High-TOPS CUDA vs. industrial M7/M33 & TSN | {doc}`Jetson Orin vs. i.MX 95 </compare/jetson-orin-vs-imx95>` | Balance 34–275 TOPS TensorRT modules against LPDDR5 ECC, 10 GbE and EdgeLock. |
 | Dual-VPAC 32 TOPS ECC vs. CUDA / TensorRT | {doc}`TI AM69A vs. Jetson Orin </compare/am69a-vs-jetson-orin>` | Compare 3× CSI-2, dual 4K60 codecs and ECC against 34–275 TOPS GPU modules. |
 | M33 + ECC + TSN vs. PCIe 3.0 & SATA/USB3 | {doc}`i.MX 93 vs. RK3568 </compare/imx93-vs-rk3568>` | Weigh inline ECC, EdgeLock and TSN against 4×A55, NVMe/SATA and 4K60 HMI. |
+| 16c Zen 5 + 16× PCIe 4 vs. CUDA modules | {doc}`AMD X100 vs. Jetson Orin </compare/ryzen-ai-x100-vs-jetson-orin>` | Compare 45–120 W x86 UEFI + 50 NPU TOPS against Arm CSI-2 and 34–275 TOPS TensorRT. |
+| Dense 50/100 TOPS + TSN vs. CUDA / TRT | {doc}`Dragonwing IQ9 vs. Jetson Orin </compare/dragonwing-iq9-vs-jetson-orin>` | Balance 2/4-PMIC IQ-9075 + CAN FD/UFS against JetPack modules and CUDA coverage. |
 
 For a different workload, browse {doc}`all platform comparisons </compare/index>`.
 

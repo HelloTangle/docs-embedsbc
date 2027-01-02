@@ -72,8 +72,9 @@ Engineering calculators
      <a href="guides/storage/emmc-health-on-linux.html#storage-endurance-budget">Storage endurance</a>
      <a href="guides/linux/measure-embedded-device-power.html#power-thermal-budget">Power &amp; thermal</a>
      <a href="guides/linux/can-fd-socketcan.html#can-fd-budget">CAN FD bus load</a>
+     <a href="guides/linux/embedded-linux-offline-telemetry-queue.html#offline-buffer-budget">5G outage buffer</a>
    </nav>
-   <p class="docs-home-compare-link"><a href="guides/calculators.html">Open all 10 engineering calculators <span aria-hidden="true">→</span></a></p>
+   <p class="docs-home-compare-link"><a href="guides/calculators.html">Open all 11 engineering calculators <span aria-hidden="true">→</span></a></p>
 
 Latest Tech Insights
 --------------------

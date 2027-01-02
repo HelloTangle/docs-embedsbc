@@ -1349,6 +1349,18 @@ def main(staging_directory, endpoint):
                 ("Rockchip RK3568", ("4xA55 + G52", "1 TOPS / 4K", "PCIe 3 / SATA"), "Multi-PHY USB3/SATA, dual GbE & broad SBCs."),
             ),
         )),
+        ("knowledge/compare/ryzen-ai-x100-vs-jetson-orin/architecture-paths.webp", partial(
+            render_comparison_paths, title_text="AMD X100 vs. Jetson Orin", paths=(
+                ("AMD X100 (x86 APU)", ("12-16c Zen 5", "50 NPU TOPS", "16x PCIe 4"), "LPDDR5X-8533 ECC, 45-120 W & UEFI/x86 stack."),
+                ("Jetson Orin (Arm)", ("A78AE + GPU", "34-275 TOPS", "CUDA / TRT"), "Production AI modules, CSI-2 & JetPack SDK."),
+            ),
+        )),
+        ("knowledge/compare/dragonwing-iq9-vs-jetson-orin/architecture-paths.webp", partial(
+            render_comparison_paths, title_text="Dragonwing IQ9 vs. Orin", paths=(
+                ("Dragonwing IQ-9075", ("8x Kryo + 663", "50/100 TOPS", "TSN / CAN FD"), "Dense TOPS (2/4 PMIC), UFS & Qualcomm Linux."),
+                ("Jetson Orin (CUDA)", ("A78AE + GPU", "34-275 TOPS", "JetPack / TRT"), "Ampere CUDA/TensorRT modules (4-64 GB LPDDR5)."),
+            ),
+        )),
         (BSP_FIGURE, render_bsp_figure),
         (DEVICE_TREE_FIGURE, render_device_tree_figure),
         (IMX_COMPARISON_FIGURE, render_imx_comparison_figure),

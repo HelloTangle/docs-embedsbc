@@ -1,15 +1,17 @@
 ---
-content_updated: "2026-12-07"
+content_updated: "2027-01-02"
 ---
 
-# Read-Only Root Filesystems on Embedded Linux
+# Read-Only Root Filesystems on Embedded Linux: Layout & OverlayFS
 
 ~~~{eval-rst}
 .. meta::
-   :description: Plan writable paths, verify where writes land, and test persistence across reboot, power loss and slot rollback.
+   :description: Design a read-only root filesystem on embedded Linux: separate tmpfs and persistent mounts, configure OverlayFS safely, and verify mounts after power loss.
 ~~~
 
-A read-only root filesystem keeps the operating system image stable while the device runs. Before enabling it, inventory every writer and decide which files must survive a reboot or rollback. The mount layout should make that decision visible.
+**Short answer:** A **read-only root filesystem (`ro`)** protects OS binaries from corruption during sudden power loss and simplifies A/B OTA rollbacks. Before flipping `/` to read-only, classify every writer into **volatile runtime state (`tmpfs`)**, **explicit persistent partitions** (config, credentials, queues), or **bounded logs**—and verify that every mount actually exists before services start.
+
+[Assign Write Lifetimes](#assign-each-write-to-a-lifetime) · [OverlayFS Trade-offs](#choose-where-overlay-writes-go) · {doc}`eMMC Power-Loss Recovery </guides/storage/emmc-power-loss-recovery>` · {doc}`A/B OTA Updates <ab-ota-updates>`
 
 ~~~{figure} https://cdn.embedsbc.com/docs/knowledge/guides/linux/embedded-linux-read-only-root-filesystem/readonly-root-layout.webp
 :alt: Separate the read-only system image, volatile runtime data and persistent application state before release.
@@ -25,7 +27,13 @@ A read-only root filesystem keeps the operating system image stable while the de
 | Configuration, credentials and application state | Explicit persistent mount, with access appropriate to the data | Each service starts with the expected ownership and survives reboot and update. |
 | Logs | Bounded persistent storage, remote retention or a documented volatile policy | The fault evidence is available for the promised retention window. |
 
-Inventory service writes on the shipping image. Check the effective mounts with `findmnt /` and `findmnt -T /path/to/data` using the real paths. Confirm that required persistent mounts exist before starting services that write there. Test what happens if a mount is missing or full. A writable directory in the root image is not evidence that the intended persistent filesystem was mounted.
+Inventory service writes on the shipping image. Check the effective mounts with `findmnt` using the real paths, confirm that required persistent mounts exist before starting services that write there, and test what happens if a mount is missing or full. A writable directory in the root image is not evidence that the intended persistent filesystem was mounted.
+
+```sh
+findmnt -o TARGET,SOURCE,FSTYPE,OPTIONS /
+findmnt -T /var/lib/app-data
+mount | grep -E 'overlay|tmpfs'
+```
 
 ## Choose where overlay writes go
 

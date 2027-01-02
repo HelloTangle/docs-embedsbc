@@ -1,15 +1,17 @@
 ---
-content_updated: "2026-12-07"
+content_updated: "2027-01-02"
 ---
 
-# Staged OTA Rollouts for Embedded Linux Fleets
+# Staged OTA Rollouts for Embedded Linux Fleets: Gates & Recovery
 
 ~~~{eval-rst}
 .. meta::
-   :description: Plan trial cohorts, observation windows, rollout pauses and recovery for intermittently connected embedded Linux devices.
+   :description: Plan staged OTA rollouts for embedded Linux fleets: pilot cohorts, observation windows, pause criteria and rollback verification on intermittent links.
 ~~~
 
-A staged OTA rollout exposes a release to a small, representative group before expanding. Choose devices across the supported hardware and software combinations, and include relevant network or workload conditions. Use the same health gate already defined for the device's trial boot.
+**Short answer:** A **staged OTA rollout** releases an update to a small, representative pilot cohort before expanding across the fleet. Define quantitative **promotion and pause gates** upfront—keeping assigned, installed, confirmed, failed, and unreported devices strictly separate—because an offline device that has not reported back cannot be counted as healthy.
+
+[Promotion & Pause Gates](#define-the-promotion-rules-before-rollout) · [Intermittent-Link Test](#exercise-an-intermittent-connectivity-scenario) · {doc}`A/B OTA Updates <ab-ota-updates>` · {doc}`Offline Queue Calculator <embedded-linux-offline-telemetry-queue>`
 
 ~~~{figure} https://cdn.embedsbc.com/docs/knowledge/guides/linux/staged-ota-rollouts-embedded-linux/staged-rollout-gates.webp
 :alt: A pilot cohort is observed before expansion, with separate actions to pause rollout and recover updated devices.
@@ -31,4 +33,12 @@ Keep the assigned, installed, confirmed, failed and still-unreported counts dist
 
 On a recoverable test fleet, disconnect one device during the pilot and cause another to fail its trial health check. Verify that the rollout controller can stop assigning updates, the failed trial follows its local recovery policy, and the offline device reports its real release and slot when it reconnects. A server-side pause does not reverse work a device already started. Confirm what happens to previously downloaded updates under the device's policy.
 
-Keep logs for each device and ensure state changes reference the exact release and device identity. Continue with {doc}`ab-ota-updates` for slot mechanics and {doc}`embedded-linux-production-acceptance` for the shared readiness criterion. [RAUC boot confirmation documentation](https://rauc.readthedocs.io/en/latest/using.html#marking-a-boot-as-successful-or-failed)
+Keep logs for each device and ensure state changes reference the exact release and device identity. On a target unit (for example, one managed with RAUC and systemd), record the booted slot, OS release, and service readiness before marking a pilot cohort healthy:
+
+```sh
+cat /etc/os-release
+systemctl is-system-running
+sudo rauc status --detailed 2>/dev/null
+```
+
+Continue with {doc}`ab-ota-updates` for slot mechanics and {doc}`embedded-linux-production-acceptance` for the shared readiness criterion. [RAUC boot confirmation documentation](https://rauc.readthedocs.io/en/latest/using.html#marking-a-boot-as-successful-or-failed)
