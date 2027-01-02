@@ -18,12 +18,6 @@ EmbedSBC Docs
          <button type="submit">Search</button>
        </form>
        <a class="docs-home-link" href="#explore-the-knowledge-base">Explore the knowledge base <span aria-hidden="true">↓</span></a>
-       <ul class="docs-home-metrics" aria-label="Knowledge base coverage">
-         <li><strong>57</strong><span>SoC Profiles</span></li>
-         <li><strong>65</strong><span>Comparisons</span></li>
-         <li><strong>69</strong><span>Linux Guides</span></li>
-         <li><strong>11</strong><span>Calculators</span></li>
-       </ul>
      </div>
    </section>
 

@@ -176,37 +176,6 @@ html[data-theme="dark"] #embedsbc-docs:has(.docs-home-hero) {
   outline-offset: 4px;
 }
 
-/* Frosted glass hero coverage metrics bar */
-.bd-article ul.docs-home-metrics {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.55rem 1.25rem;
-  margin: 1.25rem 0 0;
-  padding: 0.65rem 1.15rem;
-  border: 1px solid rgb(255 255 255 / 20%);
-  border-radius: 0.95rem;
-  background: rgb(255 255 255 / 11%);
-  backdrop-filter: saturate(160%) blur(14px);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
-  list-style: none;
-}
-
-.bd-article ul.docs-home-metrics > li {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.38rem;
-  margin: 0;
-  font-size: 0.85rem;
-  color: rgb(255 255 255 / 86%);
-}
-
-.bd-article ul.docs-home-metrics strong {
-  color: #fff;
-  font-family: var(--pst-font-family-monospace);
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
 .docs-home-link,
 .docs-home-compare-link a {
   color: var(--docs-home-accent);
