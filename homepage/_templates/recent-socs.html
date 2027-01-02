@@ -6,10 +6,21 @@
 <ul class="docs-home-featured" id="featured-soc-list" aria-label="Featured SoC profiles">
   {% for card in cards %}
   <li>
-    <a class="docs-home-soc" href="{{ card.url | e }}">
-      <h3>{{ card.title | e }}</h3>
-      {% if card.summary %}<p>{{ card.summary | e }}</p>{% endif %}
-      <span class="docs-home-link">View SoC profile <span aria-hidden="true">→</span></span>
+    <a class="docs-home-soc" href="{{ card.url | e }}" data-vendor="{{ card.vendor_slug | e }}">
+      <div class="docs-home-soc-body">
+        <div class="docs-home-soc-meta">
+          {% if card.vendor %}<span class="docs-home-soc-vendor">{{ card.vendor | e }}</span>{% endif %}
+          {% if card.date_label %}<time class="docs-home-soc-date" datetime="{{ card.date | e }}">{{ card.date_label | e }}</time>{% endif %}
+        </div>
+        <h3>{{ card.title | e }}</h3>
+        {% if card.summary %}<p>{{ card.summary | e }}</p>{% endif %}
+        {% if card.specs %}
+        <div class="docs-home-soc-specs" aria-label="Key specifications">
+          {% for spec in card.specs %}<span>{{ spec | e }}</span>{% endfor %}
+        </div>
+        {% endif %}
+        <span class="docs-home-link">View SoC profile <span aria-hidden="true">→</span></span>
+      </div>
     </a>
   </li>
   {% endfor %}

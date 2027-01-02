@@ -19,6 +19,22 @@ SECTION_LABELS = {
     "compare": ("Platform Comparisons", "compare/index.html"),
 }
 
+VENDOR_LABELS = {
+    "allwinner": "Allwinner",
+    "amd": "AMD",
+    "amlogic": "Amlogic",
+    "broadcom": "Broadcom",
+    "intel": "Intel",
+    "mediatek": "MediaTek",
+    "nvidia": "NVIDIA",
+    "nxp": "NXP",
+    "qualcomm": "Qualcomm",
+    "rockchip": "Rockchip",
+    "samsung": "Samsung",
+    "spacemit": "SpacemiT",
+    "ti": "TI",
+}
+
 CALCULATOR_PAGES = {
     "guides/edge-ai/estimate-ram-edge-ai": "Edge AI RAM Budget Calculator",
     "guides/storage/emmc-health-on-linux": "eMMC & NVMe Write Endurance Calculator",
@@ -44,6 +60,39 @@ def validate_images(app, doctree):
             )
 
 
+SPEC_CHIP_PATTERNS = (
+    re.compile(r"\b\d+(?:\.\d+)?\s*(?:dense\s+)?TOPS\b", re.I),
+    re.compile(r"\bCortex-[AMR]\d+[A-Z]*\b"),
+    re.compile(r"\bZen\s*\d+\b|\bRISC-V\b|\bx86-64\b|\bAlder Lake-N\b", re.I),
+    re.compile(r"\bLPDDR[45]X?(?:-\d+)?\b|\bDDR[2345]\b"),
+    re.compile(r"\binline ECC\b|\bECC\b"),
+    re.compile(r"\bPCIe\s*(?:Gen\s*)?[234](?:\.\d)?(?:\s*[×x]\d)?\b", re.I),
+    re.compile(r"\bUFS\s*\d(?:\.\d)?\b|\bNVMe\b"),
+    re.compile(r"\b(?:Dual|Two|Four|\d+×)\s*(?:ISPs?|CSI-2|GbE|CAN FD)\b|\bCAN FD\b|\bTSN\b|\b10 GbE\b", re.I),
+    re.compile(r"\b(?:8K|4K60|4K30)\b|\bMIPI\s*(?:CSI-2|DSI)\b|\bEthos-U\d+\b|\bRP1\b|\bQuick Sync\b", re.I),
+)
+
+
+MONTH_ABBR = ("", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def _extract_soc_specs(title, summary):
+    haystack = f"{title} {summary}"
+    chips = []
+    seen = set()
+    for pattern in SPEC_CHIP_PATTERNS:
+        for match in pattern.finditer(haystack):
+            token = re.sub(r"\s+", " ", match.group(0)).strip()
+            key = token.lower()
+            if key in seen:
+                continue
+            seen.add(key)
+            chips.append(token)
+            if len(chips) >= 3:
+                return chips
+    return chips
+
+
 def export_soc_cards(app, exception):
     if exception is not None or app.builder.format != "html":
         return
@@ -62,11 +111,19 @@ def export_soc_cards(app, exception):
     profiles.sort(key=lambda profile: (-profile[0].toordinal(), profile[1]))
     cards = []
     for updated, docname, summary in profiles:
+        parts = docname.split("/")
+        vendor_slug = parts[1] if len(parts) > 2 else ""
+        vendor = VENDOR_LABELS.get(vendor_slug, vendor_slug.upper() if vendor_slug else "")
+        title = env.titles[docname].astext()
         cards.append({
-            "title": env.titles[docname].astext(),
+            "title": title,
             "url": app.builder.get_target_uri(docname),
             "summary": summary,
             "date": updated.isoformat(),
+            "date_label": f"{MONTH_ABBR[updated.month]} {updated.year}",
+            "vendor": vendor,
+            "vendor_slug": vendor_slug,
+            "specs": _extract_soc_specs(title, summary),
         })
     manifest = Path(app.outdir) / "_soc_cards.json"
     manifest.write_text(json.dumps(cards, ensure_ascii=False), encoding="utf-8")
